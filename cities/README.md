@@ -1,6 +1,6 @@
 # Cities
 
-Made by `python3 kit/o3c.py index`. Do not edit by hand.
+Made by `python3 kit/os3d.py index`. Do not edit by hand.
 
 ## Alaska
 
@@ -13,16 +13,20 @@ No cities yet. Add one.
 | [Auburn](al/auburn/city.json) | planned | 0 | Auburn University |
 | [Birmingham](al/birmingham/city.json) | planned | 0 | University of Alabama at Birmingham |
 | [Huntsville](al/huntsville/city.json) | planned | 0 | University of Alabama in Huntsville |
+| [Tuscaloosa](al/tuscaloosa/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/1) | 0 | University of Alabama |
 
 ## Arkansas
 
-No cities yet. Add one.
+| City | Status | Blocks | Schools |
+|---|---|---|---|
+| [Fayetteville](ar/fayetteville/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/2) | 0 | University of Arkansas |
 
 ## Arizona
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
 | [Phoenix](az/phoenix/city.json) | planned | 0 | Arizona State University |
+| [Tempe](az/tempe/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/3) | 0 | Arizona State University |
 | [Tucson](az/tucson/city.json) | planned | 0 | University of Arizona |
 
 ## California
@@ -30,16 +34,25 @@ No cities yet. Add one.
 | City | Status | Blocks | Schools |
 |---|---|---|---|
 | [Bakersfield](ca/bakersfield/city.json) | planned | 0 | Cal State Bakersfield |
+| [Berkeley](ca/berkeley/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/4) | 0 | UC Berkeley |
+| [Davis](ca/davis/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/5) | 0 | UC Davis |
 | [Fresno](ca/fresno/city.json) | planned | 0 | Fresno State |
 | [Irvine](ca/irvine/city.json) | planned | 0 | UC Irvine |
 | [Long Beach](ca/long-beach/city.json) | planned | 0 | Cal State Long Beach |
 | [Los Angeles](ca/los-angeles/city.json) | planned | 0 | UCLA, University of Southern California |
+| [Mountain View](ca/mountain-view/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/6) | 0 |  |
 | [Oakland](ca/oakland/city.json) | planned | 0 | Northeastern University Oakland |
+| [Palo Alto](ca/palo-alto/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/7) | 0 |  |
+| [Pasadena](ca/pasadena/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/8) | 0 | Caltech |
+| [Riverside](ca/riverside/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/9) | 0 | UC Riverside |
 | [Sacramento](ca/sacramento/city.json) | planned | 0 | Sacramento State |
 | [San Diego](ca/san-diego/city.json) | planned | 0 | UC San Diego, San Diego State University |
 | [San Francisco](ca/san-francisco/city.json) | planned | 0 | San Francisco State University, University of San Francisco |
 | [San Jose](ca/san-jose/city.json) | planned | 0 | San Jose State University |
 | [San Luis Obispo](ca/san-luis-obispo/city.json) | planned | 0 | Cal Poly San Luis Obispo |
+| [Santa Barbara](ca/santa-barbara/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/10) | 0 | UC Santa Barbara |
+| [Santa Clara](ca/santa-clara/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/11) | 0 | Santa Clara University |
+| [Santa Cruz](ca/santa-cruz/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/12) | 0 | UC Santa Cruz |
 | [Stanford](ca/stanford/city.json) | planned | 0 | Stanford University |
 
 ## Colorado
@@ -47,8 +60,10 @@ No cities yet. Add one.
 | City | Status | Blocks | Schools |
 |---|---|---|---|
 | [Boulder](co/boulder/city.json) | planned | 0 | University of Colorado Boulder |
+| [Colorado Springs](co/colorado-springs/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/13) | 0 | University of Colorado Colorado Springs |
 | [Denver](co/denver/city.json) | planned | 0 | University of Denver, University of Colorado Denver |
 | [Fort Collins](co/fort-collins/city.json) | planned | 0 | Colorado State University |
+| [Golden](co/golden/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/14) | 0 | Colorado School of Mines |
 
 ## Connecticut
 
@@ -57,6 +72,7 @@ No cities yet. Add one.
 | [Bridgeport](ct/bridgeport/city.json) | planned | 0 | University of Bridgeport |
 | [Hartford](ct/hartford/city.json) | planned | 0 | Trinity College |
 | [New Haven](ct/new-haven/city.json) | planned | 0 | Yale University |
+| [Storrs](ct/storrs/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/15) | 0 | University of Connecticut |
 
 ## District of Columbia
 
@@ -66,7 +82,9 @@ No cities yet. Add one.
 
 ## Delaware
 
-No cities yet. Add one.
+| City | Status | Blocks | Schools |
+|---|---|---|---|
+| [Newark](de/newark/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/16) | 0 | University of Delaware |
 
 ## Florida
 
@@ -88,11 +106,16 @@ No cities yet. Add one.
 
 ## Hawaii
 
-No cities yet. Add one.
+| City | Status | Blocks | Schools |
+|---|---|---|---|
+| [Honolulu](hi/honolulu/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/17) | 0 | University of Hawaii at Manoa |
 
 ## Iowa
 
-No cities yet. Add one.
+| City | Status | Blocks | Schools |
+|---|---|---|---|
+| [Ames](ia/ames/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/18) | 0 | Iowa State University |
+| [Iowa City](ia/iowa-city/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/19) | 0 | University of Iowa |
 
 ## Idaho
 
@@ -102,7 +125,11 @@ No cities yet. Add one.
 
 ## Illinois
 
-No cities yet. Add one.
+| City | Status | Blocks | Schools |
+|---|---|---|---|
+| [Chicago](il/chicago/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/20) | 0 | University of Chicago, University of Illinois Chicago, Illinois Institute of Technology, DePaul University |
+| [Evanston](il/evanston/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/21) | 0 | Northwestern University |
+| [Urbana](il/urbana/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/22) | 0 | University of Illinois Urbana-Champaign |
 
 ## Indiana
 
@@ -111,17 +138,20 @@ No cities yet. Add one.
 | [Bloomington](in/bloomington/city.json) | planned | 0 | Indiana University |
 | [Indianapolis](in/indianapolis/city.json) | planned | 0 | Indiana University Indianapolis |
 | [South Bend](in/south-bend/city.json) | planned | 0 | University of Notre Dame |
+| [West Lafayette](in/west-lafayette/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/23) | 0 | Purdue University |
 
 ## Kansas
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
-| [Lawrence](ks/lawrence/city.json) | planned | 0 | University of Kansas |
+| [Lawrence](ks/lawrence/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/24) | 0 | University of Kansas |
+| [Manhattan](ks/manhattan/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/25) | 0 | Kansas State University |
 
 ## Kentucky
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
+| [Lexington](ky/lexington/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/26) | 0 | University of Kentucky |
 | [Louisville](ky/louisville/city.json) | planned | 0 | University of Louisville |
 
 ## Louisiana
@@ -135,10 +165,11 @@ No cities yet. Add one.
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
+| [Amherst](ma/amherst/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/27) | 0 | UMass Amherst |
 | [Boston](ma/boston/city.json) | planned | 0 | Northeastern University, Boston University, UMass Boston |
 | [Cambridge](ma/cambridge/city.json) | planned | 0 | MIT, Harvard University |
 | [Lowell](ma/lowell/city.json) | planned | 0 | UMass Lowell |
-| [Medford](ma/medford/city.json) | planned | 0 | Tufts University |
+| [Medford](ma/medford/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/28) | 0 | Tufts University |
 | [Newton](ma/newton/city.json) | planned | 0 | Boston College |
 | [Somerville](ma/somerville/city.json) | planned | 0 | Tufts University |
 | [Wellesley](ma/wellesley/city.json) | planned | 0 | Wellesley College |
@@ -149,6 +180,7 @@ No cities yet. Add one.
 | City | Status | Blocks | Schools |
 |---|---|---|---|
 | [Baltimore](md/baltimore/city.json) | planned | 0 | Johns Hopkins University, University of Maryland, Baltimore County |
+| [College Park](md/college-park/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/29) | 0 | University of Maryland |
 
 ## Maine
 
@@ -160,7 +192,8 @@ No cities yet. Add one.
 |---|---|---|---|
 | [Ann Arbor](mi/ann-arbor/city.json) | planned | 0 | University of Michigan |
 | [Detroit](mi/detroit/city.json) | planned | 0 | Wayne State University |
-| [Lansing](mi/lansing/city.json) | planned | 0 | Michigan State University |
+| [East Lansing](mi/east-lansing/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/30) | 0 | Michigan State University |
+| [Lansing](mi/lansing/city.json) | planned | 0 | Lansing Community College |
 
 ## Minnesota
 
@@ -173,12 +206,15 @@ No cities yet. Add one.
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
+| [Columbia](mo/columbia/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/31) | 0 | University of Missouri |
 | [Kansas City](mo/kansas-city/city.json) | planned | 0 | University of Missouri Kansas City |
 | [St. Louis](mo/st-louis/city.json) | planned | 0 | Washington University in St. Louis, Saint Louis University |
 
 ## Mississippi
 
-No cities yet. Add one.
+| City | Status | Blocks | Schools |
+|---|---|---|---|
+| [Starkville](ms/starkville/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/32) | 0 | Mississippi State University |
 
 ## Montana
 
@@ -188,6 +224,7 @@ No cities yet. Add one.
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
+| [Chapel Hill](nc/chapel-hill/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/33) | 0 | UNC Chapel Hill |
 | [Charlotte](nc/charlotte/city.json) | planned | 0 | UNC Charlotte |
 | [Durham](nc/durham/city.json) | planned | 0 | Duke University |
 | [Raleigh](nc/raleigh/city.json) | planned | 0 | North Carolina State University |
@@ -205,7 +242,9 @@ No cities yet. Add one.
 
 ## New Hampshire
 
-No cities yet. Add one.
+| City | Status | Blocks | Schools |
+|---|---|---|---|
+| [Hanover](nh/hanover/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/34) | 0 | Dartmouth College |
 
 ## New Jersey
 
@@ -213,7 +252,9 @@ No cities yet. Add one.
 |---|---|---|---|
 | [Hoboken](nj/hoboken/city.json) | planned | 0 | Stevens Institute of Technology |
 | [Jersey City](nj/jersey-city/city.json) | planned | 0 | New Jersey City University |
+| [New Brunswick](nj/new-brunswick/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/35) | 0 | Rutgers University |
 | [Newark](nj/newark/city.json) | planned | 0 | New Jersey Institute of Technology, Rutgers University Newark |
+| [Princeton](nj/princeton/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/36) | 0 | Princeton University |
 
 ## New Mexico
 
@@ -234,9 +275,12 @@ No cities yet. Add one.
 |---|---|---|---|
 | [Albany](ny/albany/city.json) | planned | 0 | University at Albany |
 | [Buffalo](ny/buffalo/city.json) | planned | 0 | University at Buffalo |
+| [Ithaca](ny/ithaca/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/37) | 0 | Cornell University |
 | [New York City](ny/new-york-city/city.json) | planned | 0 | Columbia University, New York University, Cornell Tech |
 | [Rochester](ny/rochester/city.json) | planned | 0 | University of Rochester, Rochester Institute of Technology |
+| [Stony Brook](ny/stony-brook/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/38) | 0 | Stony Brook University |
 | [Syracuse](ny/syracuse/city.json) | planned | 0 | Syracuse University |
+| [Troy](ny/troy/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/39) | 0 | Rensselaer Polytechnic Institute |
 
 ## Ohio
 
@@ -252,12 +296,15 @@ No cities yet. Add one.
 |---|---|---|---|
 | [Norman](ok/norman/city.json) | planned | 0 | University of Oklahoma |
 | [Oklahoma City](ok/oklahoma-city/city.json) | planned | 0 | Oklahoma City University |
+| [Stillwater](ok/stillwater/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/40) | 0 | Oklahoma State University |
+| [Tulsa](ok/tulsa/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/41) | 0 | University of Tulsa |
 
 ## Oregon
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
-| [Eugene](or/eugene/city.json) | planned | 0 | University of Oregon |
+| [Corvallis](or/corvallis/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/42) | 0 | Oregon State University |
+| [Eugene](or/eugene/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/43) | 0 | University of Oregon |
 | [Portland](or/portland/city.json) | planned | 0 | Portland State University |
 
 ## Pennsylvania
@@ -270,13 +317,16 @@ No cities yet. Add one.
 
 ## Rhode Island
 
-No cities yet. Add one.
+| City | Status | Blocks | Schools |
+|---|---|---|---|
+| [Providence](ri/providence/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/44) | 0 | Brown University, Rhode Island School of Design |
 
 ## South Carolina
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
-| [Columbia](sc/columbia/city.json) | planned | 0 | University of South Carolina |
+| [Clemson](sc/clemson/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/45) | 0 | Clemson University |
+| [Columbia](sc/columbia/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/46) | 0 | University of South Carolina |
 
 ## South Dakota
 
@@ -294,24 +344,30 @@ No cities yet. Add one.
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
-| [Arlington](tx/arlington/city.json) | planned | 0 | University of Texas at Arlington |
+| [Arlington](tx/arlington/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/47) | 0 | University of Texas at Arlington |
 | [Austin](tx/austin/city.json) | planned | 0 | University of Texas at Austin |
+| [College Station](tx/college-station/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/48) | 0 | Texas A&M University |
 | [Dallas](tx/dallas/city.json) | planned | 0 | Southern Methodist University |
+| [El Paso](tx/el-paso/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/49) | 0 | University of Texas at El Paso |
 | [Fort Worth](tx/fort-worth/city.json) | planned | 0 | Texas Christian University |
 | [Houston](tx/houston/city.json) | planned | 0 | Rice University, University of Houston |
+| [Lubbock](tx/lubbock/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/50) | 0 | Texas Tech University |
 | [San Antonio](tx/san-antonio/city.json) | planned | 0 | University of Texas at San Antonio |
 
 ## Utah
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
-| [Salt Lake City](ut/salt-lake-city/city.json) | planned | 0 | University of Utah |
+| [Provo](ut/provo/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/51) | 0 | Brigham Young University |
+| [Salt Lake City](ut/salt-lake-city/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/52) | 0 | University of Utah |
 
 ## Virginia
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
 | [Alexandria](va/alexandria/city.json) | planned | 0 | Virginia Tech Innovation Campus |
+| [Blacksburg](va/blacksburg/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/53) | 0 | Virginia Tech |
+| [Charlottesville](va/charlottesville/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/54) | 0 | University of Virginia |
 | [Norfolk](va/norfolk/city.json) | planned | 0 | Old Dominion University |
 | [Richmond](va/richmond/city.json) | planned | 0 | Virginia Commonwealth University |
 | [Williamsburg](va/williamsburg/city.json) | planned | 0 | William & Mary |
@@ -324,6 +380,8 @@ No cities yet. Add one.
 
 | City | Status | Blocks | Schools |
 |---|---|---|---|
+| [Bellevue](wa/bellevue/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/55) | 0 |  |
+| [Redmond](wa/redmond/city.json) | coming soon, [vote](https://github.com/roadgnar/openstreet3d/issues/56) | 0 |  |
 | [Seattle](wa/seattle/city.json) | planned | 0 | University of Washington, Seattle University |
 
 ## Wisconsin

@@ -1,0 +1,11 @@
+{
+  "id": "ca/santa-clara",
+  "name": "Santa Clara",
+  "state": "CA",
+  "status": "coming_soon",
+  "schools": [
+    "Santa Clara University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/11"
+}

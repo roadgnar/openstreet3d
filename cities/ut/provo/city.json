@@ -1,0 +1,11 @@
+{
+  "id": "ut/provo",
+  "name": "Provo",
+  "state": "UT",
+  "status": "coming_soon",
+  "schools": [
+    "Brigham Young University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/51"
+}

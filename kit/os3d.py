@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Open 3D Cities kit. Python 3.9+, no installs needed.
+"""OpenStreet3D kit. Python 3.9+, no installs needed.
 
-  python3 kit/o3c.py next [--state ca] [--school mit]   find a city that needs work
-  python3 kit/o3c.py new ca/los-angeles my-street       start a block
-  python3 kit/o3c.py check [path]                       check everything, or one block
-  python3 kit/o3c.py index                              rebuild index.json and cities/README.md
+  python3 kit/os3d.py next [--state ca] [--school mit]   find a city that needs work
+  python3 kit/os3d.py new ca/los-angeles my-street       start a block
+  python3 kit/os3d.py check [path]                       check everything, or one block
+  python3 kit/os3d.py index                              rebuild index.json and cities/README.md
 
 Add --json to `next` or `check` for machine readable output.
 """
@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CITIES = ROOT / "cities"
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-CITY_STATUS = ("planned", "in_progress", "live")
+CITY_STATUS = ("coming_soon", "planned", "in_progress", "live")
 BLOCK_STATUS = ("draft", "review", "live")
 KINDS = ("building", "road", "sidewalk", "marking", "sign", "signal", "light", "tree", "furniture", "utility", "other")
 BASIS = ("measured", "traced", "inferred")
@@ -183,6 +183,8 @@ def check_all():
                 add(cfile, "name is missing")
             if c.get("status") not in CITY_STATUS:
                 add(cfile, f"status must be one of {', '.join(CITY_STATUS)}")
+            if "vote" in c and not (text(c["vote"]) and c["vote"].startswith("https://")):
+                add(cfile, "vote must be an https link")
             for key in ("schools", "public_data"):
                 if not isinstance(c.get(key), list):
                     add(cfile, f"{key} must be a list")
@@ -201,9 +203,9 @@ def check_all():
     if not bad:
         fresh, index, listing = build_index(), ROOT / "index.json", CITIES / "README.md"
         if not index.is_file() or load(index) != fresh:
-            add(index, "is out of date: run python3 kit/o3c.py index")
+            add(index, "is out of date: run python3 kit/os3d.py index")
         if not listing.is_file() or listing.read_text(encoding="utf-8") != city_list(fresh):
-            add(listing, "is out of date: run python3 kit/o3c.py index")
+            add(listing, "is out of date: run python3 kit/os3d.py index")
     return bad
 
 
@@ -217,7 +219,7 @@ def build_index():
         blocks = [load(p) for p in sorted((CITIES / c["id"] / "blocks").glob("*/block.json"))]
         rows.append({
             "id": c["id"], "name": c["name"], "status": c["status"], "schools": c["schools"],
-            "public_data": bool(c["public_data"]),
+            "public_data": bool(c["public_data"]), "vote": c.get("vote"),
             "blocks": [{"id": b["id"], "name": b["name"], "status": b["status"]} for b in blocks],
         })
     states = sorted(p.parent.name for p in CITIES.glob("*/state.json"))
@@ -226,7 +228,7 @@ def build_index():
 
 def city_list(index):
     """The human readable list in cities/README.md."""
-    out = ["# Cities", "", "Made by `python3 kit/o3c.py index`. Do not edit by hand.", ""]
+    out = ["# Cities", "", "Made by `python3 kit/os3d.py index`. Do not edit by hand.", ""]
     for code in index["states"]:
         out += [f"## {load(CITIES / code / 'state.json')['name']}", ""]
         rows = [c for c in index["cities"] if c["id"].startswith(code + "/")]
@@ -234,6 +236,7 @@ def city_list(index):
             out += ["| City | Status | Blocks | Schools |", "|---|---|---|---|"]
             for c in rows:
                 status = c["status"].replace("_", " ")
+                status = f"{status}, [vote]({c['vote']})" if c["vote"] else status
                 out.append(f"| [{c['name']}]({c['id']}/city.json) | {status} | {len(c['blocks'])} | {', '.join(c['schools'])} |")
         else:
             out.append("No cities yet. Add one.")
@@ -248,7 +251,7 @@ def cmd_next(a):
     if a.school:
         rows = [r for r in rows if any(a.school.lower() in s.lower() for s in r["schools"])]
     # cities with open source data come first, because a block can be built there today
-    rows.sort(key=lambda r: (not r["public_data"], len(r["blocks"]), r["id"]))
+    rows.sort(key=lambda r: (not r["public_data"], r["status"] == "coming_soon", len(r["blocks"]), r["id"]))
     rows = rows[: a.limit]
     if a.json:
         print(json.dumps(rows, indent=2, ensure_ascii=False))
@@ -265,7 +268,7 @@ def cmd_next(a):
 def cmd_new(a):
     cfile = CITIES / a.city / "city.json"
     if not re.match(r"^[a-z]{2}/[a-z0-9-]+$", a.city) or not cfile.is_file():
-        print(f'No city "{a.city}". Run: python3 kit/o3c.py next')
+        print(f'No city "{a.city}". Run: python3 kit/os3d.py next')
         return 1
     if not SLUG.match(a.block):
         print("Block names use lower case letters, numbers and hyphens, like hollywood-blvd")
@@ -277,12 +280,12 @@ def cmd_new(a):
     folder.mkdir(parents=True)
     dump(folder / "block.json", {
         "spec": "0.1", "id": a.block, "name": a.block.replace("-", " ").title(), "city": a.city,
-        "status": "draft", "origin": [0, 0], "attribution": "Open 3D Cities, built by Cyvl and contributors",
+        "status": "draft", "origin": [0, 0], "attribution": "OpenStreet3D, built by Cyvl and contributors",
         "sources": [], "elements": [],
     })
     print(f"Created {rel(folder)}/block.json")
     print("Next: set origin, add sources, add elements. Field guide: spec/README.md")
-    print(f"Then: python3 kit/o3c.py index && python3 kit/o3c.py check {rel(folder)}")
+    print(f"Then: python3 kit/os3d.py index && python3 kit/os3d.py check {rel(folder)}")
     return 0
 
 

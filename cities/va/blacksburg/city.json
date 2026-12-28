@@ -1,0 +1,11 @@
+{
+  "id": "va/blacksburg",
+  "name": "Blacksburg",
+  "state": "VA",
+  "status": "coming_soon",
+  "schools": [
+    "Virginia Tech"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/53"
+}

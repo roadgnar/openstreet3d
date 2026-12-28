@@ -1,0 +1,11 @@
+{
+  "id": "al/tuscaloosa",
+  "name": "Tuscaloosa",
+  "state": "AL",
+  "status": "coming_soon",
+  "schools": [
+    "University of Alabama"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/1"
+}

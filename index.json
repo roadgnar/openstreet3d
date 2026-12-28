@@ -62,6 +62,7 @@
         "Auburn University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -72,6 +73,7 @@
         "University of Alabama at Birmingham"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -82,6 +84,29 @@
         "University of Alabama in Huntsville"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "al/tuscaloosa",
+      "name": "Tuscaloosa",
+      "status": "coming_soon",
+      "schools": [
+        "University of Alabama"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/1",
+      "blocks": []
+    },
+    {
+      "id": "ar/fayetteville",
+      "name": "Fayetteville",
+      "status": "coming_soon",
+      "schools": [
+        "University of Arkansas"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/2",
       "blocks": []
     },
     {
@@ -92,6 +117,18 @@
         "Arizona State University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "az/tempe",
+      "name": "Tempe",
+      "status": "coming_soon",
+      "schools": [
+        "Arizona State University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/3",
       "blocks": []
     },
     {
@@ -102,6 +139,7 @@
         "University of Arizona"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -112,6 +150,29 @@
         "Cal State Bakersfield"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ca/berkeley",
+      "name": "Berkeley",
+      "status": "coming_soon",
+      "schools": [
+        "UC Berkeley"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/4",
+      "blocks": []
+    },
+    {
+      "id": "ca/davis",
+      "name": "Davis",
+      "status": "coming_soon",
+      "schools": [
+        "UC Davis"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/5",
       "blocks": []
     },
     {
@@ -122,6 +183,7 @@
         "Fresno State"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -132,6 +194,7 @@
         "UC Irvine"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -142,6 +205,7 @@
         "Cal State Long Beach"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -153,6 +217,16 @@
         "University of Southern California"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ca/mountain-view",
+      "name": "Mountain View",
+      "status": "coming_soon",
+      "schools": [],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/6",
       "blocks": []
     },
     {
@@ -163,6 +237,38 @@
         "Northeastern University Oakland"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ca/palo-alto",
+      "name": "Palo Alto",
+      "status": "coming_soon",
+      "schools": [],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/7",
+      "blocks": []
+    },
+    {
+      "id": "ca/pasadena",
+      "name": "Pasadena",
+      "status": "coming_soon",
+      "schools": [
+        "Caltech"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/8",
+      "blocks": []
+    },
+    {
+      "id": "ca/riverside",
+      "name": "Riverside",
+      "status": "coming_soon",
+      "schools": [
+        "UC Riverside"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/9",
       "blocks": []
     },
     {
@@ -173,6 +279,7 @@
         "Sacramento State"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -184,6 +291,7 @@
         "San Diego State University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -195,6 +303,7 @@
         "University of San Francisco"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -205,6 +314,7 @@
         "San Jose State University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -215,6 +325,40 @@
         "Cal Poly San Luis Obispo"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ca/santa-barbara",
+      "name": "Santa Barbara",
+      "status": "coming_soon",
+      "schools": [
+        "UC Santa Barbara"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/10",
+      "blocks": []
+    },
+    {
+      "id": "ca/santa-clara",
+      "name": "Santa Clara",
+      "status": "coming_soon",
+      "schools": [
+        "Santa Clara University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/11",
+      "blocks": []
+    },
+    {
+      "id": "ca/santa-cruz",
+      "name": "Santa Cruz",
+      "status": "coming_soon",
+      "schools": [
+        "UC Santa Cruz"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/12",
       "blocks": []
     },
     {
@@ -225,6 +369,7 @@
         "Stanford University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -235,6 +380,18 @@
         "University of Colorado Boulder"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "co/colorado-springs",
+      "name": "Colorado Springs",
+      "status": "coming_soon",
+      "schools": [
+        "University of Colorado Colorado Springs"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/13",
       "blocks": []
     },
     {
@@ -246,6 +403,7 @@
         "University of Colorado Denver"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -256,6 +414,18 @@
         "Colorado State University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "co/golden",
+      "name": "Golden",
+      "status": "coming_soon",
+      "schools": [
+        "Colorado School of Mines"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/14",
       "blocks": []
     },
     {
@@ -266,6 +436,7 @@
         "University of Bridgeport"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -276,6 +447,7 @@
         "Trinity College"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -286,6 +458,18 @@
         "Yale University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ct/storrs",
+      "name": "Storrs",
+      "status": "coming_soon",
+      "schools": [
+        "University of Connecticut"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/15",
       "blocks": []
     },
     {
@@ -298,6 +482,18 @@
         "Howard University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "de/newark",
+      "name": "Newark",
+      "status": "coming_soon",
+      "schools": [
+        "University of Delaware"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/16",
       "blocks": []
     },
     {
@@ -308,6 +504,7 @@
         "University of Florida"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -318,6 +515,7 @@
         "University of North Florida"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -329,6 +527,7 @@
         "Florida International University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -339,6 +538,7 @@
         "University of Central Florida"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -350,6 +550,7 @@
         "Florida A&M University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -360,6 +561,7 @@
         "University of South Florida"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -370,6 +572,7 @@
         "University of Georgia"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -382,6 +585,40 @@
         "Georgia State University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "hi/honolulu",
+      "name": "Honolulu",
+      "status": "coming_soon",
+      "schools": [
+        "University of Hawaii at Manoa"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/17",
+      "blocks": []
+    },
+    {
+      "id": "ia/ames",
+      "name": "Ames",
+      "status": "coming_soon",
+      "schools": [
+        "Iowa State University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/18",
+      "blocks": []
+    },
+    {
+      "id": "ia/iowa-city",
+      "name": "Iowa City",
+      "status": "coming_soon",
+      "schools": [
+        "University of Iowa"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/19",
       "blocks": []
     },
     {
@@ -392,6 +629,43 @@
         "Boise State University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "il/chicago",
+      "name": "Chicago",
+      "status": "coming_soon",
+      "schools": [
+        "University of Chicago",
+        "University of Illinois Chicago",
+        "Illinois Institute of Technology",
+        "DePaul University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/20",
+      "blocks": []
+    },
+    {
+      "id": "il/evanston",
+      "name": "Evanston",
+      "status": "coming_soon",
+      "schools": [
+        "Northwestern University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/21",
+      "blocks": []
+    },
+    {
+      "id": "il/urbana",
+      "name": "Urbana",
+      "status": "coming_soon",
+      "schools": [
+        "University of Illinois Urbana-Champaign"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/22",
       "blocks": []
     },
     {
@@ -402,6 +676,7 @@
         "Indiana University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -412,6 +687,7 @@
         "Indiana University Indianapolis"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -422,16 +698,51 @@
         "University of Notre Dame"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "in/west-lafayette",
+      "name": "West Lafayette",
+      "status": "coming_soon",
+      "schools": [
+        "Purdue University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/23",
       "blocks": []
     },
     {
       "id": "ks/lawrence",
       "name": "Lawrence",
-      "status": "planned",
+      "status": "coming_soon",
       "schools": [
         "University of Kansas"
       ],
       "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/24",
+      "blocks": []
+    },
+    {
+      "id": "ks/manhattan",
+      "name": "Manhattan",
+      "status": "coming_soon",
+      "schools": [
+        "Kansas State University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/25",
+      "blocks": []
+    },
+    {
+      "id": "ky/lexington",
+      "name": "Lexington",
+      "status": "coming_soon",
+      "schools": [
+        "University of Kentucky"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/26",
       "blocks": []
     },
     {
@@ -442,6 +753,7 @@
         "University of Louisville"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -452,6 +764,7 @@
         "Louisiana State University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -463,6 +776,18 @@
         "University of New Orleans"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ma/amherst",
+      "name": "Amherst",
+      "status": "coming_soon",
+      "schools": [
+        "UMass Amherst"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/27",
       "blocks": []
     },
     {
@@ -475,6 +800,7 @@
         "UMass Boston"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -486,6 +812,7 @@
         "Harvard University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -496,16 +823,18 @@
         "UMass Lowell"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
       "id": "ma/medford",
       "name": "Medford",
-      "status": "planned",
+      "status": "coming_soon",
       "schools": [
         "Tufts University"
       ],
       "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/28",
       "blocks": []
     },
     {
@@ -516,6 +845,7 @@
         "Boston College"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -526,6 +856,7 @@
         "Tufts University"
       ],
       "public_data": true,
+      "vote": null,
       "blocks": []
     },
     {
@@ -536,6 +867,7 @@
         "Wellesley College"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -547,6 +879,7 @@
         "Clark University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -558,6 +891,18 @@
         "University of Maryland, Baltimore County"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "md/college-park",
+      "name": "College Park",
+      "status": "coming_soon",
+      "schools": [
+        "University of Maryland"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/29",
       "blocks": []
     },
     {
@@ -568,6 +913,7 @@
         "University of Michigan"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -578,6 +924,18 @@
         "Wayne State University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "mi/east-lansing",
+      "name": "East Lansing",
+      "status": "coming_soon",
+      "schools": [
+        "Michigan State University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/30",
       "blocks": []
     },
     {
@@ -585,9 +943,10 @@
       "name": "Lansing",
       "status": "planned",
       "schools": [
-        "Michigan State University"
+        "Lansing Community College"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -598,6 +957,7 @@
         "University of Minnesota"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -609,6 +969,18 @@
         "Macalester College"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "mo/columbia",
+      "name": "Columbia",
+      "status": "coming_soon",
+      "schools": [
+        "University of Missouri"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/31",
       "blocks": []
     },
     {
@@ -619,6 +991,7 @@
         "University of Missouri Kansas City"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -630,6 +1003,29 @@
         "Saint Louis University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ms/starkville",
+      "name": "Starkville",
+      "status": "coming_soon",
+      "schools": [
+        "Mississippi State University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/32",
+      "blocks": []
+    },
+    {
+      "id": "nc/chapel-hill",
+      "name": "Chapel Hill",
+      "status": "coming_soon",
+      "schools": [
+        "UNC Chapel Hill"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/33",
       "blocks": []
     },
     {
@@ -640,6 +1036,7 @@
         "UNC Charlotte"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -650,6 +1047,7 @@
         "Duke University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -660,6 +1058,7 @@
         "North Carolina State University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -670,6 +1069,7 @@
         "University of Nebraska Lincoln"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -680,6 +1080,18 @@
         "University of Nebraska Omaha"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "nh/hanover",
+      "name": "Hanover",
+      "status": "coming_soon",
+      "schools": [
+        "Dartmouth College"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/34",
       "blocks": []
     },
     {
@@ -690,6 +1102,7 @@
         "Stevens Institute of Technology"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -700,6 +1113,18 @@
         "New Jersey City University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "nj/new-brunswick",
+      "name": "New Brunswick",
+      "status": "coming_soon",
+      "schools": [
+        "Rutgers University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/35",
       "blocks": []
     },
     {
@@ -711,6 +1136,18 @@
         "Rutgers University Newark"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "nj/princeton",
+      "name": "Princeton",
+      "status": "coming_soon",
+      "schools": [
+        "Princeton University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/36",
       "blocks": []
     },
     {
@@ -721,6 +1158,7 @@
         "University of New Mexico"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -731,6 +1169,7 @@
         "University of Nevada, Las Vegas"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -741,6 +1180,7 @@
         "University of Nevada, Reno"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -751,6 +1191,7 @@
         "University at Albany"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -761,6 +1202,18 @@
         "University at Buffalo"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ny/ithaca",
+      "name": "Ithaca",
+      "status": "coming_soon",
+      "schools": [
+        "Cornell University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/37",
       "blocks": []
     },
     {
@@ -773,6 +1226,7 @@
         "Cornell Tech"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -784,6 +1238,18 @@
         "Rochester Institute of Technology"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ny/stony-brook",
+      "name": "Stony Brook",
+      "status": "coming_soon",
+      "schools": [
+        "Stony Brook University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/38",
       "blocks": []
     },
     {
@@ -794,6 +1260,18 @@
         "Syracuse University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ny/troy",
+      "name": "Troy",
+      "status": "coming_soon",
+      "schools": [
+        "Rensselaer Polytechnic Institute"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/39",
       "blocks": []
     },
     {
@@ -804,6 +1282,7 @@
         "University of Cincinnati"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -815,6 +1294,7 @@
         "Cleveland State University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -825,6 +1305,7 @@
         "Ohio State University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -835,6 +1316,7 @@
         "University of Oklahoma"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -845,16 +1327,51 @@
         "Oklahoma City University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ok/stillwater",
+      "name": "Stillwater",
+      "status": "coming_soon",
+      "schools": [
+        "Oklahoma State University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/40",
+      "blocks": []
+    },
+    {
+      "id": "ok/tulsa",
+      "name": "Tulsa",
+      "status": "coming_soon",
+      "schools": [
+        "University of Tulsa"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/41",
+      "blocks": []
+    },
+    {
+      "id": "or/corvallis",
+      "name": "Corvallis",
+      "status": "coming_soon",
+      "schools": [
+        "Oregon State University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/42",
       "blocks": []
     },
     {
       "id": "or/eugene",
       "name": "Eugene",
-      "status": "planned",
+      "status": "coming_soon",
       "schools": [
         "University of Oregon"
       ],
       "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/43",
       "blocks": []
     },
     {
@@ -865,6 +1382,7 @@
         "Portland State University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -877,6 +1395,7 @@
         "Temple University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -888,6 +1407,7 @@
         "University of Pittsburgh"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -898,16 +1418,41 @@
         "Penn State"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ri/providence",
+      "name": "Providence",
+      "status": "coming_soon",
+      "schools": [
+        "Brown University",
+        "Rhode Island School of Design"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/44",
+      "blocks": []
+    },
+    {
+      "id": "sc/clemson",
+      "name": "Clemson",
+      "status": "coming_soon",
+      "schools": [
+        "Clemson University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/45",
       "blocks": []
     },
     {
       "id": "sc/columbia",
       "name": "Columbia",
-      "status": "planned",
+      "status": "coming_soon",
       "schools": [
         "University of South Carolina"
       ],
       "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/46",
       "blocks": []
     },
     {
@@ -918,6 +1463,7 @@
         "University of Tennessee"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -928,6 +1474,7 @@
         "University of Memphis"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -938,16 +1485,18 @@
         "Vanderbilt University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
       "id": "tx/arlington",
       "name": "Arlington",
-      "status": "planned",
+      "status": "coming_soon",
       "schools": [
         "University of Texas at Arlington"
       ],
       "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/47",
       "blocks": []
     },
     {
@@ -958,6 +1507,18 @@
         "University of Texas at Austin"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "tx/college-station",
+      "name": "College Station",
+      "status": "coming_soon",
+      "schools": [
+        "Texas A&M University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/48",
       "blocks": []
     },
     {
@@ -968,6 +1529,18 @@
         "Southern Methodist University"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "tx/el-paso",
+      "name": "El Paso",
+      "status": "coming_soon",
+      "schools": [
+        "University of Texas at El Paso"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/49",
       "blocks": []
     },
     {
@@ -978,6 +1551,7 @@
         "Texas Christian University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -989,6 +1563,18 @@
         "University of Houston"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "tx/lubbock",
+      "name": "Lubbock",
+      "status": "coming_soon",
+      "schools": [
+        "Texas Tech University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/50",
       "blocks": []
     },
     {
@@ -999,16 +1585,29 @@
         "University of Texas at San Antonio"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "ut/provo",
+      "name": "Provo",
+      "status": "coming_soon",
+      "schools": [
+        "Brigham Young University"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/51",
       "blocks": []
     },
     {
       "id": "ut/salt-lake-city",
       "name": "Salt Lake City",
-      "status": "planned",
+      "status": "coming_soon",
       "schools": [
         "University of Utah"
       ],
       "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/52",
       "blocks": []
     },
     {
@@ -1019,6 +1618,29 @@
         "Virginia Tech Innovation Campus"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "va/blacksburg",
+      "name": "Blacksburg",
+      "status": "coming_soon",
+      "schools": [
+        "Virginia Tech"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/53",
+      "blocks": []
+    },
+    {
+      "id": "va/charlottesville",
+      "name": "Charlottesville",
+      "status": "coming_soon",
+      "schools": [
+        "University of Virginia"
+      ],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/54",
       "blocks": []
     },
     {
@@ -1029,6 +1651,7 @@
         "Old Dominion University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -1039,6 +1662,7 @@
         "Virginia Commonwealth University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -1049,6 +1673,25 @@
         "William & Mary"
       ],
       "public_data": false,
+      "vote": null,
+      "blocks": []
+    },
+    {
+      "id": "wa/bellevue",
+      "name": "Bellevue",
+      "status": "coming_soon",
+      "schools": [],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/55",
+      "blocks": []
+    },
+    {
+      "id": "wa/redmond",
+      "name": "Redmond",
+      "status": "coming_soon",
+      "schools": [],
+      "public_data": false,
+      "vote": "https://github.com/roadgnar/openstreet3d/issues/56",
       "blocks": []
     },
     {
@@ -1060,6 +1703,7 @@
         "Seattle University"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -1070,6 +1714,7 @@
         "University of Wisconsin Madison"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     },
     {
@@ -1081,6 +1726,7 @@
         "University of Wisconsin Milwaukee"
       ],
       "public_data": false,
+      "vote": null,
       "blocks": []
     }
   ]

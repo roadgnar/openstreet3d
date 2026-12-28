@@ -1,0 +1,11 @@
+{
+  "id": "ks/manhattan",
+  "name": "Manhattan",
+  "state": "KS",
+  "status": "coming_soon",
+  "schools": [
+    "Kansas State University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/25"
+}

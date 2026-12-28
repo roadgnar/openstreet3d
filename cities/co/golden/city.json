@@ -1,0 +1,11 @@
+{
+  "id": "co/golden",
+  "name": "Golden",
+  "state": "CO",
+  "status": "coming_soon",
+  "schools": [
+    "Colorado School of Mines"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/14"
+}

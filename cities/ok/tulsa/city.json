@@ -1,0 +1,11 @@
+{
+  "id": "ok/tulsa",
+  "name": "Tulsa",
+  "state": "OK",
+  "status": "coming_soon",
+  "schools": [
+    "University of Tulsa"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/41"
+}

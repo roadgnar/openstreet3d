@@ -2,10 +2,10 @@
 
 The fastest way is to let a coding agent read [AGENTS.md](AGENTS.md) and work with you. The steps are the same by hand.
 
-1. **Pick a block.** About 100 to 150 metres of a street you know. `python3 kit/o3c.py next` lists cities.
+1. **Pick a block.** About 100 to 150 metres of a street you know. `python3 kit/os3d.py next` lists cities.
 2. **Claim it.** Open a "Build a block" issue so nobody doubles up.
-3. **Build it.** `python3 kit/o3c.py new <state>/<city> <block>`, then fill in `block.json` using the [field guide](spec/README.md).
-4. **Check it.** `python3 kit/o3c.py index`, then `python3 kit/o3c.py check`.
+3. **Build it.** `python3 kit/os3d.py new <state>/<city> <block>`, then fill in `block.json` using the [field guide](spec/README.md).
+4. **Check it.** `python3 kit/os3d.py index`, then `python3 kit/os3d.py check`.
 5. **Send it.** Open a pull request with one block in it. A maintainer reviews it.
 
 ## What gets merged

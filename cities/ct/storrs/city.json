@@ -1,0 +1,11 @@
+{
+  "id": "ct/storrs",
+  "name": "Storrs",
+  "state": "CT",
+  "status": "coming_soon",
+  "schools": [
+    "University of Connecticut"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/15"
+}

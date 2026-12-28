@@ -2,9 +2,10 @@
   "id": "tx/arlington",
   "name": "Arlington",
   "state": "TX",
-  "status": "planned",
+  "status": "coming_soon",
   "schools": [
     "University of Texas at Arlington"
   ],
-  "public_data": []
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/47"
 }

@@ -1,0 +1,11 @@
+{
+  "id": "nc/chapel-hill",
+  "name": "Chapel Hill",
+  "state": "NC",
+  "status": "coming_soon",
+  "schools": [
+    "UNC Chapel Hill"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/33"
+}

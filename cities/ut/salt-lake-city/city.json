@@ -2,9 +2,10 @@
   "id": "ut/salt-lake-city",
   "name": "Salt Lake City",
   "state": "UT",
-  "status": "planned",
+  "status": "coming_soon",
   "schools": [
     "University of Utah"
   ],
-  "public_data": []
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/52"
 }

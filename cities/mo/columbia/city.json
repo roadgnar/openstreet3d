@@ -1,0 +1,11 @@
+{
+  "id": "mo/columbia",
+  "name": "Columbia",
+  "state": "MO",
+  "status": "coming_soon",
+  "schools": [
+    "University of Missouri"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/31"
+}

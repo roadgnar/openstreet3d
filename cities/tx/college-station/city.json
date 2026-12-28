@@ -1,0 +1,11 @@
+{
+  "id": "tx/college-station",
+  "name": "College Station",
+  "state": "TX",
+  "status": "coming_soon",
+  "schools": [
+    "Texas A&M University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/48"
+}

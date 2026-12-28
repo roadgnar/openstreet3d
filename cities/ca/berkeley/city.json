@@ -1,0 +1,11 @@
+{
+  "id": "ca/berkeley",
+  "name": "Berkeley",
+  "state": "CA",
+  "status": "coming_soon",
+  "schools": [
+    "UC Berkeley"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/4"
+}

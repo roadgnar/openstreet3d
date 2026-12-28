@@ -1,0 +1,11 @@
+{
+  "id": "in/west-lafayette",
+  "name": "West Lafayette",
+  "state": "IN",
+  "status": "coming_soon",
+  "schools": [
+    "Purdue University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/23"
+}

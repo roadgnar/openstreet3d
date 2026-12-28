@@ -1,0 +1,11 @@
+{
+  "id": "hi/honolulu",
+  "name": "Honolulu",
+  "state": "HI",
+  "status": "coming_soon",
+  "schools": [
+    "University of Hawaii at Manoa"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/17"
+}

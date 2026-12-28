@@ -2,7 +2,7 @@
 
 One block is one `block.json` file. It says what is on the street, where it is, and how we know. It may change before 1.0, and feedback is welcome.
 
-`python3 kit/o3c.py check` enforces everything marked required here.
+`python3 kit/os3d.py check` enforces everything marked required here.
 
 ## The block
 

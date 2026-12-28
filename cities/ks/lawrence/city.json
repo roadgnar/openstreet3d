@@ -2,9 +2,10 @@
   "id": "ks/lawrence",
   "name": "Lawrence",
   "state": "KS",
-  "status": "planned",
+  "status": "coming_soon",
   "schools": [
     "University of Kansas"
   ],
-  "public_data": []
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/24"
 }

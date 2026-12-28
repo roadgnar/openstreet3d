@@ -1,0 +1,11 @@
+{
+  "id": "ca/pasadena",
+  "name": "Pasadena",
+  "state": "CA",
+  "status": "coming_soon",
+  "schools": [
+    "Caltech"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/8"
+}

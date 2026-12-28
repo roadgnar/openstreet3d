@@ -1,0 +1,11 @@
+{
+  "id": "ok/stillwater",
+  "name": "Stillwater",
+  "state": "OK",
+  "status": "coming_soon",
+  "schools": [
+    "Oklahoma State University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/40"
+}

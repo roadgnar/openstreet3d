@@ -1,0 +1,11 @@
+{
+  "id": "ar/fayetteville",
+  "name": "Fayetteville",
+  "state": "AR",
+  "status": "coming_soon",
+  "schools": [
+    "University of Arkansas"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/2"
+}

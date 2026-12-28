@@ -5,11 +5,11 @@ You are helping someone build a real city block in open 3D data. Python 3.9+ is 
 ## Quick start
 
 ```sh
-python3 kit/o3c.py next --json                    # cities to work on, best first
-python3 kit/o3c.py next --school "georgia tech"   # find a city by school
-python3 kit/o3c.py new ga/atlanta tech-square     # create a block
-python3 kit/o3c.py index                          # rebuild the lists
-python3 kit/o3c.py check --json                   # must report "ok": true
+python3 kit/os3d.py next --json                    # cities to work on, best first
+python3 kit/os3d.py next --school "georgia tech"   # find a city by school
+python3 kit/os3d.py new ga/atlanta tech-square     # create a block
+python3 kit/os3d.py index                          # rebuild the lists
+python3 kit/os3d.py check --json                   # must report "ok": true
 python3 -m unittest discover -s kit               # only if you changed kit/
 ```
 
@@ -39,9 +39,13 @@ python3 -m unittest discover -s kit               # only if you changed kit/
 
 ## Adding a city
 
-Create `cities/<state>/<city>/city.json` by copying a neighbour, set `status` to `planned`, then run `index` and `check`.
+Create `cities/<state>/<city>/city.json` by copying a neighbour, set `status` to `planned`, then add its `[longitude, latitude]` to `site/coordinates.json`. Run `index`, `check` and `node site/build.mjs`.
+
+## Changing the website
+
+`node site/build.mjs` writes the site to `site/dist`. It needs Node 18+ and nothing else. City pages, the format page and the agent guide are made from the files in this repo.
 
 ## Status words
 
-- City: `planned`, `in_progress`, `live`
+- City: `coming_soon`, `planned`, `in_progress`, `live`. For `coming_soon`, Cyvl has not mapped the city yet. People can vote for it at its `vote` link, or build a block from open data now.
 - Block: `draft`, `review`, `live`. Contributors use `draft` and `review`. A maintainer sets `live`.

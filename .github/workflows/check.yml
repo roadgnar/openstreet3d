@@ -13,5 +13,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: python3 kit/o3c.py check
+      - run: python3 kit/os3d.py check
       - run: python3 -m unittest discover -s kit
+      - run: node site/build.mjs

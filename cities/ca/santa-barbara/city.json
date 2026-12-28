@@ -1,0 +1,11 @@
+{
+  "id": "ca/santa-barbara",
+  "name": "Santa Barbara",
+  "state": "CA",
+  "status": "coming_soon",
+  "schools": [
+    "UC Santa Barbara"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/10"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "tx/el-paso",
+  "name": "El Paso",
+  "state": "TX",
+  "status": "coming_soon",
+  "schools": [
+    "University of Texas at El Paso"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/49"
+}

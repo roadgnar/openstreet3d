@@ -1,0 +1,11 @@
+{
+  "id": "mi/east-lansing",
+  "name": "East Lansing",
+  "state": "MI",
+  "status": "coming_soon",
+  "schools": [
+    "Michigan State University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/30"
+}

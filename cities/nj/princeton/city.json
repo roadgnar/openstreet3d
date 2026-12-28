@@ -1,0 +1,11 @@
+{
+  "id": "nj/princeton",
+  "name": "Princeton",
+  "state": "NJ",
+  "status": "coming_soon",
+  "schools": [
+    "Princeton University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/36"
+}

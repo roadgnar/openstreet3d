@@ -1,0 +1,11 @@
+{
+  "id": "de/newark",
+  "name": "Newark",
+  "state": "DE",
+  "status": "coming_soon",
+  "schools": [
+    "University of Delaware"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/16"
+}

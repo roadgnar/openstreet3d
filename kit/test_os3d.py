@@ -5,9 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import o3c
+import os3d
 
-GOOD = json.loads((o3c.ROOT / "examples/tiny-block/block.json").read_text())
+GOOD = json.loads((os3d.ROOT / "examples/tiny-block/block.json").read_text())
 
 
 class CheckBlock(unittest.TestCase):
@@ -18,7 +18,7 @@ class CheckBlock(unittest.TestCase):
             folder = Path(d) / "tiny-block"
             folder.mkdir()
             (folder / "block.json").write_text(json.dumps(b))
-            return o3c.check_block(folder)
+            return os3d.check_block(folder)
 
     def test_example_passes(self):
         self.assertEqual(self.problems(), [])
@@ -36,7 +36,7 @@ class CheckBlock(unittest.TestCase):
         self.assertTrue(self.problems(elements=[base, base]))
 
     def test_repo_is_clean(self):
-        self.assertEqual(o3c.check_all(), {})
+        self.assertEqual(os3d.check_all(), {})
 
 
 if __name__ == "__main__":

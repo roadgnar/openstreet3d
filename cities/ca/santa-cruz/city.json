@@ -1,0 +1,11 @@
+{
+  "id": "ca/santa-cruz",
+  "name": "Santa Cruz",
+  "state": "CA",
+  "status": "coming_soon",
+  "schools": [
+    "UC Santa Cruz"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/12"
+}

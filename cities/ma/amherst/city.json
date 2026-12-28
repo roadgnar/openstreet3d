@@ -1,0 +1,11 @@
+{
+  "id": "ma/amherst",
+  "name": "Amherst",
+  "state": "MA",
+  "status": "coming_soon",
+  "schools": [
+    "UMass Amherst"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/27"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ca/riverside",
+  "name": "Riverside",
+  "state": "CA",
+  "status": "coming_soon",
+  "schools": [
+    "UC Riverside"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/9"
+}

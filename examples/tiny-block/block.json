@@ -5,12 +5,12 @@
   "city": "example/nowhere",
   "status": "draft",
   "origin": [-100.0, 40.0],
-  "attribution": "Open 3D Cities, built by Cyvl and contributors",
+  "attribution": "OpenStreet3D, built by Cyvl and contributors",
   "sources": [
     {
       "id": "demo",
       "title": "Made up values that show the format",
-      "url": "https://github.com/roadgnar/open-3d-cities",
+      "url": "https://github.com/roadgnar/openstreet3d",
       "date": "2026-12-28",
       "license": "CC-BY-4.0"
     }

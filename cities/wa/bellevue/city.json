@@ -1,0 +1,9 @@
+{
+  "id": "wa/bellevue",
+  "name": "Bellevue",
+  "state": "WA",
+  "status": "coming_soon",
+  "schools": [],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/55"
+}

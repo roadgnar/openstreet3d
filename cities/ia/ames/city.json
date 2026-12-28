@@ -1,0 +1,11 @@
+{
+  "id": "ia/ames",
+  "name": "Ames",
+  "state": "IA",
+  "status": "coming_soon",
+  "schools": [
+    "Iowa State University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/18"
+}

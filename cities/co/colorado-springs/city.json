@@ -1,0 +1,11 @@
+{
+  "id": "co/colorado-springs",
+  "name": "Colorado Springs",
+  "state": "CO",
+  "status": "coming_soon",
+  "schools": [
+    "University of Colorado Colorado Springs"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/13"
+}

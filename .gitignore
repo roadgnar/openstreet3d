@@ -7,3 +7,4 @@ node_modules/
 private/
 .vercel/
 .claude/settings.local.json
+site/dist/

@@ -1,0 +1,11 @@
+{
+  "id": "nh/hanover",
+  "name": "Hanover",
+  "state": "NH",
+  "status": "coming_soon",
+  "schools": [
+    "Dartmouth College"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/34"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "il/urbana",
+  "name": "Urbana",
+  "state": "IL",
+  "status": "coming_soon",
+  "schools": [
+    "University of Illinois Urbana-Champaign"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/22"
+}

@@ -2,9 +2,10 @@
   "id": "ma/medford",
   "name": "Medford",
   "state": "MA",
-  "status": "planned",
+  "status": "coming_soon",
   "schools": [
     "Tufts University"
   ],
-  "public_data": []
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/28"
 }

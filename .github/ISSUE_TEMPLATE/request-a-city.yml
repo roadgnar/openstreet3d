@@ -1,0 +1,12 @@
+name: Ask us to map a city
+description: Your city is not on the list yet
+title: "Map this city: "
+labels: ["city-vote"]
+body:
+  - type: input
+    id: city
+    attributes: { label: "City and state" }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "Why this city? Tell us about schools, clubs or streets worth mapping" }

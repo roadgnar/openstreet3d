@@ -1,0 +1,11 @@
+{
+  "id": "ny/stony-brook",
+  "name": "Stony Brook",
+  "state": "NY",
+  "status": "coming_soon",
+  "schools": [
+    "Stony Brook University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/38"
+}

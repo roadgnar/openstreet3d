@@ -2,9 +2,10 @@
   "id": "or/eugene",
   "name": "Eugene",
   "state": "OR",
-  "status": "planned",
+  "status": "coming_soon",
   "schools": [
     "University of Oregon"
   ],
-  "public_data": []
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/43"
 }

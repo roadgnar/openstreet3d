@@ -1,0 +1,14 @@
+{
+  "id": "il/chicago",
+  "name": "Chicago",
+  "state": "IL",
+  "status": "coming_soon",
+  "schools": [
+    "University of Chicago",
+    "University of Illinois Chicago",
+    "Illinois Institute of Technology",
+    "DePaul University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/20"
+}

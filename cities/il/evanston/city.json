@@ -1,0 +1,11 @@
+{
+  "id": "il/evanston",
+  "name": "Evanston",
+  "state": "IL",
+  "status": "coming_soon",
+  "schools": [
+    "Northwestern University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/21"
+}

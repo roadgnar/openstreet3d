@@ -1,0 +1,11 @@
+{
+  "id": "ms/starkville",
+  "name": "Starkville",
+  "state": "MS",
+  "status": "coming_soon",
+  "schools": [
+    "Mississippi State University"
+  ],
+  "public_data": [],
+  "vote": "https://github.com/roadgnar/openstreet3d/issues/32"
+}
