@@ -1,0 +1,11 @@
+{
+  "id": "wi/milwaukee",
+  "name": "Milwaukee",
+  "state": "WI",
+  "status": "planned",
+  "schools": [
+    "Marquette University",
+    "University of Wisconsin Milwaukee"
+  ],
+  "public_data": []
+}

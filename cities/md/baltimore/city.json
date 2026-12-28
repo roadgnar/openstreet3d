@@ -1,0 +1,11 @@
+{
+  "id": "md/baltimore",
+  "name": "Baltimore",
+  "state": "MD",
+  "status": "planned",
+  "schools": [
+    "Johns Hopkins University",
+    "University of Maryland, Baltimore County"
+  ],
+  "public_data": []
+}

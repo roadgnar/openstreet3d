@@ -1,0 +1,10 @@
+{
+  "id": "sc/columbia",
+  "name": "Columbia",
+  "state": "SC",
+  "status": "planned",
+  "schools": [
+    "University of South Carolina"
+  ],
+  "public_data": []
+}

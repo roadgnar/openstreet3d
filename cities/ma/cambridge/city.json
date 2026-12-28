@@ -1,0 +1,11 @@
+{
+  "id": "ma/cambridge",
+  "name": "Cambridge",
+  "state": "MA",
+  "status": "planned",
+  "schools": [
+    "MIT",
+    "Harvard University"
+  ],
+  "public_data": []
+}

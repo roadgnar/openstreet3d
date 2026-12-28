@@ -1,0 +1,10 @@
+{
+  "id": "la/baton-rouge",
+  "name": "Baton Rouge",
+  "state": "LA",
+  "status": "planned",
+  "schools": [
+    "Louisiana State University"
+  ],
+  "public_data": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ny/albany",
+  "name": "Albany",
+  "state": "NY",
+  "status": "planned",
+  "schools": [
+    "University at Albany"
+  ],
+  "public_data": []
+}

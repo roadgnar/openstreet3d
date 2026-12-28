@@ -1,0 +1,11 @@
+{
+  "id": "nj/newark",
+  "name": "Newark",
+  "state": "NJ",
+  "status": "planned",
+  "schools": [
+    "New Jersey Institute of Technology",
+    "Rutgers University Newark"
+  ],
+  "public_data": []
+}

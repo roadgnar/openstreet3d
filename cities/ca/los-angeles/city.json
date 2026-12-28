@@ -1,0 +1,11 @@
+{
+  "id": "ca/los-angeles",
+  "name": "Los Angeles",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "UCLA",
+    "University of Southern California"
+  ],
+  "public_data": []
+}

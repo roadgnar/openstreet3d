@@ -1,0 +1,10 @@
+{
+  "id": "nv/las-vegas",
+  "name": "Las Vegas",
+  "state": "NV",
+  "status": "planned",
+  "schools": [
+    "University of Nevada, Las Vegas"
+  ],
+  "public_data": []
+}

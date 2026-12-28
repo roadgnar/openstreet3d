@@ -1,0 +1,10 @@
+{
+  "id": "ca/long-beach",
+  "name": "Long Beach",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "Cal State Long Beach"
+  ],
+  "public_data": []
+}

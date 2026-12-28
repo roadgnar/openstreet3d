@@ -1,0 +1,10 @@
+{
+  "id": "co/fort-collins",
+  "name": "Fort Collins",
+  "state": "CO",
+  "status": "planned",
+  "schools": [
+    "Colorado State University"
+  ],
+  "public_data": []
+}

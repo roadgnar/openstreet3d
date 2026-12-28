@@ -1,0 +1,15 @@
+name: Build a block
+description: Claim or suggest a block
+title: "Block: "
+body:
+  - type: input
+    id: where
+    attributes: { label: City and street, placeholder: "Cambridge, MA: Mass Ave from Albany St to Vassar St" }
+    validations: { required: true }
+  - type: dropdown
+    id: who
+    attributes: { label: "Who will build it?", options: ["I will", "I am only suggesting it"] }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "Why this block, and any open data you know of" }

@@ -1,0 +1,10 @@
+{
+  "id": "oh/columbus",
+  "name": "Columbus",
+  "state": "OH",
+  "status": "planned",
+  "schools": [
+    "Ohio State University"
+  ],
+  "public_data": []
+}

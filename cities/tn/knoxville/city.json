@@ -1,0 +1,10 @@
+{
+  "id": "tn/knoxville",
+  "name": "Knoxville",
+  "state": "TN",
+  "status": "planned",
+  "schools": [
+    "University of Tennessee"
+  ],
+  "public_data": []
+}

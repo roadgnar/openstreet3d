@@ -1,0 +1,10 @@
+{
+  "id": "tn/nashville",
+  "name": "Nashville",
+  "state": "TN",
+  "status": "planned",
+  "schools": [
+    "Vanderbilt University"
+  ],
+  "public_data": []
+}

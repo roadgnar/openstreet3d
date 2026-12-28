@@ -1,0 +1,11 @@
+{
+  "id": "mo/st-louis",
+  "name": "St. Louis",
+  "state": "MO",
+  "status": "planned",
+  "schools": [
+    "Washington University in St. Louis",
+    "Saint Louis University"
+  ],
+  "public_data": []
+}

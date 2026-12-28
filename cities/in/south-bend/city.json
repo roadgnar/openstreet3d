@@ -1,0 +1,10 @@
+{
+  "id": "in/south-bend",
+  "name": "South Bend",
+  "state": "IN",
+  "status": "planned",
+  "schools": [
+    "University of Notre Dame"
+  ],
+  "public_data": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "in/bloomington",
+  "name": "Bloomington",
+  "state": "IN",
+  "status": "planned",
+  "schools": [
+    "Indiana University"
+  ],
+  "public_data": []
+}

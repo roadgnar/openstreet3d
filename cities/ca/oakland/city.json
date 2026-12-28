@@ -1,0 +1,10 @@
+{
+  "id": "ca/oakland",
+  "name": "Oakland",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "Northeastern University Oakland"
+  ],
+  "public_data": []
+}

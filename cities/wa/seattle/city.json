@@ -1,0 +1,11 @@
+{
+  "id": "wa/seattle",
+  "name": "Seattle",
+  "state": "WA",
+  "status": "planned",
+  "schools": [
+    "University of Washington",
+    "Seattle University"
+  ],
+  "public_data": []
+}

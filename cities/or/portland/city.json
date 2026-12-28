@@ -1,0 +1,10 @@
+{
+  "id": "or/portland",
+  "name": "Portland",
+  "state": "OR",
+  "status": "planned",
+  "schools": [
+    "Portland State University"
+  ],
+  "public_data": []
+}

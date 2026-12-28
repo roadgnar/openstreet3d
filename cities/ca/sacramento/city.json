@@ -1,0 +1,10 @@
+{
+  "id": "ca/sacramento",
+  "name": "Sacramento",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "Sacramento State"
+  ],
+  "public_data": []
+}

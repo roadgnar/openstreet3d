@@ -1,0 +1,12 @@
+name: I work for a city or a school
+description: Point us to open data, or bring a team or class
+title: "City or school: "
+body:
+  - type: input
+    id: org
+    attributes: { label: City or school }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: "What should we know?", description: "This is public. Please leave out private contact details." }
+    validations: { required: true }

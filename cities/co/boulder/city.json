@@ -1,0 +1,10 @@
+{
+  "id": "co/boulder",
+  "name": "Boulder",
+  "state": "CO",
+  "status": "planned",
+  "schools": [
+    "University of Colorado Boulder"
+  ],
+  "public_data": []
+}

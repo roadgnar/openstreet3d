@@ -1,0 +1,10 @@
+{
+  "id": "ca/bakersfield",
+  "name": "Bakersfield",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "Cal State Bakersfield"
+  ],
+  "public_data": []
+}

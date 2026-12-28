@@ -1,0 +1,11 @@
+{
+  "id": "mn/saint-paul",
+  "name": "Saint Paul",
+  "state": "MN",
+  "status": "planned",
+  "schools": [
+    "University of Minnesota",
+    "Macalester College"
+  ],
+  "public_data": []
+}

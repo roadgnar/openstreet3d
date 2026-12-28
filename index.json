@@ -1,0 +1,1087 @@
+{
+  "spec": "0.1",
+  "states": [
+    "ak",
+    "al",
+    "ar",
+    "az",
+    "ca",
+    "co",
+    "ct",
+    "dc",
+    "de",
+    "fl",
+    "ga",
+    "hi",
+    "ia",
+    "id",
+    "il",
+    "in",
+    "ks",
+    "ky",
+    "la",
+    "ma",
+    "md",
+    "me",
+    "mi",
+    "mn",
+    "mo",
+    "ms",
+    "mt",
+    "nc",
+    "nd",
+    "ne",
+    "nh",
+    "nj",
+    "nm",
+    "nv",
+    "ny",
+    "oh",
+    "ok",
+    "or",
+    "pa",
+    "ri",
+    "sc",
+    "sd",
+    "tn",
+    "tx",
+    "ut",
+    "va",
+    "vt",
+    "wa",
+    "wi",
+    "wv",
+    "wy"
+  ],
+  "cities": [
+    {
+      "id": "al/auburn",
+      "name": "Auburn",
+      "status": "planned",
+      "schools": [
+        "Auburn University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "al/birmingham",
+      "name": "Birmingham",
+      "status": "planned",
+      "schools": [
+        "University of Alabama at Birmingham"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "al/huntsville",
+      "name": "Huntsville",
+      "status": "planned",
+      "schools": [
+        "University of Alabama in Huntsville"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "az/phoenix",
+      "name": "Phoenix",
+      "status": "planned",
+      "schools": [
+        "Arizona State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "az/tucson",
+      "name": "Tucson",
+      "status": "planned",
+      "schools": [
+        "University of Arizona"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/bakersfield",
+      "name": "Bakersfield",
+      "status": "planned",
+      "schools": [
+        "Cal State Bakersfield"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/fresno",
+      "name": "Fresno",
+      "status": "planned",
+      "schools": [
+        "Fresno State"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/irvine",
+      "name": "Irvine",
+      "status": "planned",
+      "schools": [
+        "UC Irvine"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/long-beach",
+      "name": "Long Beach",
+      "status": "planned",
+      "schools": [
+        "Cal State Long Beach"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/los-angeles",
+      "name": "Los Angeles",
+      "status": "planned",
+      "schools": [
+        "UCLA",
+        "University of Southern California"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/oakland",
+      "name": "Oakland",
+      "status": "planned",
+      "schools": [
+        "Northeastern University Oakland"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/sacramento",
+      "name": "Sacramento",
+      "status": "planned",
+      "schools": [
+        "Sacramento State"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/san-diego",
+      "name": "San Diego",
+      "status": "planned",
+      "schools": [
+        "UC San Diego",
+        "San Diego State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/san-francisco",
+      "name": "San Francisco",
+      "status": "planned",
+      "schools": [
+        "San Francisco State University",
+        "University of San Francisco"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/san-jose",
+      "name": "San Jose",
+      "status": "planned",
+      "schools": [
+        "San Jose State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/san-luis-obispo",
+      "name": "San Luis Obispo",
+      "status": "planned",
+      "schools": [
+        "Cal Poly San Luis Obispo"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ca/stanford",
+      "name": "Stanford",
+      "status": "planned",
+      "schools": [
+        "Stanford University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "co/boulder",
+      "name": "Boulder",
+      "status": "planned",
+      "schools": [
+        "University of Colorado Boulder"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "co/denver",
+      "name": "Denver",
+      "status": "planned",
+      "schools": [
+        "University of Denver",
+        "University of Colorado Denver"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "co/fort-collins",
+      "name": "Fort Collins",
+      "status": "planned",
+      "schools": [
+        "Colorado State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ct/bridgeport",
+      "name": "Bridgeport",
+      "status": "planned",
+      "schools": [
+        "University of Bridgeport"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ct/hartford",
+      "name": "Hartford",
+      "status": "planned",
+      "schools": [
+        "Trinity College"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ct/new-haven",
+      "name": "New Haven",
+      "status": "planned",
+      "schools": [
+        "Yale University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "dc/washington",
+      "name": "Washington",
+      "status": "planned",
+      "schools": [
+        "Georgetown University",
+        "George Washington University",
+        "Howard University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "fl/gainesville",
+      "name": "Gainesville",
+      "status": "planned",
+      "schools": [
+        "University of Florida"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "fl/jacksonville",
+      "name": "Jacksonville",
+      "status": "planned",
+      "schools": [
+        "University of North Florida"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "fl/miami",
+      "name": "Miami",
+      "status": "planned",
+      "schools": [
+        "University of Miami",
+        "Florida International University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "fl/orlando",
+      "name": "Orlando",
+      "status": "planned",
+      "schools": [
+        "University of Central Florida"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "fl/tallahassee",
+      "name": "Tallahassee",
+      "status": "planned",
+      "schools": [
+        "Florida State University",
+        "Florida A&M University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "fl/tampa",
+      "name": "Tampa",
+      "status": "planned",
+      "schools": [
+        "University of South Florida"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ga/athens",
+      "name": "Athens",
+      "status": "planned",
+      "schools": [
+        "University of Georgia"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ga/atlanta",
+      "name": "Atlanta",
+      "status": "planned",
+      "schools": [
+        "Georgia Tech",
+        "Emory University",
+        "Georgia State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "id/boise",
+      "name": "Boise",
+      "status": "planned",
+      "schools": [
+        "Boise State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "in/bloomington",
+      "name": "Bloomington",
+      "status": "planned",
+      "schools": [
+        "Indiana University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "in/indianapolis",
+      "name": "Indianapolis",
+      "status": "planned",
+      "schools": [
+        "Indiana University Indianapolis"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "in/south-bend",
+      "name": "South Bend",
+      "status": "planned",
+      "schools": [
+        "University of Notre Dame"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ks/lawrence",
+      "name": "Lawrence",
+      "status": "planned",
+      "schools": [
+        "University of Kansas"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ky/louisville",
+      "name": "Louisville",
+      "status": "planned",
+      "schools": [
+        "University of Louisville"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "la/baton-rouge",
+      "name": "Baton Rouge",
+      "status": "planned",
+      "schools": [
+        "Louisiana State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "la/new-orleans",
+      "name": "New Orleans",
+      "status": "planned",
+      "schools": [
+        "Tulane University",
+        "University of New Orleans"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ma/boston",
+      "name": "Boston",
+      "status": "planned",
+      "schools": [
+        "Northeastern University",
+        "Boston University",
+        "UMass Boston"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ma/cambridge",
+      "name": "Cambridge",
+      "status": "planned",
+      "schools": [
+        "MIT",
+        "Harvard University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ma/lowell",
+      "name": "Lowell",
+      "status": "planned",
+      "schools": [
+        "UMass Lowell"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ma/medford",
+      "name": "Medford",
+      "status": "planned",
+      "schools": [
+        "Tufts University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ma/newton",
+      "name": "Newton",
+      "status": "planned",
+      "schools": [
+        "Boston College"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ma/somerville",
+      "name": "Somerville",
+      "status": "planned",
+      "schools": [
+        "Tufts University"
+      ],
+      "public_data": true,
+      "blocks": []
+    },
+    {
+      "id": "ma/wellesley",
+      "name": "Wellesley",
+      "status": "planned",
+      "schools": [
+        "Wellesley College"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ma/worcester",
+      "name": "Worcester",
+      "status": "planned",
+      "schools": [
+        "Worcester Polytechnic Institute",
+        "Clark University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "md/baltimore",
+      "name": "Baltimore",
+      "status": "planned",
+      "schools": [
+        "Johns Hopkins University",
+        "University of Maryland, Baltimore County"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "mi/ann-arbor",
+      "name": "Ann Arbor",
+      "status": "planned",
+      "schools": [
+        "University of Michigan"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "mi/detroit",
+      "name": "Detroit",
+      "status": "planned",
+      "schools": [
+        "Wayne State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "mi/lansing",
+      "name": "Lansing",
+      "status": "planned",
+      "schools": [
+        "Michigan State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "mn/minneapolis",
+      "name": "Minneapolis",
+      "status": "planned",
+      "schools": [
+        "University of Minnesota"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "mn/saint-paul",
+      "name": "Saint Paul",
+      "status": "planned",
+      "schools": [
+        "University of Minnesota",
+        "Macalester College"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "mo/kansas-city",
+      "name": "Kansas City",
+      "status": "planned",
+      "schools": [
+        "University of Missouri Kansas City"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "mo/st-louis",
+      "name": "St. Louis",
+      "status": "planned",
+      "schools": [
+        "Washington University in St. Louis",
+        "Saint Louis University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "nc/charlotte",
+      "name": "Charlotte",
+      "status": "planned",
+      "schools": [
+        "UNC Charlotte"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "nc/durham",
+      "name": "Durham",
+      "status": "planned",
+      "schools": [
+        "Duke University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "nc/raleigh",
+      "name": "Raleigh",
+      "status": "planned",
+      "schools": [
+        "North Carolina State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ne/lincoln",
+      "name": "Lincoln",
+      "status": "planned",
+      "schools": [
+        "University of Nebraska Lincoln"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ne/omaha",
+      "name": "Omaha",
+      "status": "planned",
+      "schools": [
+        "University of Nebraska Omaha"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "nj/hoboken",
+      "name": "Hoboken",
+      "status": "planned",
+      "schools": [
+        "Stevens Institute of Technology"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "nj/jersey-city",
+      "name": "Jersey City",
+      "status": "planned",
+      "schools": [
+        "New Jersey City University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "nj/newark",
+      "name": "Newark",
+      "status": "planned",
+      "schools": [
+        "New Jersey Institute of Technology",
+        "Rutgers University Newark"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "nm/albuquerque",
+      "name": "Albuquerque",
+      "status": "planned",
+      "schools": [
+        "University of New Mexico"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "nv/las-vegas",
+      "name": "Las Vegas",
+      "status": "planned",
+      "schools": [
+        "University of Nevada, Las Vegas"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "nv/reno",
+      "name": "Reno",
+      "status": "planned",
+      "schools": [
+        "University of Nevada, Reno"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ny/albany",
+      "name": "Albany",
+      "status": "planned",
+      "schools": [
+        "University at Albany"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ny/buffalo",
+      "name": "Buffalo",
+      "status": "planned",
+      "schools": [
+        "University at Buffalo"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ny/new-york-city",
+      "name": "New York City",
+      "status": "planned",
+      "schools": [
+        "Columbia University",
+        "New York University",
+        "Cornell Tech"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ny/rochester",
+      "name": "Rochester",
+      "status": "planned",
+      "schools": [
+        "University of Rochester",
+        "Rochester Institute of Technology"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ny/syracuse",
+      "name": "Syracuse",
+      "status": "planned",
+      "schools": [
+        "Syracuse University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "oh/cincinnati",
+      "name": "Cincinnati",
+      "status": "planned",
+      "schools": [
+        "University of Cincinnati"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "oh/cleveland",
+      "name": "Cleveland",
+      "status": "planned",
+      "schools": [
+        "Case Western Reserve University",
+        "Cleveland State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "oh/columbus",
+      "name": "Columbus",
+      "status": "planned",
+      "schools": [
+        "Ohio State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ok/norman",
+      "name": "Norman",
+      "status": "planned",
+      "schools": [
+        "University of Oklahoma"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ok/oklahoma-city",
+      "name": "Oklahoma City",
+      "status": "planned",
+      "schools": [
+        "Oklahoma City University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "or/eugene",
+      "name": "Eugene",
+      "status": "planned",
+      "schools": [
+        "University of Oregon"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "or/portland",
+      "name": "Portland",
+      "status": "planned",
+      "schools": [
+        "Portland State University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "pa/philadelphia",
+      "name": "Philadelphia",
+      "status": "planned",
+      "schools": [
+        "University of Pennsylvania",
+        "Drexel University",
+        "Temple University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "pa/pittsburgh",
+      "name": "Pittsburgh",
+      "status": "planned",
+      "schools": [
+        "Carnegie Mellon University",
+        "University of Pittsburgh"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "pa/state-college",
+      "name": "State College",
+      "status": "planned",
+      "schools": [
+        "Penn State"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "sc/columbia",
+      "name": "Columbia",
+      "status": "planned",
+      "schools": [
+        "University of South Carolina"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "tn/knoxville",
+      "name": "Knoxville",
+      "status": "planned",
+      "schools": [
+        "University of Tennessee"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "tn/memphis",
+      "name": "Memphis",
+      "status": "planned",
+      "schools": [
+        "University of Memphis"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "tn/nashville",
+      "name": "Nashville",
+      "status": "planned",
+      "schools": [
+        "Vanderbilt University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "tx/arlington",
+      "name": "Arlington",
+      "status": "planned",
+      "schools": [
+        "University of Texas at Arlington"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "tx/austin",
+      "name": "Austin",
+      "status": "planned",
+      "schools": [
+        "University of Texas at Austin"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "tx/dallas",
+      "name": "Dallas",
+      "status": "planned",
+      "schools": [
+        "Southern Methodist University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "tx/fort-worth",
+      "name": "Fort Worth",
+      "status": "planned",
+      "schools": [
+        "Texas Christian University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "tx/houston",
+      "name": "Houston",
+      "status": "planned",
+      "schools": [
+        "Rice University",
+        "University of Houston"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "tx/san-antonio",
+      "name": "San Antonio",
+      "status": "planned",
+      "schools": [
+        "University of Texas at San Antonio"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "ut/salt-lake-city",
+      "name": "Salt Lake City",
+      "status": "planned",
+      "schools": [
+        "University of Utah"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "va/alexandria",
+      "name": "Alexandria",
+      "status": "planned",
+      "schools": [
+        "Virginia Tech Innovation Campus"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "va/norfolk",
+      "name": "Norfolk",
+      "status": "planned",
+      "schools": [
+        "Old Dominion University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "va/richmond",
+      "name": "Richmond",
+      "status": "planned",
+      "schools": [
+        "Virginia Commonwealth University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "va/williamsburg",
+      "name": "Williamsburg",
+      "status": "planned",
+      "schools": [
+        "William & Mary"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "wa/seattle",
+      "name": "Seattle",
+      "status": "planned",
+      "schools": [
+        "University of Washington",
+        "Seattle University"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "wi/madison",
+      "name": "Madison",
+      "status": "planned",
+      "schools": [
+        "University of Wisconsin Madison"
+      ],
+      "public_data": false,
+      "blocks": []
+    },
+    {
+      "id": "wi/milwaukee",
+      "name": "Milwaukee",
+      "status": "planned",
+      "schools": [
+        "Marquette University",
+        "University of Wisconsin Milwaukee"
+      ],
+      "public_data": false,
+      "blocks": []
+    }
+  ]
+}

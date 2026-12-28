@@ -1,0 +1,10 @@
+{
+  "id": "nj/hoboken",
+  "name": "Hoboken",
+  "state": "NJ",
+  "status": "planned",
+  "schools": [
+    "Stevens Institute of Technology"
+  ],
+  "public_data": []
+}

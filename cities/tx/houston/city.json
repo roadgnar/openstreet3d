@@ -1,0 +1,11 @@
+{
+  "id": "tx/houston",
+  "name": "Houston",
+  "state": "TX",
+  "status": "planned",
+  "schools": [
+    "Rice University",
+    "University of Houston"
+  ],
+  "public_data": []
+}

@@ -1,0 +1,12 @@
+{
+  "id": "pa/philadelphia",
+  "name": "Philadelphia",
+  "state": "PA",
+  "status": "planned",
+  "schools": [
+    "University of Pennsylvania",
+    "Drexel University",
+    "Temple University"
+  ],
+  "public_data": []
+}

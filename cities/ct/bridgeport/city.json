@@ -1,0 +1,10 @@
+{
+  "id": "ct/bridgeport",
+  "name": "Bridgeport",
+  "state": "CT",
+  "status": "planned",
+  "schools": [
+    "University of Bridgeport"
+  ],
+  "public_data": []
+}

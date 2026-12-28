@@ -1,0 +1,10 @@
+{
+  "id": "mn/minneapolis",
+  "name": "Minneapolis",
+  "state": "MN",
+  "status": "planned",
+  "schools": [
+    "University of Minnesota"
+  ],
+  "public_data": []
+}

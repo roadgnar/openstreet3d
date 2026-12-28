@@ -1,0 +1,11 @@
+{
+  "id": "ca/san-francisco",
+  "name": "San Francisco",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "San Francisco State University",
+    "University of San Francisco"
+  ],
+  "public_data": []
+}

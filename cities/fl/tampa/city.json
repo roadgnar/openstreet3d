@@ -1,0 +1,10 @@
+{
+  "id": "fl/tampa",
+  "name": "Tampa",
+  "state": "FL",
+  "status": "planned",
+  "schools": [
+    "University of South Florida"
+  ],
+  "public_data": []
+}

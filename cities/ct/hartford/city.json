@@ -1,0 +1,10 @@
+{
+  "id": "ct/hartford",
+  "name": "Hartford",
+  "state": "CT",
+  "status": "planned",
+  "schools": [
+    "Trinity College"
+  ],
+  "public_data": []
+}

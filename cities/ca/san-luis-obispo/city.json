@@ -1,0 +1,10 @@
+{
+  "id": "ca/san-luis-obispo",
+  "name": "San Luis Obispo",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "Cal Poly San Luis Obispo"
+  ],
+  "public_data": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "id/boise",
+  "name": "Boise",
+  "state": "ID",
+  "status": "planned",
+  "schools": [
+    "Boise State University"
+  ],
+  "public_data": []
+}

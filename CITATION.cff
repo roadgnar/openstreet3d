@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: Open 3D Cities
+message: If you use this data, please cite it as below.
+type: dataset
+authors:
+  - name: Cyvl, Inc.
+    website: https://cyvl.ai
+  - name: Open 3D Cities contributors
+repository-code: https://github.com/roadgnar/open-3d-cities
+license: CC-BY-4.0

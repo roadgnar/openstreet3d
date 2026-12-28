@@ -1,0 +1,12 @@
+{
+  "id": "dc/washington",
+  "name": "Washington",
+  "state": "DC",
+  "status": "planned",
+  "schools": [
+    "Georgetown University",
+    "George Washington University",
+    "Howard University"
+  ],
+  "public_data": []
+}

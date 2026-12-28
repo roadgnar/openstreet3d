@@ -1,0 +1,10 @@
+{
+  "id": "ct/new-haven",
+  "name": "New Haven",
+  "state": "CT",
+  "status": "planned",
+  "schools": [
+    "Yale University"
+  ],
+  "public_data": []
+}

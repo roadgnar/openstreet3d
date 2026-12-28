@@ -1,0 +1,11 @@
+{
+  "id": "ca/san-diego",
+  "name": "San Diego",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "UC San Diego",
+    "San Diego State University"
+  ],
+  "public_data": []
+}

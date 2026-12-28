@@ -1,0 +1,11 @@
+{
+  "id": "fl/tallahassee",
+  "name": "Tallahassee",
+  "state": "FL",
+  "status": "planned",
+  "schools": [
+    "Florida State University",
+    "Florida A&M University"
+  ],
+  "public_data": []
+}

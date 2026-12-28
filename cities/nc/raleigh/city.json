@@ -1,0 +1,10 @@
+{
+  "id": "nc/raleigh",
+  "name": "Raleigh",
+  "state": "NC",
+  "status": "planned",
+  "schools": [
+    "North Carolina State University"
+  ],
+  "public_data": []
+}

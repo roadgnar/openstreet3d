@@ -1,0 +1,10 @@
+{
+  "id": "ca/irvine",
+  "name": "Irvine",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "UC Irvine"
+  ],
+  "public_data": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ma/worcester",
+  "name": "Worcester",
+  "state": "MA",
+  "status": "planned",
+  "schools": [
+    "Worcester Polytechnic Institute",
+    "Clark University"
+  ],
+  "public_data": []
+}

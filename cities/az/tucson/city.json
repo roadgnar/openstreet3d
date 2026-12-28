@@ -1,0 +1,10 @@
+{
+  "id": "az/tucson",
+  "name": "Tucson",
+  "state": "AZ",
+  "status": "planned",
+  "schools": [
+    "University of Arizona"
+  ],
+  "public_data": []
+}

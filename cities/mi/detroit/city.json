@@ -1,0 +1,10 @@
+{
+  "id": "mi/detroit",
+  "name": "Detroit",
+  "state": "MI",
+  "status": "planned",
+  "schools": [
+    "Wayne State University"
+  ],
+  "public_data": []
+}

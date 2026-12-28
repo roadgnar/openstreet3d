@@ -1,0 +1,10 @@
+{
+  "id": "ny/syracuse",
+  "name": "Syracuse",
+  "state": "NY",
+  "status": "planned",
+  "schools": [
+    "Syracuse University"
+  ],
+  "public_data": []
+}

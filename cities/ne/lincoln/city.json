@@ -1,0 +1,10 @@
+{
+  "id": "ne/lincoln",
+  "name": "Lincoln",
+  "state": "NE",
+  "status": "planned",
+  "schools": [
+    "University of Nebraska Lincoln"
+  ],
+  "public_data": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ca/fresno",
+  "name": "Fresno",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "Fresno State"
+  ],
+  "public_data": []
+}

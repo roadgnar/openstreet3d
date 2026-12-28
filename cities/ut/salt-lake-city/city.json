@@ -1,0 +1,10 @@
+{
+  "id": "ut/salt-lake-city",
+  "name": "Salt Lake City",
+  "state": "UT",
+  "status": "planned",
+  "schools": [
+    "University of Utah"
+  ],
+  "public_data": []
+}

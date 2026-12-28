@@ -1,0 +1,11 @@
+{
+  "id": "fl/miami",
+  "name": "Miami",
+  "state": "FL",
+  "status": "planned",
+  "schools": [
+    "University of Miami",
+    "Florida International University"
+  ],
+  "public_data": []
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ga/atlanta",
+  "name": "Atlanta",
+  "state": "GA",
+  "status": "planned",
+  "schools": [
+    "Georgia Tech",
+    "Emory University",
+    "Georgia State University"
+  ],
+  "public_data": []
+}

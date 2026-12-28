@@ -1,0 +1,10 @@
+{
+  "id": "ca/stanford",
+  "name": "Stanford",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "Stanford University"
+  ],
+  "public_data": []
+}

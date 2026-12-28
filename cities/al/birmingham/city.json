@@ -1,0 +1,10 @@
+{
+  "id": "al/birmingham",
+  "name": "Birmingham",
+  "state": "AL",
+  "status": "planned",
+  "schools": [
+    "University of Alabama at Birmingham"
+  ],
+  "public_data": []
+}

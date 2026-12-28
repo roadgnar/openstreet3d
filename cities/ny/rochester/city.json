@@ -1,0 +1,11 @@
+{
+  "id": "ny/rochester",
+  "name": "Rochester",
+  "state": "NY",
+  "status": "planned",
+  "schools": [
+    "University of Rochester",
+    "Rochester Institute of Technology"
+  ],
+  "public_data": []
+}

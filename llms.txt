@@ -1,0 +1,9 @@
+# Open 3D Cities
+
+> America's streets as open 3D data, one block at a time. Built by Cyvl and contributors. Code is MIT, block data is CC BY 4.0.
+
+- [Instructions for agents](https://raw.githubusercontent.com/roadgnar/open-3d-cities/main/AGENTS.md): start here to build or edit a block
+- [Block format](https://raw.githubusercontent.com/roadgnar/open-3d-cities/main/spec/README.md): every field in block.json
+- [All cities and blocks](https://raw.githubusercontent.com/roadgnar/open-3d-cities/main/index.json): machine readable list
+- [Example block](https://raw.githubusercontent.com/roadgnar/open-3d-cities/main/examples/tiny-block/block.json): a small made up block that passes every check
+- [Cyvl spatial SDK](https://github.com/roadgnar/cyvl-spatial-sdk): open street photos and LiDAR for Somerville, Massachusetts

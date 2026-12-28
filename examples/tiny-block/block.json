@@ -1,0 +1,53 @@
+{
+  "spec": "0.1",
+  "id": "tiny-block",
+  "name": "Tiny Block (made up example)",
+  "city": "example/nowhere",
+  "status": "draft",
+  "origin": [-100.0, 40.0],
+  "attribution": "Open 3D Cities, built by Cyvl and contributors",
+  "sources": [
+    {
+      "id": "demo",
+      "title": "Made up values that show the format",
+      "url": "https://github.com/roadgnar/open-3d-cities",
+      "date": "2026-12-28",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "elements": [
+    {
+      "id": "shop-1",
+      "kind": "building",
+      "polygon": [[-12, 6], [0, 6], [0, 18], [-12, 18]],
+      "height": 7.5,
+      "basis": "traced",
+      "source": "demo",
+      "props": { "storeys": 2, "material": "brick" }
+    },
+    {
+      "id": "main-road",
+      "kind": "road",
+      "polygon": [[-30, -4], [30, -4], [30, 4], [-30, 4]],
+      "basis": "measured",
+      "source": "demo"
+    },
+    {
+      "id": "stop-sign",
+      "kind": "sign",
+      "point": [14, 5, 0],
+      "height": 2.4,
+      "basis": "measured",
+      "source": "demo",
+      "props": { "mutcd": "R1-1" }
+    },
+    {
+      "id": "tree-1",
+      "kind": "tree",
+      "point": [6, 6, 0],
+      "height": 5,
+      "basis": "inferred",
+      "source": "demo"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ma/boston",
+  "name": "Boston",
+  "state": "MA",
+  "status": "planned",
+  "schools": [
+    "Northeastern University",
+    "Boston University",
+    "UMass Boston"
+  ],
+  "public_data": []
+}

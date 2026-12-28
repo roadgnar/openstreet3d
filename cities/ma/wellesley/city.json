@@ -1,0 +1,10 @@
+{
+  "id": "ma/wellesley",
+  "name": "Wellesley",
+  "state": "MA",
+  "status": "planned",
+  "schools": [
+    "Wellesley College"
+  ],
+  "public_data": []
+}

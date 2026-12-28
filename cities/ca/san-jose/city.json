@@ -1,0 +1,10 @@
+{
+  "id": "ca/san-jose",
+  "name": "San Jose",
+  "state": "CA",
+  "status": "planned",
+  "schools": [
+    "San Jose State University"
+  ],
+  "public_data": []
+}

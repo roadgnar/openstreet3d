@@ -1,0 +1,10 @@
+{
+  "id": "tx/dallas",
+  "name": "Dallas",
+  "state": "TX",
+  "status": "planned",
+  "schools": [
+    "Southern Methodist University"
+  ],
+  "public_data": []
+}

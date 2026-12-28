@@ -1,0 +1,11 @@
+{
+  "id": "pa/pittsburgh",
+  "name": "Pittsburgh",
+  "state": "PA",
+  "status": "planned",
+  "schools": [
+    "Carnegie Mellon University",
+    "University of Pittsburgh"
+  ],
+  "public_data": []
+}

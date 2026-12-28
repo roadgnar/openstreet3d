@@ -1,0 +1,12 @@
+{
+  "id": "ny/new-york-city",
+  "name": "New York City",
+  "state": "NY",
+  "status": "planned",
+  "schools": [
+    "Columbia University",
+    "New York University",
+    "Cornell Tech"
+  ],
+  "public_data": []
+}

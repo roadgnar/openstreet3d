@@ -1,0 +1,11 @@
+{
+  "id": "oh/cleveland",
+  "name": "Cleveland",
+  "state": "OH",
+  "status": "planned",
+  "schools": [
+    "Case Western Reserve University",
+    "Cleveland State University"
+  ],
+  "public_data": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "tx/fort-worth",
+  "name": "Fort Worth",
+  "state": "TX",
+  "status": "planned",
+  "schools": [
+    "Texas Christian University"
+  ],
+  "public_data": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": "la/new-orleans",
+  "name": "New Orleans",
+  "state": "LA",
+  "status": "planned",
+  "schools": [
+    "Tulane University",
+    "University of New Orleans"
+  ],
+  "public_data": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "pa/state-college",
+  "name": "State College",
+  "state": "PA",
+  "status": "planned",
+  "schools": [
+    "Penn State"
+  ],
+  "public_data": []
+}

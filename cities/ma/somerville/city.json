@@ -1,0 +1,15 @@
+{
+  "id": "ma/somerville",
+  "name": "Somerville",
+  "state": "MA",
+  "status": "planned",
+  "schools": [
+    "Tufts University"
+  ],
+  "public_data": [
+    {
+      "title": "Cyvl street photos, LiDAR and street layers",
+      "url": "https://github.com/roadgnar/cyvl-spatial-sdk"
+    }
+  ]
+}

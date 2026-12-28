@@ -1,0 +1,10 @@
+{
+  "id": "tn/memphis",
+  "name": "Memphis",
+  "state": "TN",
+  "status": "planned",
+  "schools": [
+    "University of Memphis"
+  ],
+  "public_data": []
+}

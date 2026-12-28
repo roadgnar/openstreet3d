@@ -1,0 +1,10 @@
+{
+  "id": "nj/jersey-city",
+  "name": "Jersey City",
+  "state": "NJ",
+  "status": "planned",
+  "schools": [
+    "New Jersey City University"
+  ],
+  "public_data": []
+}

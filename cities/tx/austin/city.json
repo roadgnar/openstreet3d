@@ -1,0 +1,10 @@
+{
+  "id": "tx/austin",
+  "name": "Austin",
+  "state": "TX",
+  "status": "planned",
+  "schools": [
+    "University of Texas at Austin"
+  ],
+  "public_data": []
+}

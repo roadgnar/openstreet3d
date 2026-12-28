@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+__pycache__/
+.venv/
+node_modules/
+private/
+.vercel/
+.claude/settings.local.json
