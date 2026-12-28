@@ -11,32 +11,32 @@
       "has": [
         {
           "type": "host",
-          "value": "www.openstreet3d.com"
-        }
-      ],
-      "destination": "https://openstreet3d.com/$1",
-      "permanent": false
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "openstreet3d.org"
-        }
-      ],
-      "destination": "https://openstreet3d.com/$1",
-      "permanent": false
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
           "value": "www.openstreet3d.org"
         }
       ],
-      "destination": "https://openstreet3d.com/$1",
+      "destination": "https://openstreet3d.org/$1",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "openstreet3d.com"
+        }
+      ],
+      "destination": "https://openstreet3d.org/$1",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.openstreet3d.com"
+        }
+      ],
+      "destination": "https://openstreet3d.org/$1",
       "permanent": false
     },
     {
@@ -47,7 +47,7 @@
           "value": "open3dcities.com"
         }
       ],
-      "destination": "https://openstreet3d.com/$1",
+      "destination": "https://openstreet3d.org/$1",
       "permanent": false
     },
     {
@@ -58,7 +58,7 @@
           "value": "www.open3dcities.com"
         }
       ],
-      "destination": "https://openstreet3d.com/$1",
+      "destination": "https://openstreet3d.org/$1",
       "permanent": false
     },
     {
@@ -69,7 +69,7 @@
           "value": "open3dcities.org"
         }
       ],
-      "destination": "https://openstreet3d.com/$1",
+      "destination": "https://openstreet3d.org/$1",
       "permanent": false
     },
     {
@@ -80,7 +80,7 @@
           "value": "www.open3dcities.org"
         }
       ],
-      "destination": "https://openstreet3d.com/$1",
+      "destination": "https://openstreet3d.org/$1",
       "permanent": false
     }
   ],

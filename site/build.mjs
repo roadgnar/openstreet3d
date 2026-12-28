@@ -14,7 +14,7 @@ const topo = need('./assets/topojson-client.min.js');
 
 // Change the name or address of the project here.
 const NAME = 'OpenStreet3D';
-const SITE = 'https://openstreet3d.com';
+const SITE = 'https://openstreet3d.org';
 const REPO = 'https://github.com/roadgnar/openstreet3d';
 const SDK = 'https://github.com/roadgnar/cyvl-spatial-sdk';
 
@@ -49,7 +49,7 @@ function starter(prompt, city) {
 
 const footer = `<footer><div class="wrap"><div>
 <p>Built by <a href="https://cyvl.ai">Cyvl</a> and contributors. Code is MIT. Block data is CC BY 4.0. Outside sources keep their own terms.</p>
-<p>${NAME} is an independent project. It is not affiliated with or endorsed by OpenStreetMap, the OpenStreetMap Foundation, or the cities and schools listed.</p>
+<p>${NAME} is an independent project. It is not affiliated with or endorsed by the cities and schools listed.</p>
 </div><nav aria-label="Footer"><a href="/cities/">Cities</a><a href="/format/">Format</a><a href="/guide/">Agent guide</a><a href="/llms.txt">llms.txt</a><a href="/index.json">index.json</a><a href="${REPO}">GitHub</a></nav></div></footer>`;
 
 function page({ path, file, title, desc, body, scripts = '', listing = true, foot = true, ld }) {

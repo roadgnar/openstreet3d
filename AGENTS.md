@@ -35,7 +35,7 @@ python3 -m unittest discover -s kit               # only if you changed kit/
 ## Where the data is
 
 - **Somerville, MA:** `pip install "cyvl[viz] @ git+https://github.com/roadgnar/cyvl-spatial-sdk"`, then `cyvl.load_scene("somerville")`. Photos, LiDAR, signs, markings and pavement, with no account needed.
-- **Anywhere else:** try the city's open data site for building footprints, USGS 3DEP for aerial LiDAR, and OpenStreetMap for streets. OpenStreetMap uses the ODbL licence, so record that in `sources`.
+- **Anywhere else:** try the city's open data site for building footprints, USGS 3DEP for aerial LiDAR, and US Census TIGER for streets. Record each source's licence in `sources`.
 
 ## Adding a city
 

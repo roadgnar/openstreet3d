@@ -1,7 +1,5 @@
 # OpenStreet3D
 
-[![LiDAR scan of Davis Square in Somerville, Massachusetts](site/assets/share.png)](https://openstreet3d.com)
-
 **America's streets in 3D, open to everyone, built one block at a time.** Built by [Cyvl](https://cyvl.ai) and contributors.
 
 Pick a street you know. Build it. Anyone can walk it, study it or improve it.
@@ -35,7 +33,7 @@ cities/ma/somerville/city.json              one city
 cities/ma/somerville/blocks/<block>/        one block
 spec/                                       the block format
 kit/                                        find, start and check blocks
-site/                                       the website, openstreet3d.com
+site/                                       the website, openstreet3d.org
 examples/tiny-block/                        a small made up block that passes every check
 index.json                                  every city and block, for machines
 ```
@@ -55,4 +53,4 @@ Want Cyvl to map your city sooner? [Find it in the voting list](https://github.c
 
 Code is [MIT](LICENSE). Block data is [CC BY 4.0](LICENSE-DATA.md): use it for anything, and credit "OpenStreet3D, built by Cyvl and contributors". Outside sources keep their own terms, listed in each block.
 
-OpenStreet3D is an independent project. It is not affiliated with or endorsed by OpenStreetMap or the OpenStreetMap Foundation. Listing a city or school here does not mean it takes part in or endorses the project.
+This is an independent project. Listing a city or school here does not mean it takes part in or endorses the project.
