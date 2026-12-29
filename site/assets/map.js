@@ -28,7 +28,7 @@ Promise.all([get('/map.json'),get('/assets/states.json')]).then(([data,us])=>{
   }
   function sign(c){
     const el=$('#sign');if(!c){el.style.visibility='hidden';return}
-    el.innerHTML='<b></b><span></span>';el.children[0].textContent=`${c.name}, ${c.id.slice(0,2).toUpperCase()}`;el.children[1].textContent=c.schools.join(', ');
+    el.innerHTML='<b></b><span></span>';el.children[0].textContent=`${c.name}, ${c.id.slice(0,2).toUpperCase()}`;el.children[1].textContent=c.public_data?'Open now':c.status==='coming_soon'?'Vote for it':'Next on the list';
     const p=new DOMPoint(...c.xy).matrixTransform(g.node().getScreenCTM()),m=$('.stage').getBoundingClientRect();
     const x=p.x-m.left,y=p.y-m.top;if(x<0||y<0||x>m.width||y>m.height){el.style.visibility='hidden';return}
     el.style.left=Math.max(8,Math.min(m.width-el.offsetWidth-8,x+16))+'px';
@@ -52,14 +52,14 @@ Promise.all([get('/map.json'),get('/assets/states.json')]).then(([data,us])=>{
       for(const c of cs){
         const row=document.createElement('div');row.className='row'+(c===active?' on':'');row.dataset.id=c.id;
         const b=document.createElement('button');b.innerHTML='<b></b><span></span>';b.children[0].textContent=c.name;b.children[1].textContent=c.schools.join(', ');b.onclick=()=>pick(c);
-        const a=document.createElement('a');a.className='btn line';
-        if(c.vote){a.href=c.vote;a.textContent=votes.get(c.vote)?`Vote ${votes.get(c.vote)}`:'Vote';a.setAttribute('aria-label',`Vote for ${c.name} on GitHub`)}
-        else{a.href=`/cities/${c.id}/`;a.textContent='Build';a.setAttribute('aria-label',`Build a block in ${c.name}`)}
+        const a=document.createElement('a');
+        if(c.vote){a.href=c.vote;a.target='_blank';a.rel='noopener';a.textContent=votes.get(c.vote)?`Vote ${votes.get(c.vote)}`:'Vote';a.setAttribute('aria-label',`Vote for ${c.name} on GitHub`)}
+        else{a.href=`/cities/${c.id}/`;a.textContent='View';a.setAttribute('aria-label',`View ${c.name} in 3D`)}
         row.append(b,a);el.append(row)}
     }
     if(!shown.length)el.innerHTML='<div id="none">No match. Ask us to map it below.</div>';
     const soon=cities.filter(c=>c.status==='coming_soon').length;
-    $('#count').textContent=q?`${shown.length} of ${cities.length} cities match`:`${cities.length-soon} cities planned, ${soon} coming soon`;
+    $('#count').textContent=q?`${shown.length} of ${cities.length} cities match`:`${cities.length} cities. ${soon} need your vote.`;
     draw();
   }
   $('#q').oninput=list;

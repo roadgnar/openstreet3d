@@ -1,0 +1,22 @@
+{
+ "format": "openstreet3d-block",
+ "version": 1,
+ "id": "30th-avenue",
+ "name": "30th Avenue, Astoria",
+ "origin": [
+  -73.91739,
+  40.76503
+ ],
+ "ground_elevation": 16.9,
+ "radius": 100,
+ "points": 294586,
+ "kind": "aerial",
+ "captured": "unknown",
+ "source": "US Geological Survey 3DEP LiDAR, NY_NewYorkCity, colored from NAIP aerial photos",
+ "license": "public-domain",
+ "credit": "Data from the US Geological Survey and USDA",
+ "stride": 12,
+ "city": "New York City",
+ "state": "NY",
+ "file": "30th-avenue.bin"
+}

@@ -1,0 +1,33 @@
+name: Show your project
+description: Built something with OpenStreet3D? Get it in the showcase
+title: "Showcase: "
+labels: ["showcase"]
+body:
+  - type: input
+    id: name
+    attributes: { label: "What is it called?" }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: "Link", description: "A site, a repo, a video or a post" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "What does it do, and who is it for?" }
+    validations: { required: true }
+  - type: textarea
+    id: picture
+    attributes: { label: "A picture or short clip", description: "Drag it in here" }
+  - type: input
+    id: street
+    attributes: { label: "Which street or city did you use?" }
+  - type: textarea
+    id: missing
+    attributes: { label: "What data or tool was missing?", description: "This is how we choose what to release next" }
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Permission
+      options:
+        - label: You can show this on openstreet3d.org with my name
+          required: true

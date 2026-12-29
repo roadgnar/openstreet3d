@@ -1,0 +1,22 @@
+{
+ "format": "openstreet3d-block",
+ "version": 1,
+ "id": "pike-place",
+ "name": "Pike Place Market",
+ "origin": [
+  -122.3413,
+  47.6092
+ ],
+ "ground_elevation": 35.86,
+ "radius": 100,
+ "points": 328314,
+ "kind": "aerial",
+ "captured": "2021",
+ "source": "US Geological Survey 3DEP LiDAR, WA_KingCo_1_2021, colored from NAIP aerial photos",
+ "license": "public-domain",
+ "credit": "Data from the US Geological Survey and USDA",
+ "stride": 12,
+ "city": "Seattle",
+ "state": "WA",
+ "file": "pike-place.bin"
+}

@@ -15,7 +15,7 @@
         }
       ],
       "destination": "https://openstreet3d.org/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(.*)",
@@ -26,7 +26,7 @@
         }
       ],
       "destination": "https://openstreet3d.org/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(.*)",
@@ -37,7 +37,7 @@
         }
       ],
       "destination": "https://openstreet3d.org/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(.*)",
@@ -48,7 +48,7 @@
         }
       ],
       "destination": "https://openstreet3d.org/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(.*)",
@@ -59,7 +59,7 @@
         }
       ],
       "destination": "https://openstreet3d.org/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(.*)",
@@ -70,7 +70,7 @@
         }
       ],
       "destination": "https://openstreet3d.org/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(.*)",
@@ -81,7 +81,7 @@
         }
       ],
       "destination": "https://openstreet3d.org/$1",
-      "permanent": false
+      "permanent": true
     }
   ],
   "headers": [
@@ -106,6 +106,56 @@
           "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
+    },
+    {
+      "source": "/v1/((?!find).*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, s-maxage=86400, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/lib/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/examples/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/v1/find.json",
+      "destination": "/api/find"
+    }
+  ],
+  "functions": {
+    "api/find.mjs": {
+      "maxDuration": 12
+    }
+  }
 }

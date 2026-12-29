@@ -16,3 +16,5 @@ jobs:
       - run: python3 kit/os3d.py check
       - run: python3 -m unittest discover -s kit
       - run: node site/build.mjs
+      - run: pip install -q './sdk[photos,dev]'
+      - run: cd sdk && python3 -m pytest -q

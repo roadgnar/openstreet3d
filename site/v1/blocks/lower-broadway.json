@@ -1,0 +1,22 @@
+{
+ "format": "openstreet3d-block",
+ "version": 1,
+ "id": "lower-broadway",
+ "name": "Lower Broadway",
+ "origin": [
+  -86.77755,
+  36.16105
+ ],
+ "ground_elevation": 132.23,
+ "radius": 100,
+ "points": 583192,
+ "kind": "aerial",
+ "captured": "2022",
+ "source": "US Geological Survey 3DEP LiDAR, TN_DavidsonCo_1_2022, colored from NAIP aerial photos",
+ "license": "public-domain",
+ "credit": "Data from the US Geological Survey and USDA",
+ "stride": 12,
+ "city": "Nashville",
+ "state": "TN",
+ "file": "lower-broadway.bin"
+}

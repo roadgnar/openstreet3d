@@ -1,8 +1,12 @@
 # Instructions for coding agents
 
-You are helping someone build a real city block in open 3D data. Python 3.9+ is the only requirement. There is nothing to install.
+**Building an app, game or study on a street?** Read [llms.txt](https://openstreet3d.org/llms.txt) instead. It is shorter and starts from a working example.
 
-## Quick start
+This page is for changing the repo itself: adding a block by hand, an example, a city or a fix.
+
+## Add a block by hand
+
+Python 3.9+ is the only requirement. There is nothing to install.
 
 ```sh
 python3 kit/os3d.py next --json                    # cities to work on, best first
@@ -34,16 +38,33 @@ python3 -m unittest discover -s kit               # only if you changed kit/
 
 ## Where the data is
 
-- **Somerville, MA:** `pip install "cyvl[viz] @ git+https://github.com/roadgnar/cyvl-spatial-sdk"`, then `cyvl.load_scene("somerville")`. Photos, LiDAR, signs, markings and pavement, with no account needed.
-- **Anywhere else:** try the city's open data site for building footprints, USGS 3DEP for aerial LiDAR, and US Census TIGER for streets. Record each source's licence in `sources`.
+- **Somerville, MA:** `pip install "openstreet3d[photos] @ git+https://github.com/roadgnar/openstreet3d#subdirectory=sdk"`, then `openstreet3d.scan("somerville")`. Photos, LiDAR, signs, markings and pavement, with no account needed.
+- **Anywhere else:** `openstreet3d.open("ADDRESS")` gives federal aerial LiDAR. Also try the city's open data site for building footprints, and US Census TIGER for streets. Record each source's licence in `sources`.
 
 ## Adding a city
 
 Create `cities/<state>/<city>/city.json` by copying a neighbour, set `status` to `planned`, then add its `[longitude, latitude]` to `site/coordinates.json`. Run `index`, `check` and `node site/build.mjs`.
 
+## Adding an example
+
+1. Make `examples/<name>/index.js`. Import only from `https://openstreet3d.org/lib/openstreet3d.js`. Keep it under about 100 lines.
+2. The page gives you a `<canvas>`, an `<output>` for one line of text, and `.actions` for buttons.
+3. Add a line to `examples/examples.json`. Set `any` to true only if you ran it on a street other than Davis Square.
+4. Save a real screenshot, 1280 by 800, as `site/assets/ex/<name>.webp` and a 1200 by 630 `.jpg`.
+
+## Adding a project to the showcase
+
+Take it from a "Show your project" issue where the person gave permission. Add `{name, by, say, url, image}` to `showcase/projects.json`.
+
 ## Changing the website
 
-`node site/build.mjs` writes the site to `site/dist`. It needs Node 18+ and nothing else. City pages, the format page and the agent guide are made from the files in this repo.
+```sh
+node site/get-blocks.mjs   # once: downloads the scans, which are too big for git
+node site/build.mjs        # writes site/dist
+node site/dev.mjs          # http://localhost:4320
+```
+
+It needs Node 18+ and nothing else. For the Python package, run `python -m pytest` in `sdk/`.
 
 ## Status words
 

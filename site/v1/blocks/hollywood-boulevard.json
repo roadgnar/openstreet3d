@@ -1,0 +1,22 @@
+{
+ "format": "openstreet3d-block",
+ "version": 1,
+ "id": "hollywood-boulevard",
+ "name": "Hollywood Boulevard",
+ "origin": [
+  -118.3398,
+  34.10156
+ ],
+ "ground_elevation": 115.93,
+ "radius": 100,
+ "points": 515071,
+ "kind": "aerial",
+ "captured": "2023",
+ "source": "US Geological Survey 3DEP LiDAR, CA_LosAngeles_1_B23, colored from NAIP aerial photos",
+ "license": "public-domain",
+ "credit": "Data from the US Geological Survey and USDA",
+ "stride": 12,
+ "city": "Los Angeles",
+ "state": "CA",
+ "file": "hollywood-boulevard.bin"
+}

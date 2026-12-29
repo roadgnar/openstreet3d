@@ -1,0 +1,11 @@
+[
+  { "id": "robot", "name": "Send a delivery robot", "say": "It plans its own route around obstacles and stays off the curbs.", "for": "Robotics", "any": true },
+  { "id": "flood", "name": "Make it rain", "say": "Watch where water collects after a storm.", "for": "Climate", "any": true },
+  { "id": "antenna", "name": "Place a 6G antenna", "say": "See which parts of a street it can reach, and what blocks it.", "for": "Telecom", "any": true },
+  { "id": "drive", "name": "Drive down the street", "say": "A tiny driving game on a real block.", "for": "Games", "any": true },
+  { "id": "section", "name": "Cut a section for CAD", "say": "Slice across a street and save the profile as a DXF.", "for": "Street design", "any": true },
+  { "id": "repairs", "name": "Rank streets for repair", "say": "Condition of 29 miles of road, worst first.", "for": "Cities", "any": false },
+  { "id": "ramps", "name": "Check curb ramps", "say": "Find the ramps with no warning dots for blind walkers.", "for": "Accessibility", "any": false },
+  { "id": "measure", "name": "Measure anything", "say": "Click two points to get a real distance.", "for": "Surveying", "any": true },
+  { "id": "look", "name": "Look around", "say": "The shortest program here. Start with this one.", "for": "Hello world", "any": true }
+]

@@ -1,0 +1,22 @@
+{
+ "format": "openstreet3d-block",
+ "version": 1,
+ "id": "grant-avenue",
+ "name": "Grant Avenue, Chinatown",
+ "origin": [
+  -122.407,
+  37.79414
+ ],
+ "ground_elevation": 36.88,
+ "radius": 100,
+ "points": 586440,
+ "kind": "aerial",
+ "captured": "2023",
+ "source": "US Geological Survey 3DEP LiDAR, CA_SanFrancisco_1_B23, colored from NAIP aerial photos",
+ "license": "public-domain",
+ "credit": "Data from the US Geological Survey and USDA",
+ "stride": 12,
+ "city": "San Francisco",
+ "state": "CA",
+ "file": "grant-avenue.bin"
+}

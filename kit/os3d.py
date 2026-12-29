@@ -193,7 +193,7 @@ def check_all():
                 for folder in sorted(p for p in blocks.iterdir() if p.is_dir()):
                     for m in check_block(folder, cid):
                         add(folder, m)
-    for folder in sorted(p for p in (ROOT / "examples").iterdir() if p.is_dir()):
+    for folder in sorted(p for p in (ROOT / "examples").iterdir() if (p / "block.json").is_file()):
         for m in check_block(folder):
             add(folder, m)
     for base in (CITIES, ROOT / "examples"):

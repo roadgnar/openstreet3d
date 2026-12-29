@@ -1,0 +1,22 @@
+{
+ "format": "openstreet3d-block",
+ "version": 1,
+ "id": "gaslamp-quarter",
+ "name": "Gaslamp Quarter",
+ "origin": [
+  -117.16015,
+  32.71203
+ ],
+ "ground_elevation": 9.59,
+ "radius": 100,
+ "points": 143879,
+ "kind": "aerial",
+ "captured": "2014",
+ "source": "US Geological Survey 3DEP LiDAR, CA_SanDiegoQL2_2014, colored from NAIP aerial photos",
+ "license": "public-domain",
+ "credit": "Data from the US Geological Survey and USDA",
+ "stride": 12,
+ "city": "San Diego",
+ "state": "CA",
+ "file": "gaslamp-quarter.bin"
+}

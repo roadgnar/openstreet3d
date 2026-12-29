@@ -1,0 +1,22 @@
+{
+ "format": "openstreet3d-block",
+ "version": 1,
+ "id": "hanover-street",
+ "name": "Hanover Street, North End",
+ "origin": [
+  -71.05457,
+  42.36369
+ ],
+ "ground_elevation": 6.44,
+ "radius": 100,
+ "points": 265268,
+ "kind": "aerial",
+ "captured": "2021",
+ "source": "US Geological Survey 3DEP LiDAR, MA_CentralEastern_1_2021, colored from NAIP aerial photos",
+ "license": "public-domain",
+ "credit": "Data from the US Geological Survey and USDA",
+ "stride": 12,
+ "city": "Boston",
+ "state": "MA",
+ "file": "hanover-street.bin"
+}

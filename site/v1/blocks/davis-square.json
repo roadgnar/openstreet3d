@@ -1,0 +1,22 @@
+{
+ "format": "openstreet3d-block",
+ "version": 1,
+ "id": "davis-square",
+ "name": "Davis Square",
+ "city": "Somerville",
+ "state": "MA",
+ "kind": "street",
+ "origin": [
+  -71.122395,
+  42.3965031
+ ],
+ "radius": 70,
+ "points": 2000000,
+ "stride": 12,
+ "file": "davis-square.bin",
+ "captured": "2025-11",
+ "source": "Cyvl street LiDAR and photos. Roofs and hidden ground from US Geological Survey 3DEP LiDAR, MA_CentralEastern_1_2021.",
+ "color_from_photo": 0.27,
+ "license": "CC-BY-4.0",
+ "credit": "OpenStreet3D, built by Cyvl and contributors"
+}

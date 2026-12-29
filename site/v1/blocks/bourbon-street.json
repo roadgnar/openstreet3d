@@ -1,0 +1,22 @@
+{
+ "format": "openstreet3d-block",
+ "version": 1,
+ "id": "bourbon-street",
+ "name": "Bourbon Street",
+ "origin": [
+  -90.06845,
+  29.95549
+ ],
+ "ground_elevation": 0.75,
+ "radius": 100,
+ "points": 283289,
+ "kind": "aerial",
+ "captured": "2022",
+ "source": "US Geological Survey 3DEP LiDAR, LA_2021GNO_1_C22, colored from NAIP aerial photos",
+ "license": "public-domain",
+ "credit": "Data from the US Geological Survey and USDA",
+ "stride": 12,
+ "city": "New Orleans",
+ "state": "LA",
+ "file": "bourbon-street.bin"
+}

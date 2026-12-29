@@ -1,9 +1,45 @@
 # OpenStreet3D
 
-> America's streets as open 3D data, one block at a time. Built by Cyvl and contributors. Code is MIT, block data is CC BY 4.0.
+> Open 3D data for real American streets, with working examples. No key and no account. Built by Cyvl and contributors.
 
-- [Instructions for agents](https://raw.githubusercontent.com/roadgnar/openstreet3d/main/AGENTS.md): start here to build or edit a block
-- [Block format](https://raw.githubusercontent.com/roadgnar/openstreet3d/main/spec/README.md): every field in block.json
-- [All cities and blocks](https://raw.githubusercontent.com/roadgnar/openstreet3d/main/index.json): machine readable list
-- [Example block](https://raw.githubusercontent.com/roadgnar/openstreet3d/main/examples/tiny-block/block.json): a small made up block that passes every check
-- [Cyvl spatial SDK](https://github.com/roadgnar/cyvl-spatial-sdk): open street photos and LiDAR for Somerville, Massachusetts
+## Build something on a street
+
+1. Pick the closest example below and read its code. Each is one short file.
+2. Turn an address into coordinates: https://openstreet3d.org/v1/find.json?q=416%20Broadway,%20Nashville%20TN
+3. Make an HTML page with a canvas, an `<output>` element and a `<div class="actions">`, then load the example as a module. Set the street with `<canvas data-at="LAT,LON">`.
+4. Or let the tool do steps 2 and 3: `pip install "openstreet3d @ git+https://github.com/roadgnar/openstreet3d#subdirectory=sdk"` then `openstreet3d start robot --at "ADDRESS"`
+
+Serve the folder over http. Browser modules do not load from a file:// address.
+
+## Examples
+
+- [robot](https://openstreet3d.org/examples/robot/index.js): plan a route around obstacles
+- [flood](https://openstreet3d.org/examples/flood/index.js): pour rain on the ground and see where it collects
+- [antenna](https://openstreet3d.org/examples/antenna/index.js): line of sight from a pole
+- [drive](https://openstreet3d.org/examples/drive/index.js): a small driving game
+- [section](https://openstreet3d.org/examples/section/index.js): slice a street and save a DXF
+- [measure](https://openstreet3d.org/examples/measure/index.js): distance between two clicks
+- [look](https://openstreet3d.org/examples/look/index.js): the shortest program
+- [ramps](https://openstreet3d.org/examples/ramps/index.js): curb ramps. Somerville only, needs a street scan
+- [repairs](https://openstreet3d.org/examples/repairs/index.js): road condition. Somerville only, needs a street scan
+
+## Data
+
+- [API index](https://openstreet3d.org/v1/index.json)
+- [Streets ready to open](https://openstreet3d.org/v1/blocks.json)
+- [Cities and status](https://openstreet3d.org/v1/cities.json)
+- [Somerville layers](https://openstreet3d.org/v1/cities/somerville.json): pavement, ramps, signs, trees and more as GeoJSON
+
+## Be honest about the data
+
+- Streets opened by address come from aerial flights. They have no storefronts, signs or curbs, and walls are filled in. Say so if it matters to the person.
+- Some US places have no open flight yet. The error says so.
+- Units are metres. x is east, y is north, z is up.
+- Our data is CC BY 4.0. Credit "OpenStreet3D, built by Cyvl and contributors". Federal data is public domain.
+
+## More
+
+- [Docs](https://openstreet3d.org/docs/)
+- [Python package](https://raw.githubusercontent.com/roadgnar/openstreet3d/main/sdk/README.md)
+- [Browser library](https://openstreet3d.org/lib/openstreet3d.js)
+- [How to work in the repo](https://raw.githubusercontent.com/roadgnar/openstreet3d/main/AGENTS.md)
