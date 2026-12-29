@@ -1,0 +1,26 @@
+---
+title: "Cities and layers"
+sidebarTitle: "Cities and layers"
+description: ""
+icon: map
+---
+
+```sh
+curl "https://openstreet3d.org/v1/cities.json"
+curl "https://openstreet3d.org/v1/cities/somerville.json"
+curl "https://openstreet3d.org/v1/cities/somerville/signs.geojson"
+```
+
+## City status
+
+| Status | What it means |
+| --- | --- |
+| `open` | Street data you can download now |
+| `planned` | Scanned. The 3D model is on the way |
+| `coming_soon` | Not scanned yet |
+
+## Layers
+
+A city's file lists each layer with a `count`, a line `about` it, its size in `bytes` and its `url`. Each layer is one GeoJSON file in longitude and latitude, so it opens in QGIS, geopandas, Mapbox and most map tools.
+
+Every field is listed in [Layers and fields](/layers).

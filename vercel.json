@@ -82,6 +82,36 @@
       ],
       "destination": "https://openstreet3d.org/$1",
       "permanent": true
+    },
+    {
+      "source": "/docs",
+      "destination": "https://docs.openstreet3d.org",
+      "permanent": false
+    },
+    {
+      "source": "/docs/:page.md",
+      "destination": "https://docs.openstreet3d.org/:page.md",
+      "permanent": false
+    },
+    {
+      "source": "/docs/:page",
+      "destination": "https://docs.openstreet3d.org/:page",
+      "permanent": false
+    },
+    {
+      "source": "/guide",
+      "destination": "https://docs.openstreet3d.org/contribute",
+      "permanent": false
+    },
+    {
+      "source": "/format",
+      "destination": "https://github.com/roadgnar/openstreet3d/blob/main/spec/README.md",
+      "permanent": false
+    },
+    {
+      "source": "/cities",
+      "destination": "/#cities",
+      "permanent": false
     }
   ],
   "headers": [
@@ -151,11 +181,18 @@
     {
       "source": "/v1/find.json",
       "destination": "/api/find"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
     }
   ],
   "functions": {
     "api/find.mjs": {
       "maxDuration": 12
+    },
+    "api/mcp.mjs": {
+      "maxDuration": 15
     }
   }
 }

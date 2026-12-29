@@ -1,0 +1,47 @@
+---
+title: "MCP server"
+sidebarTitle: "MCP server"
+description: "Let your coding agent search the data itself. No key and no account."
+icon: plug
+---
+
+MCP is the standard way to give an agent new tools. Add this server once and your agent can look up cities, streets and data without you copying anything.
+
+## Add it
+
+<CodeGroup>
+
+```sh Claude Code
+claude mcp add --transport http openstreet3d https://openstreet3d.org/mcp
+```
+
+```json Cursor
+{
+  "mcpServers": {
+    "openstreet3d": { "url": "https://openstreet3d.org/mcp" }
+  }
+}
+```
+
+</CodeGroup>
+
+Other agents ask for a server address. Use `https://openstreet3d.org/mcp` and pick HTTP.
+
+## What it can do
+
+| Tool | What it answers |
+| --- | --- |
+| `find_address` | Where a US address is |
+| `list_cities` | Which cities are scanned, by state or status |
+| `list_streets` | Which streets open in 3D now |
+| `list_layers` | What data a city has |
+| `get_layer` | Signs, ramps, roads and more, nearest first if you give a location |
+| `get_example` | Working code to start from |
+
+Every tool only reads. `get_layer` returns up to 200 items at a time. For a whole layer, download the file from the [API](/api-cities).
+
+## Things to ask
+
+- "Which cities in Texas have been scanned?"
+- "Where are the curb ramps near Davis Square, and which have no warning dots?"
+- "Get the flood example and run it on my street."

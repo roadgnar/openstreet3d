@@ -1,5 +1,19 @@
-import { openStreet } from '/lib/openstreet3d.js';
-// A still picture shows first. The live street fades in over it when it has loaded.
-const canvas = document.querySelector('#street'), small = innerWidth < 760;
-openStreet(canvas, { at: 'davis-square', max: small ? 25e4 : 6e5, controls: 'turn', spin: true, reveal: false, distance: small ? 165 : 128, pitch: .36, yaw: 2.5, shift: [0, small ? .22 : .24] })
-  .then(() => { canvas.classList.add('on'); document.body.dataset.ready = 1; }).catch(() => { document.body.dataset.ready = 'off'; });
+// The opening: a flat map, the drop into the street, then the headline. After that a second film loops.
+const hero = document.querySelector('.hero'), intro = hero.querySelector('.intro'), loop = hero.querySelector('.loop');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let started = false, over = false;
+const speak = () => hero.classList.remove('opening');
+const settle = () => {
+  if (over) return; over = true; speak(); if (calm) return intro.remove();
+  loop.addEventListener('playing', () => intro.remove(), { once: true }); loop.play().catch(() => intro.remove());
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) loop.play().catch(() => {}); else loop.pause(); }).observe(hero);
+};
+if (calm) settle();
+else {
+  intro.addEventListener('playing', () => { started = true; hero.classList.add('rolling'); }, { once: true });
+  intro.addEventListener('timeupdate', () => { if (intro.currentTime > 5.1) speak(); });
+  intro.addEventListener('ended', settle); intro.addEventListener('error', settle);
+  intro.play().catch(settle);
+  setTimeout(() => { if (!started) settle(); }, 3000);
+  addEventListener('scroll', speak, { once: true, passive: true });
+  if (!intro.paused && intro.currentTime > 0) { started = true; hero.classList.add('rolling'); }
+}

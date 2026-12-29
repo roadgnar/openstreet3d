@@ -1,0 +1,168 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "luma",
+  "version": 2,
+  "name": "OpenStreet3D",
+  "description": "Open 3D data for real American streets.",
+  "colors": {
+    "primary": "#1355d3",
+    "light": "#6fb4ff",
+    "dark": "#1355d3"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://openstreet3d.org"
+  },
+  "favicon": "/favicon.svg",
+  "appearance": {
+    "default": "light"
+  },
+  "fonts": {
+    "family": "Inter"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "background": {
+    "color": {
+      "light": "#ffffff",
+      "dark": "#07090c"
+    }
+  },
+  "styling": {
+    "codeblocks": "dark"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Docs",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Get started",
+            "icon": "play",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "agents",
+              "your-street"
+            ]
+          },
+          {
+            "group": "Guides",
+            "icon": "map",
+            "pages": [
+              "robots",
+              "water",
+              "cad",
+              "city-data"
+            ]
+          },
+          {
+            "group": "Tools",
+            "icon": "wrench",
+            "pages": [
+              "mcp",
+              "browser",
+              "python",
+              "cli"
+            ]
+          },
+          {
+            "group": "Take part",
+            "icon": "users",
+            "pages": [
+              "share",
+              "contribute"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API and data",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "API",
+            "icon": "code",
+            "pages": [
+              "api",
+              "api-blocks",
+              "api-cities",
+              "api-find",
+              "api-errors"
+            ]
+          },
+          {
+            "group": "Try the API",
+            "icon": "send",
+            "openapi": "openapi.json",
+            "pages": [
+              "GET /v1/blocks.json",
+              "GET /v1/cities.json",
+              "GET /v1/cities/{city}/{layer}.geojson",
+              "GET /v1/find.json"
+            ]
+          },
+          {
+            "group": "Data",
+            "icon": "database",
+            "pages": [
+              "sources",
+              "accuracy",
+              "layers",
+              "points",
+              "license"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Examples",
+        "href": "https://openstreet3d.org/examples/",
+        "icon": "box"
+      },
+      {
+        "label": "Cities",
+        "href": "https://openstreet3d.org/cities/",
+        "icon": "map-pin"
+      }
+    ],
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/roadgnar/openstreet3d"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/roadgnar/openstreet3d",
+      "website": "https://openstreet3d.org"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "claude",
+      "chatgpt",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "api": {
+    "playground": {
+      "display": "interactive"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/introduction"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ message: If you use this data, please cite it as below.
 type: dataset
 authors:
   - name: Cyvl, Inc.
-    website: https://cyvl.ai
+    website: https://cyvl.com
   - name: OpenStreet3D contributors
 repository-code: https://github.com/roadgnar/openstreet3d
 license: CC-BY-4.0

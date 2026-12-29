@@ -25,6 +25,7 @@ Serve the folder over http. Browser modules do not load from a file:// address.
 
 ## Data
 
+- MCP server for agents: https://openstreet3d.org/mcp (HTTP, no key). In Claude Code: `claude mcp add --transport http openstreet3d https://openstreet3d.org/mcp`
 - [API index](https://openstreet3d.org/v1/index.json)
 - [Streets ready to open](https://openstreet3d.org/v1/blocks.json)
 - [Cities and status](https://openstreet3d.org/v1/cities.json)
@@ -39,7 +40,7 @@ Serve the folder over http. Browser modules do not load from a file:// address.
 
 ## More
 
-- [Docs](https://openstreet3d.org/docs/)
+- [Docs](https://docs.openstreet3d.org/)
 - [Python package](https://raw.githubusercontent.com/roadgnar/openstreet3d/main/sdk/README.md)
 - [Browser library](https://openstreet3d.org/lib/openstreet3d.js)
 - [How to work in the repo](https://raw.githubusercontent.com/roadgnar/openstreet3d/main/AGENTS.md)

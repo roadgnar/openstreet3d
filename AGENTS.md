@@ -68,5 +68,5 @@ It needs Node 18+ and nothing else. For the Python package, run `python -m pytes
 
 ## Status words
 
-- City: `coming_soon`, `planned`, `in_progress`, `live`. For `coming_soon`, Cyvl has not mapped the city yet. People can vote for it at its `vote` link, or build a block from open data now.
+- City: `coming_soon`, `planned`, `in_progress`, `live`. For `coming_soon`, Cyvl has not mapped the city yet. You can still build a block there from open data.
 - Block: `draft`, `review`, `live`. Contributors use `draft` and `review`. A maintainer sets `live`.

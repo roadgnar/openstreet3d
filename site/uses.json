@@ -1,0 +1,65 @@
+[
+ {
+  "id": "design",
+  "axis": "z",
+  "name": "Design a street",
+  "swap": "Instead of Autodesk Civil 3D and AutoCAD.",
+  "text": "Describe the change you want and see it drawn to scale on the real street. Find out if it fits before anyone opens CAD.",
+  "points": [
+   "Lay out bike lanes, parking, sidewalks and crossings",
+   "Check widths against the real curb lines",
+   "Export DXF for final drawings"
+  ],
+  "ask": "Add a protected bike lane and widen the sidewalk on the right",
+  "answer": "It fits in 41 feet. Bike lane 6.5, buffer 3, travel lane 11, parking 8, new sidewalk 12.5.",
+  "alt": "A real street redrawn with a green protected bike lane, one travel lane, parking and a wider sidewalk, each with its width"
+ },
+ {
+  "id": "survey",
+  "axis": "y",
+  "name": "Survey from your desk",
+  "swap": "Instead of another field visit.",
+  "text": "For surveyors and civil consultants. Take widths, offsets and cross sections from the model, and save the site visit for final checks.",
+  "points": [
+   "Trace curbs, sidewalks, driveways and building faces",
+   "Cut a section anywhere and save it as DXF",
+   "Export the points as LAS or LAZ"
+  ],
+  "ask": "How wide is the street here, and how much sidewalk is on each side?",
+  "answer": "About 41 feet from curb to curb, with 10 feet of sidewalk on each side.",
+  "alt": "A real street with its curb lines traced, 41 feet from curb to curb and 10 feet of sidewalk on each side",
+  "try": "/examples/section/"
+ },
+ {
+  "id": "repair",
+  "axis": "x",
+  "name": "Run the repairs",
+  "swap": "Instead of Cartegraph and ServiceNow.",
+  "text": "Computer vision finds the damage and marks it on the model. Your AI measures it and writes the work order.",
+  "points": [
+   "Find cracks, patches and potholes",
+   "Get quantities for each repair",
+   "Compare scans to see what was fixed"
+  ],
+  "ask": "Find the damage on this stretch and size the repairs",
+  "answer": "145 cracks, about 290 feet in total. 47 damaged spots, 267 square feet.",
+  "alt": "Cracks and patches outlined in orange and yellow on a real street",
+  "try": "/examples/repairs/"
+ },
+ {
+  "id": "robot",
+  "axis": "z",
+  "name": "Test a robot",
+  "swap": "Instead of a made up test world.",
+  "text": "Run delivery robots, self driving cars and drones on streets that exist, with the curbs, trees and patio chairs they have to get around.",
+  "points": [
+   "Plan paths around real obstacles",
+   "Connect your own simulator",
+   "Test wireless coverage, sunlight and noise on the same model"
+  ],
+  "ask": "Take a delivery robot from this shop to the one across the street",
+  "answer": "124 feet, one curb each side, never closer than 2 feet to anything.",
+  "alt": "A small delivery robot following a blue path along a brick sidewalk past shop windows",
+  "try": "/examples/robot/"
+ }
+]

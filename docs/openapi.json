@@ -1,0 +1,139 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenStreet3D",
+    "version": "1.0.0",
+    "description": "Plain web addresses. No key and no account."
+  },
+  "servers": [
+    {
+      "url": "https://openstreet3d.org"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/v1/blocks.json": {
+      "get": {
+        "summary": "List blocks",
+        "description": "Streets you can open in 3D.",
+        "responses": {
+          "200": {
+            "description": "Every block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cities.json": {
+      "get": {
+        "summary": "List cities",
+        "description": "Every city on the list and its status.",
+        "responses": {
+          "200": {
+            "description": "Every city",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cities/{city}/{layer}.geojson": {
+      "get": {
+        "summary": "Get a city layer",
+        "description": "One layer of city data as GeoJSON.",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "path",
+            "required": true,
+            "description": "City name in lower case",
+            "schema": {
+              "type": "string",
+              "example": "somerville"
+            },
+            "example": "somerville"
+          },
+          {
+            "name": "layer",
+            "in": "path",
+            "required": true,
+            "description": "Which layer to get",
+            "schema": {
+              "type": "string",
+              "example": "signs",
+              "enum": [
+                "pavement",
+                "ramps",
+                "poles",
+                "trees",
+                "hydrants",
+                "drains",
+                "streetlights",
+                "sidewalks",
+                "curbs",
+                "crosswalks",
+                "markings",
+                "signs"
+              ]
+            },
+            "example": "signs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A GeoJSON feature collection",
+            "content": {
+              "application/geo+json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/find.json": {
+      "get": {
+        "summary": "Find an address",
+        "description": "Turn a US address into a latitude and longitude.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Street number, street, city and state",
+            "schema": {
+              "type": "string",
+              "example": "416 Broadway, Nashville TN"
+            },
+            "example": "416 Broadway, Nashville TN"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching addresses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,10 +1,10 @@
 # OpenStreet3D
 
-[![Davis Square in Somerville as a 3D scan](site/assets/share.jpg)](https://openstreet3d.org)
+[![A real street in Somerville as a 3D model](site/assets/share.jpg)](https://openstreet3d.org)
 
-**Open 3D data for real city streets.** LiDAR, street photos, and road conditions found by computer vision. Free to build on, ready for your coding agent. Built by [Cyvl](https://cyvl.ai) and contributors.
+**Open 3D data for real city streets.** LiDAR, street photos, and road conditions found by computer vision. Free to build on, ready for your coding agent. Built by [Cyvl](https://cyvl.com) and contributors.
 
-[See the examples](https://openstreet3d.org/examples/) and [read the docs](https://openstreet3d.org/docs/)
+[See the examples](https://openstreet3d.org/examples/) and [read the docs](https://docs.openstreet3d.org/)
 
 ## Start in one minute
 
@@ -28,6 +28,12 @@ openstreet3d start robot --at "416 Broadway, Nashville TN"
 
 No key and no account. It works on almost any US street.
 
+Your agent can also search the data itself:
+
+```sh
+claude mcp add --transport http openstreet3d https://openstreet3d.org/mcp
+```
+
 ## Examples
 
 Each one is a short file that runs in the browser. All start in Davis Square. Seven of them move to any US street.
@@ -48,12 +54,13 @@ Each one is a short file that runs in the browser. All start in Davis Square. Se
 
 - **Somerville, Massachusetts:** a street scan of Davis Square, plus 5,080 road condition scores, 3,782 signs, 748 curb ramps, 2,357 trees and more. Most layers cover part of the city.
 - **The rest of the US:** 3D shape from US Geological Survey flights, wherever they have an open survey.
-- **More street scans are coming.** [Vote for your city](https://openstreet3d.org/cities/).
+- **More street scans are coming.** [See the map](https://openstreet3d.org/#cities).
 
 ## What is in this repo
 
 ```
 examples/     nine programs to copy
+api/          address search and the MCP server
 sdk/          the Python package
 site/lib/     the browser library
 site/v1/      the open data, as plain files

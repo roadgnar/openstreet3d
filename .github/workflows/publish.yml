@@ -1,0 +1,33 @@
+# Sends the Python package to PyPI. Run it by hand, or push a tag like py-v0.1.0.
+# PyPI trusts this workflow directly, so there is no password or token to store.
+name: Publish Python package
+on:
+  workflow_dispatch:
+  push:
+    tags: ["py-v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: pip install -q build './sdk[photos,dev]'
+      - run: cd sdk && python3 -m pytest -q
+      - run: python3 -m build sdk --outdir dist
+      - uses: actions/upload-artifact@v4
+        with: { name: package, path: dist }
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: package, path: dist }
+      - uses: pypa/gh-action-pypi-publish@release/v1

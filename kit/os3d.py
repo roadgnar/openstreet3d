@@ -183,8 +183,6 @@ def check_all():
                 add(cfile, "name is missing")
             if c.get("status") not in CITY_STATUS:
                 add(cfile, f"status must be one of {', '.join(CITY_STATUS)}")
-            if "vote" in c and not (text(c["vote"]) and c["vote"].startswith("https://")):
-                add(cfile, "vote must be an https link")
             for key in ("schools", "public_data"):
                 if not isinstance(c.get(key), list):
                     add(cfile, f"{key} must be a list")
@@ -219,7 +217,7 @@ def build_index():
         blocks = [load(p) for p in sorted((CITIES / c["id"] / "blocks").glob("*/block.json"))]
         rows.append({
             "id": c["id"], "name": c["name"], "status": c["status"], "schools": c["schools"],
-            "public_data": bool(c["public_data"]), "vote": c.get("vote"),
+            "public_data": bool(c["public_data"]),
             "blocks": [{"id": b["id"], "name": b["name"], "status": b["status"]} for b in blocks],
         })
     states = sorted(p.parent.name for p in CITIES.glob("*/state.json"))
@@ -236,7 +234,6 @@ def city_list(index):
             out += ["| City | Status | Blocks | Schools |", "|---|---|---|---|"]
             for c in rows:
                 status = c["status"].replace("_", " ")
-                status = f"{status}, [vote]({c['vote']})" if c["vote"] else status
                 out.append(f"| [{c['name']}]({c['id']}/city.json) | {status} | {len(c['blocks'])} | {', '.join(c['schools'])} |")
         else:
             out.append("No cities yet. Add one.")
