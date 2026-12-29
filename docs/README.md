@@ -10,4 +10,4 @@ npx mint@latest dev
 
 Before a pull request, run `npx mint@latest validate` and `npx mint@latest broken-links`.
 
-`layers.mdx` has a table made from the data. `node site/build.mjs` refreshes it.
+`layers.mdx` has a table made from the data. `node kit/layers.mjs` refreshes it.

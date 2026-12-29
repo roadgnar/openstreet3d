@@ -43,28 +43,28 @@ python3 -m unittest discover -s kit               # only if you changed kit/
 
 ## Adding a city
 
-Create `cities/<state>/<city>/city.json` by copying a neighbour, set `status` to `planned`, then add its `[longitude, latitude]` to `site/coordinates.json`. Run `index`, `check` and `node site/build.mjs`.
+Create `cities/<state>/<city>/city.json` by copying a neighbour, set `status` to `planned`, then add its `[longitude, latitude]` to `cities/coordinates.json`. Run `index` and `check`.
 
 ## Adding an example
 
 1. Make `examples/<name>/index.js`. Import only from `https://openstreet3d.org/lib/model.js` (Elm Street in full 3D) or `https://openstreet3d.org/lib/openstreet3d.js` (LiDAR for any street). Keep it under about 100 lines.
 2. The page gives you a `<canvas>`, an `<output>` for one line of text, and `.actions` for buttons.
 3. Add a line to `examples/examples.json`. Set `model` to `elm-street` to give it a page on the site, and `any` to true only if you ran it on another street.
-4. Save a real screenshot, 1280 by 800, as `site/assets/ex/<name>.webp` and a 1200 by 630 `.jpg`.
+4. Run `node kit/preview.mjs` and open http://localhost:4321/<name> to try it.
+5. Save a real screenshot, 1280 by 800, as `examples/pictures/<name>.webp` and a 1200 by 630 `.jpg`.
 
 ## Adding a project to the showcase
 
 Take it from a "Show your project" issue where the person gave permission. Add `{name, by, say, url, image}` to `showcase/projects.json`.
 
-## Changing the website
+## Changing the tools
 
-```sh
-node site/get-blocks.mjs   # once: downloads the scans, which are too big for git
-node site/build.mjs        # writes site/dist
-node site/dev.mjs          # http://localhost:4320
-```
+- **Browser library:** `lib/model.js` is built from `model/src`. Run `npm ci && npm run build` in `model/`.
+- **Python package:** run `python -m pytest` in `sdk/`.
+- **Data in `data/cities/`:** run `node kit/layers.mjs` after, so the field tables in the docs match.
+- **Street scans** are too big for git. `node kit/get-blocks.mjs` downloads them.
 
-It needs Node 20+ and nothing else. `site/lib/model.js` is built from `model/src`: run `npm ci && npm run build` in `model/`. For the Python package, run `python -m pytest` in `sdk/`.
+The files in `data/` are served at `https://openstreet3d.org/v1/` and `lib/` at `https://openstreet3d.org/lib/`, so moving or renaming one breaks what people have built. The website itself is kept in a separate repo.
 
 ## Status words
 

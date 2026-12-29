@@ -1,8 +1,18 @@
 # Data license
 
-Data in `cities/`, `examples/` and `index.json` is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
+Data in `cities/`, `data/`, `examples/` and `index.json` is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
 
 Credit it as: **OpenStreet3D, built by Cyvl and contributors**, with a link to https://github.com/roadgnar/openstreet3d.
+
+## Data from others
+
+| Source | Used for | License |
+| --- | --- | --- |
+| [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | Building outlines in new 3D streets | [ODbL](https://opendatacommons.org/licenses/odbl/) |
+| [Overture Maps Foundation](https://docs.overturemaps.org/attribution/), which includes OpenStreetMap | City maps: roads, buildings, water, parks | [ODbL](https://opendatacommons.org/licenses/odbl/) for most layers, listed per source on the Overture page |
+| US Geological Survey, USDA, US Census Bureau | Aerial shape and color, ground heights, address search | Public domain |
+
+These parts keep their own license. If you use a street or map that has them, keep the credit: "© OpenStreetMap contributors, Overture Maps Foundation". Each street lists what it uses in its `credit` field.
 
 Outside sources named in a block keep their own terms. The Cyvl name and logo are not covered by this license.
 

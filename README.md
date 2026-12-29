@@ -1,6 +1,6 @@
 # OpenStreet3D
 
-[![A real street in Somerville as a 3D model](site/assets/share.jpg)](https://openstreet3d.org)
+[![A real street in Somerville as a 3D model](https://openstreet3d.org/assets/share.jpg)](https://openstreet3d.org)
 
 **Open 3D data for real city streets.** LiDAR, street photos, and road conditions found by computer vision. Free to build on, ready for your coding agent. Built by [Cyvl](https://cyvl.com) and contributors.
 
@@ -56,11 +56,11 @@ More starter code for any US street: [flooding](examples/flood/index.js), [6G an
 ## What is in this repo
 
 ```
-examples/     nine programs to copy
-api/          address search and the MCP server
+data/         the open data, as plain files
+examples/     programs to copy
+lib/          the browser library, built from model/
 sdk/          the Python package
-site/lib/     the browser library
-site/v1/      the open data, as plain files
+docs/         the pages at docs.openstreet3d.org
 cities/       every city on the list
 spec/ kit/    the block format, and tools to build a block by hand
 showcase/     what people made
