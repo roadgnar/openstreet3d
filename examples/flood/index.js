@@ -32,7 +32,7 @@ function flow() {
 let shown = 0;
 street.onFrame((dt, t) => {
   for (let i = 0; i < 3; i++) flow();
-  let most = 0; for (let c = 0; c < water.length; c++) { deep[c] += (water[c] - deep[c]) * .2; pos[c * 3 + 2] = ground[c] + deep[c] + .04; if (open[c] && deep[c] > most) most = deep[c]; }
+  const wet = []; for (let c = 0; c < water.length; c++) { deep[c] += (water[c] - deep[c]) * .2; pos[c * 3 + 2] = ground[c] + deep[c] + .04; if (open[c] && deep[c] > .03) wet.push(deep[c]); }
   shape.attributes.position.needsUpdate = shape.attributes.deep.needsUpdate = true;
-  if (t - shown > .25) { shown = t; say.textContent = `${fallen.toFixed(1)} in of rain. Deepest spot is ${(most * 39.37).toFixed(0)} in. No storm drains in this sketch.`; }
+  if (t - shown > .25) { shown = t; wet.sort((a, b) => a - b); say.textContent = `${fallen.toFixed(1)} in of rain. A typical puddle is ${((wet[wet.length >> 1] || 0) * 39.37).toFixed(0)} in deep. No storm drains in this sketch.`; }
 });

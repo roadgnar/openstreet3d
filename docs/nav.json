@@ -1,0 +1,132 @@
+[
+ [
+  "Get started",
+  [
+   [
+    "introduction",
+    "Introduction"
+   ],
+   [
+    "quickstart",
+    "Quickstart"
+   ],
+   [
+    "agents",
+    "Build with a coding agent"
+   ],
+   [
+    "your-street",
+    "Move an example to your street"
+   ]
+  ]
+ ],
+ [
+  "Guides",
+  [
+   [
+    "robots",
+    "Robots and simulation"
+   ],
+   [
+    "water",
+    "Rain and flooding"
+   ],
+   [
+    "cad",
+    "Street design and CAD"
+   ],
+   [
+    "city-data",
+    "Work with city data"
+   ]
+  ]
+ ],
+ [
+  "Tools",
+  [
+   [
+    "browser",
+    "Browser library"
+   ],
+   [
+    "python",
+    "Python"
+   ],
+   [
+    "cli",
+    "Command line"
+   ]
+  ]
+ ],
+ [
+  "API",
+  [
+   [
+    "api",
+    "Overview"
+   ],
+   [
+    "api-blocks",
+    "Blocks"
+   ],
+   [
+    "api-cities",
+    "Cities and layers"
+   ],
+   [
+    "api-find",
+    "Find an address"
+   ],
+   [
+    "api-errors",
+    "Errors and limits"
+   ]
+  ]
+ ],
+ [
+  "Data",
+  [
+   [
+    "sources",
+    "Coverage and sources"
+   ],
+   [
+    "accuracy",
+    "Accuracy"
+   ],
+   [
+    "layers",
+    "Layers and fields"
+   ],
+   [
+    "points",
+    "Point file format"
+   ],
+   [
+    "license",
+    "Privacy and license"
+   ]
+  ]
+ ],
+ [
+  "Take part",
+  [
+   [
+    "share",
+    "Share your project"
+   ],
+   [
+    "guide",
+    "Contribute to the repo",
+    "AGENTS.md",
+    "/guide/"
+   ],
+   [
+    "format",
+    "Build a block by hand",
+    "spec/README.md",
+    "/format/"
+   ]
+  ]
+ ]
+]

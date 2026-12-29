@@ -11,8 +11,8 @@ const save = document.querySelector('.actions').appendChild(document.createEleme
 
 function cut() {
   const [[ax, ay], [bx, by]] = ends, long = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / long, uy = (by - ay) / long;
-  // Keep every point within 30 cm of the line, then take the lowest in each 10 cm step: that is the ground.
-  const near = [], step = .1, low = new Map(), { xyz } = block, wide = block.info.kind === 'street' ? .3 : 1.2;
+  // Keep every point within 30 cm of the line, then take the lowest in each short step: that is the ground.
+  const near = [], step = block.info.kind === 'street' ? .1 : .5, low = new Map(), { xyz } = block, wide = block.info.kind === 'street' ? .3 : 1.2;
   for (let i = 0; i < xyz.length; i += 3) {
     const x = xyz[i] - ax, y = xyz[i + 1] - ay, along = x * ux + y * uy; if (along < 0 || along > long || Math.abs(x * uy - y * ux) > wide) continue;
     near.push([along, xyz[i + 2]]); const k = Math.floor(along / step); if (!(low.get(k) <= xyz[i + 2])) low.set(k, xyz[i + 2]);

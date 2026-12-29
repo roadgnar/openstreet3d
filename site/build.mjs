@@ -50,7 +50,7 @@ const move = e => `Take the "${e.name}" example from OpenStreet3D and run it on 
 5. Show me it running, then help me make it mine.`}`;
 
 const urls = [];
-function page({ path, file, title, desc, body, scripts = '', listing = true, foot = true, cls = '', image = 'share.jpg', ld }) {
+function page({ path, file, title, desc, body, scripts = '', listing = true, foot = true, cls = '', image = 'share.jpg', ld, under = path }) {
   const url = SITE + path, nav = [['/examples/', 'Examples'], ['/cities/', 'Cities'], ['/docs/', 'Docs'], ['/showcase/', 'Showcase']];
   put(file || join(path, 'index.html'), `<!doctype html>
 <html lang="en" data-theme="light">
@@ -75,9 +75,9 @@ ${listing ? `<link rel="canonical" href="${url}">` : '<meta name="robots" conten
 <script>try{if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="${cls}">
-<header class="top"><a class="logo" href="/">${MARK}<span>${NAME}</span></a><nav aria-label="Main">${nav.map(([h, n]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div class="end"><button id="theme" aria-label="Switch between day and night"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg></button><a class="gh" href="${REPO}" ${NEW}>${icon.star}<span>Star</span></a></div></header>
+<header class="top"><a class="logo" href="/">${MARK}<span>${NAME}</span></a><nav aria-label="Main">${nav.map(([h, n]) => `<a href="${h}"${under.startsWith(h) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div class="end"><button id="theme" aria-label="Switch between day and night"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg></button><a class="gh" href="${REPO}" ${NEW}>${icon.star}<span>Star</span></a></div></header>
 ${body}
-${foot ? `<footer><p>${MARK}Built by <a href="https://cyvl.ai" ${NEW}>Cyvl</a> and contributors. Code is MIT and our data is CC BY 4.0. Federal data is public domain.</p><nav aria-label="Footer"><a href="/v1/">API</a><a href="/format/">Block format</a><a href="/guide/">Agent guide</a><a href="/llms.txt">llms.txt</a><a href="${REPO}" ${NEW}>GitHub</a></nav></footer>` : ''}
+${foot ? `<footer><p>${MARK}Built by <a href="https://cyvl.ai" ${NEW}>Cyvl</a> and contributors. Code is MIT and our data is CC BY 4.0. Federal data is public domain.</p><nav aria-label="Footer"><a href="/docs/api/">API</a><a href="/docs/license/">License</a><a href="/guide/">Contribute</a><a href="/llms.txt">llms.txt</a><a href="${REPO}" ${NEW}>GitHub</a></nav></footer>` : ''}
 <script src="/assets/site.js" type="module"></script>${scripts}
 </body>
 </html>
@@ -132,7 +132,7 @@ page({
     { '@type': 'SoftwareSourceCode', name: NAME, codeRepository: REPO, license: 'https://opensource.org/license/mit', programmingLanguage: ['JavaScript', 'Python'], creator: cyvl } ] },
   scripts: '<script src="/assets/home.js" type="module"></script>',
   body: `<main>
-<section class="hero"><canvas id="street" role="img" aria-label="Davis Square in Somerville, rising from a flat map into 3D. Drag to look around."></canvas>
+<section class="hero"><picture><source media="(max-width:760px)" srcset="/assets/hero-tall.webp"><img src="/assets/hero.webp" alt="" fetchpriority="high"></picture><canvas id="street" role="img" aria-label="Davis Square in Somerville, rising from a flat map into 3D. Drag to look around."></canvas>
 <div class="say"><h1>Open 3D data for real city streets</h1><p>${DESC}</p>
 <div class="acts">${copy('prompt', 'Copy prompt for your agent')}${star('white')}</div><pre id="prompt" hidden>${esc(PROMPT)}</pre></div>
 <p class="where">Davis Square, Somerville</p></section>
@@ -210,19 +210,42 @@ ${c.schools.length ? `<p class="note">Near ${esc(c.schools.join(', '))}.</p>` : 
   });
 }
 
-// ---- Words ----
-const relink = (s, dir) => s.replace(/\]\((?!https?:|#|\/)([^)]+)\)/g, (_, h) => { const p = join(dir, h); return `](${p === 'spec/README.md' ? '/format/' : p === 'AGENTS.md' ? '/guide/' : p === 'docs/README.md' ? '/docs/' : `${REPO}/blob/main/${p}`})`; });
-for (const [file, dir, path, title, desc] of [
-  ['docs/README.md', 'docs', '/docs/', 'Docs', 'Open a street in a web page, in Python or over plain web addresses. No key needed.'],
-  ['spec/README.md', 'spec', '/format/', 'Block format', 'The open file format for one city block: every field, unit and rule.'],
-  ['AGENTS.md', '', '/guide/', 'Agent guide', 'Instructions a coding agent follows to build with OpenStreet3D.'],
-]) page({ path, title: `${title}: ${NAME}`, desc, body: `<main class="doc">${marked.parse(relink(read(file), dir))}</main>` });
-page({ path: '/v1/', title: `API: ${NAME}`, desc: 'Plain web addresses for every block and layer. No key needed.', body: `<main class="doc"><h1>API</h1><p class="lead">Plain web addresses. No key, no account.</p><table><tr><th>Address</th><th>What you get</th></tr>${[['/v1/blocks.json', 'Streets ready to open'], ['/v1/cities.json', 'Every city and its status'], ['/v1/cities/somerville.json', 'Data layers in Somerville'], ['/v1/cities/somerville/signs.geojson', 'One layer, as GeoJSON'], ['/v1/find.json?q=416 Broadway, Nashville TN', 'Where an address is']].map(([u, d]) => `<tr><td><a href="${esc(encodeURI(u))}">${esc(u)}</a></td><td>${d}</td></tr>`).join('')}</table><p><a href="/docs/">Read the docs</a></p></main>` });
+// ---- Docs ----
+const guide = json('docs/nav.json').flatMap(([group, items]) => items.map(([id, name, file, at]) => ({ group, id, name, file: file || `docs/${id}.md`, path: at || (id === 'introduction' ? '/docs/' : `/docs/${id}/`) })));
+const relink = (s, dir) => s.replace(/\]\((?!https?:|#|\/)([^)#]+)(#[^)]*)?\)/g, (_, h, hash = '') => { const p = join(dir, h), g = guide.find(g => g.file === p); return `](${g ? g.path : p === 'docs/README.md' ? '/docs/' : `${REPO}/blob/main/${p}`}${hash})`; }).replaceAll(`](${SITE}/`, '](/');
+// The field tables come from the data itself, so they cannot drift from it.
+const fields = Object.entries(layers).map(([k, l]) => {
+  const all = json(`site/v1/cities/somerville/${k}.geojson`).features, seen = {};
+  for (const f of all) for (const [n, v] of Object.entries(f.properties)) { const s = seen[n] ||= { n: 0, v: new Map() }; if (v !== null && v !== '') { s.n++; s.v.set(v, (s.v.get(v) || 0) + 1); } }
+  const rows = Object.entries(seen).filter(([, s]) => s.n).map(([n, s]) => { const top = [...s.v].sort((a, b) => b[1] - a[1]), nums = top.every(t => typeof t[0] === 'number');
+    const eg = nums ? `${num(top.reduce((m, t) => Math.min(m, t[0]), Infinity))} to ${num(top.reduce((m, t) => Math.max(m, t[0]), -Infinity))}` : /^https?:/.test(top[0][0]) ? 'Link to the street photo' : top.slice(0, top.length > 12 ? 3 : 5).map(t => String(t[0]).replace(/\|/g, '/')).join(', ') + (top.length > 5 ? ', and more' : '');
+    return `| \`${n}\` | ${eg} | ${s.n === all.length ? 'All' : s.n / all.length < .01 ? 'Under 1%' : Math.min(99, Math.round(s.n / all.length * 100)) + '%'} |`; });
+  return `## ${k}\n\n${l.about}${l.about.endsWith('.') ? '' : '.'} ${num(l.count)} items. [Get the file](/v1/cities/somerville/${k}.geojson)\n\n| Field | Values | Filled in |\n| --- | --- | --- |\n${rows.join('\n')}\n`;
+}).join('\n');
+const slug = s => s.toLowerCase().replace(/<[^>]+>|&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const side = now => `<aside class="side" id="side"><div class="seek"><input type="search" id="seek" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="hits" hidden></div></div><nav aria-label="Docs">${[...new Set(guide.map(g => g.group))].map(n => `<h2>${n}</h2>${guide.filter(g => g.group === n).map(g => `<a href="${g.path}"${g === now ? ' aria-current="page"' : ''}>${esc(g.name)}</a>`).join('')}`).join('')}</nav></aside>`;
+const words = [];
+guide.forEach((g, i) => {
+  const text = relink(read(g.file).replace('<!-- fields -->', () => fields), dirname(g.file) === '.' ? '' : dirname(g.file)), toc = [], used = new Set();
+  const lead = text.split('\n').find((l, n) => n && l && !/^[#>|`\-[]/.test(l)) || '', plain = lead.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '');
+  const html = marked.parse(text).replace(/<(h[23])>(.*?)<\/\1>/g, (_, h, t) => { let id = slug(t); while (used.has(id)) id += '-2'; used.add(id); if (h === 'h2') toc.push([id, t]); return `<${h} id="${id}"><a href="#${id}">${t}</a></${h}>`; })
+    .replace(/<pre>/g, '<div class="snip"><button class="copy" aria-label="Copy this code">Copy</button><pre>').replace(/<\/pre>/g, '</pre></div>').replace(/<table>/g, '<div class="table"><table>').replace(/<\/table>/g, '</table></div>').replace(/<tr>\n<th><\/th>/g, '<tr>\n<td></td>')
+    .replace(/<h1>(.*?)<\/h1>/, (_, t) => `<div class="title"><h1>${t}</h1><button class="btn line small" id="copypage" data-md="/docs/${g.id}.md">${icon.copy}<span>Copy page</span></button></div>`)
+    .replace(/<ul>(?=\s*<li><strong><a)/, '<ul class="picks">');
+  put(`docs/${g.id}.md`, text);
+  words.push({ t: g.name, g: g.group, u: g.path, x: text.replace(/```[a-z]*|[`*|#]|\]\([^)]*\)|\[|---/g, ' ').replace(/\s+/g, ' ') });
+  const link = (o, rel, w) => o ? `<a href="${o.path}" rel="${rel}"><span>${w}</span>${esc(o.name)}</a>` : '<i></i>';
+  page({ path: g.path, title: `${g.name}: ${NAME} docs`, desc: plain || g.name, cls: 'docs', scripts: '<script src="/assets/docs.js" type="module"></script>', under: '/docs/',
+    body: `<main class="book"><button class="btn line small" id="menu" aria-expanded="false" aria-controls="side">All docs pages</button>${side(g)}<article class="doc">${html}<div class="turn">${link(guide[i - 1], 'prev', 'Before this')}${link(guide[i + 1], 'next', 'Next')}</div></article><aside class="toc">${toc.length > 1 ? `<h2>On this page</h2>${toc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}` : ''}</aside></main>` });
+});
+put('docs/search.json', JSON.stringify(words));
+page({ path: '/v1/', title: `API: ${NAME}`, desc: 'Plain web addresses for every block and layer. No key needed.', body: `<main class="doc"><h1>API</h1><p class="lead">Plain web addresses. No key, no account.</p><table><tr><th>Address</th><th>What you get</th></tr>${[['/v1/blocks.json', 'Streets ready to open'], ['/v1/cities.json', 'Every city and its status'], ['/v1/cities/somerville.json', 'Data layers in Somerville'], ['/v1/cities/somerville/signs.geojson', 'One layer, as GeoJSON'], ['/v1/find.json?q=416 Broadway, Nashville TN', 'Where an address is']].map(([u, d]) => `<tr><td><a href="${esc(encodeURI(u))}">${esc(u)}</a></td><td>${d}</td></tr>`).join('')}</table><p><a href="/docs/api/">Read the API docs</a></p></main>` });
 page({ path: '/404', file: '404.html', title: `Page not found: ${NAME}`, desc: 'This page does not exist.', listing: false, body: '<main class="doc"><h1>No street here</h1><p class="lead">This page does not exist.</p><p class="acts"><a class="btn" href="/examples/">See the examples</a><a class="btn line" href="/">Go to the start</a></p></main>' });
 
 put('map.json', JSON.stringify(cities.map(({ id, name, state, status, schools, public_data, vote, at }) => ({ id, name, state, status, schools, public_data, vote, at }))));
 cpSync(join(root, 'examples/examples.json'), join(dist, 'examples/examples.json'));
-for (const f of ['index.json', 'llms.txt', 'AGENTS.md']) cpSync(join(root, f), join(dist, f));
+for (const f of ['index.json', 'AGENTS.md']) cpSync(join(root, f), join(dist, f));
+put('llms.txt', read('llms.txt').trimEnd() + '\n\n## Docs pages\n\n' + guide.map(g => `- [${g.name}](${SITE}/docs/${g.id}.md)`).join('\n') + '\n');
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${u}</loc></url>`).join('')}</urlset>\n`);
 put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 const gone = blocks.filter(b => !existsSync(join(here, 'v1/blocks', b.file)));

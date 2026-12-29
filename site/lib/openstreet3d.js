@@ -29,7 +29,7 @@ export async function loadBlock(at = 'davis-square', { radius = 80, max = Infini
   const got = await fetch(url);
   if (!got.ok) throw Error(`There is no block called "${at}". See ${HOME}v1/blocks.json for the list.`);
   const info = await got.json(); info.points = Math.min(info.points, max); // points are shuffled, so any first part is an even sample
-  const res = await fetch(new URL(info.file, got.url));
+  const part = info.points * info.stride, res = await fetch(new URL(info.file, got.url), part < 2e7 ? { headers: { Range: `bytes=0-${part - 1}` } } : {});
   if (!res.ok) throw Error(`Could not download ${info.file}`);
   const size = info.points * info.stride, bytes = new Uint8Array(size), read = res.body.getReader();
   for (let n = 0; ;) {
@@ -214,7 +214,14 @@ export async function openStreet(canvas, { at, radius, max, block, spin = false,
 
   block ??= await loadBlock(at, { radius, max, onProgress });
   // Views are framed for street scans. Aerial data has roofs but no fronts, so look from higher up.
-  if (block.info.kind === 'aerial') { if (distance) distance *= 1.45; pitch = Math.max(pitch, .78); }
+  if (block.info.kind === 'aerial') {
+    distance = Math.max(48, (distance ?? block.info.radius * 1.2) * 1.45); pitch = Math.max(pitch, .78);
+    // Tip the view up until no roof stands between the camera and the street.
+    const s = 4, m = Math.ceil(2 * block.info.radius / s), top = new Float32Array(m * m).fill(-99), { xyz } = block, cell = (x, y) => { const i = Math.floor(x / s + m / 2), j = Math.floor(y / s + m / 2); return i < 0 || j < 0 || i >= m || j >= m ? -1 : j * m + i; };
+    for (let i = 0; i < xyz.length; i += 3) { const c = cell(xyz[i], xyz[i + 1]); if (c >= 0 && xyz[i + 2] > top[c]) top[c] = xyz[i + 2]; }
+    const hidden = () => { for (let d = 14; d <= distance + 6; d += 2) { const c = cell(d * Math.cos(pitch) * Math.sin(yaw), -d * Math.cos(pitch) * Math.cos(yaw)); if (c >= 0 && top[c] > target + d * Math.sin(pitch) - 3) return true; } return false; };
+    for (let n = 0; n < 12 && hidden(); n++) { if (pitch < 1.3) pitch = Math.min(1.3, pitch + .1); else distance *= 1.2; }
+  }
   const R = block.info.radius, far = distance ?? R * 1.75, street = block.info.kind === 'street';
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(block.xyz, 3)); geo.setAttribute('tint', new THREE.BufferAttribute(block.rgb, 3, true));
