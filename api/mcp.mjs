@@ -29,7 +29,7 @@ const run = {
     return { query: q, results: hits.map(h => h.hit), source: 'US Census Bureau' };
   },
   async list_cities(a) { const all = (await get('/v1/cities.json')).cities, q = String(a.state ?? '').trim().toLowerCase(); return all.filter(c => (!q || c.state.toLowerCase() === q || c.id.startsWith(q + '/')) && (typeof a.supported !== 'boolean' || c.supported === a.supported)); },
-  list_streets: () => get('/v1/blocks.json'),
+  async list_streets() { const [full, lidar] = await Promise.all([get('/v1/models.json'), get('/v1/blocks.json')]); return { full_3d: full.models, lidar: lidar.blocks, note: 'full_3d streets open with /lib/model.js. Any other US street opens as LiDAR: pass "latitude,longitude" to /lib/openstreet3d.js.' }; },
   list_layers: a => get(`/v1/cities/${slug(a.city)}.json`),
   async get_layer(a) {
     const all = (await get(`/v1/cities/${slug(a.city)}/${slug(a.layer)}.geojson`)).features;

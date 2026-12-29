@@ -1,0 +1,63 @@
+---
+title: "3D street model"
+sidebarTitle: "3D street model"
+description: "Open Elm Street in full 3D, ask it for sizes and draw on it."
+icon: box
+---
+
+This is what the [examples](https://openstreet3d.org/examples/) run on: storefronts, trees, signs, curbs and road damage, all in the browser.
+
+## Open it
+
+```html
+<div style="position:relative;height:100vh"><canvas style="width:100%;height:100%"></canvas></div>
+<script type="module">
+  import { openModel } from 'https://openstreet3d.org/lib/model.js'
+
+  const street = await openModel(document.querySelector('canvas'))
+</script>
+```
+
+The first load is about 15 MB. Drag to turn, scroll to zoom and use the arrow keys to move.
+
+## Ask the street
+
+`x` runs along the street, `z` across it and `y` is up. Everything is in metres.
+
+| Call | What you get |
+| --- | --- |
+| `height(x, z)` | Height of the ground |
+| `free(x, z)` | Distance to the nearest obstacle |
+| `road(x, z)` | `true` on the road, `false` on the sidewalk |
+| `curb(x, side)` | Where the curb is. `-1` is left, `1` is right |
+| `wall(x, side)` | Where the building front is, or `null` at a gap |
+| `records` | Cracks, damage, signs, ramps and trees, with condition |
+
+```js
+const width = street.curb(-47, 1) - street.curb(-47, -1)     // 12.5 metres
+```
+
+## Draw on it
+
+```js
+street.line([[-60, 0], [-40, 2]], { color: '#1769ff', width: 0.1 })
+street.area([[-50, -2], [-45, -2], [-45, 1], [-50, 1]], { color: '#ffc21f', alpha: 0.4 })
+street.measure([-47, 1.2, -6], [-47, 1.2, 6])
+street.label([-47, 2, 0], 'Hello')
+street.onClick((x, z) => console.log(x, z))
+street.clear()
+```
+
+`street.scene` and `street.THREE` are there when you want to add your own three.js objects.
+
+## Plan a route
+
+```js
+import { openModel, findPath } from 'https://openstreet3d.org/lib/model.js'
+
+const path = findPath(street, [-72, -6.45], [-39, 8], { room: 0.36 })
+```
+
+`path` is a list of `[x, z]` points, or `null` if there is no way through.
+
+[Streets with a 3D model](https://openstreet3d.org/v1/models.json) lists what you can open. For other streets, use the [browser library](/browser).

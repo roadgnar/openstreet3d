@@ -4,7 +4,6 @@
   "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
   "buildCommand": "node site/build.mjs",
   "outputDirectory": "site/dist",
-  "trailingSlash": true,
   "redirects": [
     {
       "source": "/:page(.*)",
@@ -123,6 +122,51 @@
       "source": "/cities{/}?",
       "destination": "/#cities",
       "permanent": false
+    },
+    {
+      "source": "/examples/section{/}?",
+      "destination": "/examples/survey/",
+      "permanent": false
+    },
+    {
+      "source": "/examples/measure{/}?",
+      "destination": "/examples/survey/",
+      "permanent": false
+    },
+    {
+      "source": "/examples/robot{/}?",
+      "destination": "/examples/delivery/",
+      "permanent": false
+    },
+    {
+      "source": "/examples/repairs{/}?",
+      "destination": "/examples/road-repairs/",
+      "permanent": false
+    },
+    {
+      "source": "/examples/ramps{/}?",
+      "destination": "/examples/",
+      "permanent": false
+    },
+    {
+      "source": "/examples/flood{/}?",
+      "destination": "/examples/",
+      "permanent": false
+    },
+    {
+      "source": "/examples/antenna{/}?",
+      "destination": "/examples/",
+      "permanent": false
+    },
+    {
+      "source": "/examples/drive{/}?",
+      "destination": "/examples/",
+      "permanent": false
+    },
+    {
+      "source": "/examples/look{/}?",
+      "destination": "/examples/",
+      "permanent": false
     }
   ],
   "headers": [
@@ -149,7 +193,7 @@
       ]
     },
     {
-      "source": "/v1/((?!find).*)",
+      "source": "/v1/((?!find|cities/).*)",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",

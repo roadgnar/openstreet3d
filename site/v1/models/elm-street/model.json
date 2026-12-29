@@ -1,0 +1,13 @@
+{
+ "id": "elm-street",
+ "name": "Elm Street",
+ "city": "Somerville",
+ "state": "MA",
+ "place": "Davis Square",
+ "length_m": 132,
+ "units": "metres",
+ "axes": "x along the street, y up, z across it",
+ "license": "CC-BY-4.0",
+ "credit": "OpenStreet3D, built by Cyvl and contributors",
+ "bytes": 14953714
+}

@@ -36,23 +36,20 @@ claude mcp add --transport http openstreet3d https://openstreet3d.org/mcp
 
 ## Examples
 
-Each one is a short file that runs in the browser. All start in Davis Square. Seven of them move to any US street.
+Try them on Elm Street in Davis Square, Somerville. Each one is a short file.
 
 | Example | What it does |
 | --- | --- |
-| [Send a delivery robot](examples/robot/index.js) | Plans a route around obstacles |
-| [Make it rain](examples/flood/index.js) | Shows where water collects |
-| [Place a 6G antenna](examples/antenna/index.js) | Shows what it can reach and what blocks it |
-| [Drive down the street](examples/drive/index.js) | A tiny driving game |
-| [Cut a section for CAD](examples/section/index.js) | Saves a street profile as a DXF |
-| [Check curb ramps](examples/ramps/index.js) | Finds ramps with no warning dots |
-| [Rank streets for repair](examples/repairs/index.js) | Road condition, worst first |
-| [Measure anything](examples/measure/index.js) | Distance between two clicks |
-| [Look around](examples/look/index.js) | The shortest one |
+| [Survey from your desk](https://openstreet3d.org/examples/survey/) ([code](examples/survey/index.js)) | Cuts a section anywhere and saves it for CAD |
+| [Design a street](https://openstreet3d.org/examples/design/) ([code](examples/design/index.js)) | Adds bike lanes, parking and sidewalk, and checks the fit |
+| [Test a robot](https://openstreet3d.org/examples/delivery/) ([code](examples/delivery/index.js)) | Plans a delivery route around obstacles |
+| [Plan road repairs](https://openstreet3d.org/examples/road-repairs/) ([code](examples/road-repairs/index.js)) | Sizes every crack and writes the work order |
+
+More starter code for any US street: [flooding](examples/flood/index.js), [6G antennas](examples/antenna/index.js), [a driving game](examples/drive/index.js), [cross sections](examples/section/index.js), [distances](examples/measure/index.js) and [the shortest one](examples/look/index.js).
 
 ## What is open today
 
-- **Somerville, Massachusetts:** a street scan of Davis Square, plus 5,080 road condition scores, 3,782 signs, 748 curb ramps, 2,357 trees and more. Most layers cover part of the city.
+- **Somerville, Massachusetts:** a full 3D model of Elm Street, LiDAR of Davis Square, plus 5,080 road condition scores, 3,782 signs, 748 curb ramps, 2,357 trees and more. Most layers cover part of the city.
 - **The rest of the US:** 3D shape from US Geological Survey flights, wherever they have an open survey.
 - **94 cities supported.** [See the map](https://openstreet3d.org/#cities).
 

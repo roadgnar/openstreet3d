@@ -1,0 +1,9 @@
+{
+  "name": "openstreet3d-model",
+  "private": true,
+  "type": "module",
+  "description": "Builds site/lib/model.js, the browser library for full 3D streets.",
+  "scripts": { "build": "esbuild src/index.js --bundle --minify --format=esm --legal-comments=eof --outfile=../site/lib/model.js" },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

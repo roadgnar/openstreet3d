@@ -53,6 +53,7 @@
             "group": "Guides",
             "icon": "map",
             "pages": [
+              "model",
               "robots",
               "water",
               "cad",
@@ -63,7 +64,7 @@
             "group": "Tools",
             "icon": "wrench",
             "pages": [
-              "mcp",
+              "mcp-server",
               "browser",
               "python",
               "cli"

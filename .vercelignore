@@ -10,3 +10,4 @@ site/dist
 sdk
 *.egg-info
 .claude
+model/node_modules

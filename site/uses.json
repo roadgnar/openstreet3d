@@ -12,7 +12,7 @@
   "ask": "How wide is the street here, and how much sidewalk is on each side?",
   "answer": "About 41 feet from curb to curb, with 10 feet of sidewalk on each side.",
   "alt": "A real street with its curb lines traced, 41 feet from curb to curb and 10 feet of sidewalk on each side",
-  "start": "section"
+  "start": "survey"
  },
  {
   "id": "design",
@@ -27,7 +27,7 @@
   "ask": "Add a protected bike lane and widen the sidewalk on the right",
   "answer": "It fits in 41 feet. Bike lane 6.5, buffer 3, travel lane 11, parking 8, new sidewalk 12.5.",
   "alt": "A real street redrawn with a green protected bike lane, one travel lane, parking and a wider sidewalk, each with its width",
-  "start": "section"
+  "start": "design"
  },
  {
   "id": "robot",
@@ -42,7 +42,7 @@
   "ask": "Take a delivery robot from this shop to the one across the street",
   "answer": "124 feet, one curb each side, never closer than 2 feet to anything.",
   "alt": "A small delivery robot following a blue path along a brick sidewalk past shop windows",
-  "start": "robot"
+  "start": "delivery"
  },
  {
   "id": "repair",
@@ -57,6 +57,6 @@
   "ask": "Find the damage on this stretch and size the repairs",
   "answer": "145 cracks, about 290 feet in total. 47 damaged spots, 267 square feet.",
   "alt": "Cracks and patches outlined in orange and yellow on a real street",
-  "start": "repairs"
+  "start": "road-repairs"
  }
 ]

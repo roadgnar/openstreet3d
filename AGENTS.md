@@ -47,9 +47,9 @@ Create `cities/<state>/<city>/city.json` by copying a neighbour, set `status` to
 
 ## Adding an example
 
-1. Make `examples/<name>/index.js`. Import only from `https://openstreet3d.org/lib/openstreet3d.js`. Keep it under about 100 lines.
+1. Make `examples/<name>/index.js`. Import only from `https://openstreet3d.org/lib/model.js` (Elm Street in full 3D) or `https://openstreet3d.org/lib/openstreet3d.js` (LiDAR for any street). Keep it under about 100 lines.
 2. The page gives you a `<canvas>`, an `<output>` for one line of text, and `.actions` for buttons.
-3. Add a line to `examples/examples.json`. Set `any` to true only if you ran it on a street other than Davis Square.
+3. Add a line to `examples/examples.json`. Set `model` to `elm-street` to give it a page on the site, and `any` to true only if you ran it on another street.
 4. Save a real screenshot, 1280 by 800, as `site/assets/ex/<name>.webp` and a 1200 by 630 `.jpg`.
 
 ## Adding a project to the showcase
@@ -64,7 +64,7 @@ node site/build.mjs        # writes site/dist
 node site/dev.mjs          # http://localhost:4320
 ```
 
-It needs Node 18+ and nothing else. For the Python package, run `python -m pytest` in `sdk/`.
+It needs Node 20+ and nothing else. `site/lib/model.js` is built from `model/src`: run `npm ci && npm run build` in `model/`. For the Python package, run `python -m pytest` in `sdk/`.
 
 ## Status words
 

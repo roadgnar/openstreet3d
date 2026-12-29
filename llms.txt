@@ -4,6 +4,17 @@
 
 ## Build something on a street
 
+Elm Street in Davis Square is a full 3D model with storefronts, trees, signs, curbs and road damage. Use it unless the person names another street. Library: https://openstreet3d.org/lib/model.js, guide: https://docs.openstreet3d.org/model
+
+- [survey](https://openstreet3d.org/examples/survey/index.js): cut a section, read widths, save a DXF
+- [design](https://openstreet3d.org/examples/design/index.js): lay out bike lanes, parking and sidewalk, and check the fit
+- [delivery](https://openstreet3d.org/examples/delivery/index.js): plan and drive a robot route
+- [road-repairs](https://openstreet3d.org/examples/road-repairs/index.js): size cracks and damage, save a work order
+
+Each needs a page with a `<main style="position:relative;height:100vh">` holding a canvas, an `<output>` and a `<div class="actions">`. Give the canvas a full width and height.
+
+## Any other US street
+
 1. Pick the closest example below and read its code. Each is one short file.
 2. Turn an address into coordinates: https://openstreet3d.org/v1/find.json?q=416%20Broadway,%20Nashville%20TN
 3. Make an HTML page with a canvas, an `<output>` element and a `<div class="actions">`, then load the example as a module. Set the street with `<canvas data-at="LAT,LON">`.
@@ -11,7 +22,7 @@
 
 Serve the folder over http. Browser modules do not load from a file:// address.
 
-## Examples
+## LiDAR starter code
 
 - [robot](https://openstreet3d.org/examples/robot/index.js): plan a route around obstacles
 - [flood](https://openstreet3d.org/examples/flood/index.js): pour rain on the ground and see where it collects
@@ -27,8 +38,9 @@ Serve the folder over http. Browser modules do not load from a file:// address.
 
 - MCP server for agents: https://openstreet3d.org/mcp (HTTP, no key). In Claude Code: `claude mcp add --transport http openstreet3d https://openstreet3d.org/mcp`
 - [API index](https://openstreet3d.org/v1/index.json)
+- [Streets with a full 3D model](https://openstreet3d.org/v1/models.json)
 - [Streets ready to open](https://openstreet3d.org/v1/blocks.json)
-- [Cities and status](https://openstreet3d.org/v1/cities.json)
+- [Supported cities](https://openstreet3d.org/v1/cities.json)
 - [Somerville layers](https://openstreet3d.org/v1/cities/somerville.json): pavement, ramps, signs, trees and more as GeoJSON
 
 ## Be honest about the data
@@ -36,7 +48,7 @@ Serve the folder over http. Browser modules do not load from a file:// address.
 - Streets opened by address come from aerial flights. They have no storefronts, signs or curbs, and walls are filled in. Say so if it matters to the person.
 - Some US places have no open flight yet. The error says so.
 - Units are metres. x is east, y is north, z is up.
-- Our data is CC BY 4.0. Credit "OpenStreet3D, built by Cyvl and contributors". Federal data is public domain.
+- The data is CC BY 4.0. Credit "OpenStreet3D, built by Cyvl and contributors". Federal data is public domain.
 
 ## More
 
