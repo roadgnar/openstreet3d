@@ -1,11 +1,22 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "",
+  "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
   "buildCommand": "node site/build.mjs",
   "outputDirectory": "site/dist",
   "trailingSlash": true,
   "redirects": [
+    {
+      "source": "/:page(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.openstreet3d.org"
+        }
+      ],
+      "destination": "https://openstreet3d.mintlify.site/:page",
+      "permanent": false
+    },
     {
       "source": "/(.*)",
       "has": [
@@ -84,32 +95,32 @@
       "permanent": true
     },
     {
-      "source": "/docs",
+      "source": "/docs{/}?",
       "destination": "https://docs.openstreet3d.org",
       "permanent": false
     },
     {
-      "source": "/docs/:page.md",
+      "source": "/docs/:page([a-z0-9-]+).md",
       "destination": "https://docs.openstreet3d.org/:page.md",
       "permanent": false
     },
     {
-      "source": "/docs/:page",
+      "source": "/docs/:page([a-z0-9-]+){/}?",
       "destination": "https://docs.openstreet3d.org/:page",
       "permanent": false
     },
     {
-      "source": "/guide",
+      "source": "/guide{/}?",
       "destination": "https://docs.openstreet3d.org/contribute",
       "permanent": false
     },
     {
-      "source": "/format",
+      "source": "/format{/}?",
       "destination": "https://github.com/roadgnar/openstreet3d/blob/main/spec/README.md",
       "permanent": false
     },
     {
-      "source": "/cities",
+      "source": "/cities{/}?",
       "destination": "/#cities",
       "permanent": false
     }
@@ -183,13 +194,20 @@
       "destination": "/api/find"
     },
     {
-      "source": "/mcp",
+      "source": "/mcp{/}?",
       "destination": "/api/mcp"
+    },
+    {
+      "source": "/v1/cities/:path(.*)",
+      "destination": "/api/city?path=:path"
     }
   ],
   "functions": {
     "api/find.mjs": {
-      "maxDuration": 12
+      "maxDuration": 14
+    },
+    "api/city.mjs": {
+      "maxDuration": 8
     },
     "api/mcp.mjs": {
       "maxDuration": 15

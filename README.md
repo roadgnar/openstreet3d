@@ -54,7 +54,7 @@ Each one is a short file that runs in the browser. All start in Davis Square. Se
 
 - **Somerville, Massachusetts:** a street scan of Davis Square, plus 5,080 road condition scores, 3,782 signs, 748 curb ramps, 2,357 trees and more. Most layers cover part of the city.
 - **The rest of the US:** 3D shape from US Geological Survey flights, wherever they have an open survey.
-- **More street scans are coming.** [See the map](https://openstreet3d.org/#cities).
+- **94 cities supported.** [See the map](https://openstreet3d.org/#cities).
 
 ## What is in this repo
 

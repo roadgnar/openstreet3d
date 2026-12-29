@@ -46,8 +46,8 @@ const move = e => `Take the "${e.name}" example from OpenStreet3D and run it on 
 3. Get its coordinates from ${SITE}/v1/find.json?q=ADDRESS
 4. Make a small web page with that code, and pass { at: "latitude,longitude" } to openStreet.
 5. Show me it running, then help me make it mine.` : `
-3. Check ${SITE}/v1/cities.json. This example needs street data that only some cities have today.
-4. If my city has it, swap the city in the data address. If not, help me load the city's own open data in the same shape.
+3. Check ${SITE}/v1/cities.json. This example needs a city with a "layers" link.
+4. If my city has one, swap the city in the data address. If not, help me load the city's own open data in the same shape.
 5. Show me it running, then help me make it mine.`}`;
 
 const urls = [];
@@ -78,7 +78,7 @@ ${listing ? `<link rel="canonical" href="${url}">` : '<meta name="robots" conten
 <body class="${cls}">
 <header class="top"><a class="logo" href="/">${MARK}<span>${NAME}</span></a><nav aria-label="Main">${nav.map(([h, n, i]) => `<a href="${h}"${h === DOCS ? ` ${NEW}` : under.startsWith(h.replace('#', '')) ? ' aria-current="page"' : ''}>${icon[i]}${n}</a>`).join('')}</nav><div class="end"><button id="theme" aria-label="Switch between day and night">${icon.theme}</button><a class="btn small line gh" href="${REPO}" ${NEW}>${icon.star}<span>Star</span></a></div></header>
 ${body}
-${foot ? `<footer><p>${MARK}Built by <a href="https://cyvl.com" ${NEW}>Cyvl</a> and contributors. Code is MIT and our data is CC BY 4.0. Federal data is public domain.</p><nav aria-label="Footer"><a href="${DOCS}/api" ${NEW}>API</a><a href="${DOCS}/license" ${NEW}>License</a><a href="${DOCS}/contribute" ${NEW}>Contribute</a><a href="/llms.txt">llms.txt</a><a href="${REPO}" ${NEW}>GitHub</a></nav></footer>` : ''}
+${foot ? `<footer><p>${MARK}Built by <a href="https://cyvl.com" ${NEW}>Cyvl</a> and contributors. Code is MIT and data is CC BY 4.0. Federal data is public domain.</p><nav aria-label="Footer"><a href="${DOCS}/api" ${NEW}>API</a><a href="${DOCS}/license" ${NEW}>License</a><a href="${DOCS}/contribute" ${NEW}>Contribute</a><a href="/llms.txt">llms.txt</a><a href="${REPO}" ${NEW}>GitHub</a></nav></footer>` : ''}
 <script src="/assets/site.js" type="module"></script>${scripts}
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
@@ -92,7 +92,7 @@ for (const d of ['assets', 'lib', 'v1']) cpSync(join(here, d), join(dist, d), { 
 
 // ---- API: plain files, no key ----
 put('v1/blocks.json', JSON.stringify({ about: 'Streets you can open in 3D. Any other US street works too: pass "latitude,longitude".', blocks: blocks.map(b => ({ id: b.id, name: b.name, city: b.city, state: b.state, kind: b.kind, captured: b.captured, origin: b.origin, points: b.points, source: b.source, license: b.license, info: `${SITE}/v1/blocks/${b.id}.json`, data: `${SITE}/v1/blocks/${b.id}.bin`, open: `${SITE}/examples/look/?at=${b.id}` })) }, null, 1));
-put('v1/cities.json', JSON.stringify({ about: 'Cities on the list. "open" has street data you can download now.', cities: cities.map(c => ({ id: c.id, name: c.name, state: c.state, status: c.public_data ? 'open' : c.status, lat: c.at[1], lon: c.at[0], layers: c.public_data ? `${SITE}/v1/cities/${c.id.split('/')[1]}.json` : undefined })) }, null, 1));
+put('v1/cities.json', JSON.stringify({ about: 'A city with a "layers" link also has city data as GeoJSON. Streets in any US city open in 3D.', cities: cities.map(c => ({ id: c.id, name: c.name, state: c.state, supported: c.status !== 'coming_soon', lat: c.at[1], lon: c.at[0], layers: c.public_data ? `${SITE}/v1/cities/${c.id.split('/')[1]}.json` : undefined })) }, null, 1));
 put('v1/cities/somerville.json', JSON.stringify({ id: 'ma/somerville', name: 'Somerville', state: 'Massachusetts', captured: '2025-11', license: 'CC-BY-4.0', credit: `${NAME}, built by Cyvl and contributors`, layers }, null, 1));
 put('v1/index.json', JSON.stringify({ name: NAME, key: 'none needed', docs: DOCS, endpoints: { blocks: `${SITE}/v1/blocks.json`, mcp: `${SITE}/mcp`, cities: `${SITE}/v1/cities.json`, somerville: `${SITE}/v1/cities/somerville.json`, find: `${SITE}/v1/find.json?q=416 Broadway, Nashville TN` } }, null, 1));
 
@@ -103,7 +103,14 @@ const pic = { robot: 'robot', flood: 'drop', antenna: 'antenna', drive: 'car', s
 const shot = e => `<a class="ex" href="/examples/${e.id}/"><b>${icon[pic[e.id]]}${esc(e.name)}</b><span>${esc(e.say)}</span></a>`;
 const search = (to, label = 'Open') => `<form class="find" data-to="${to}">${icon.search}<input type="search" name="q" placeholder="416 Broadway, Nashville TN" aria-label="Street address" autocomplete="off" required><button class="btn">${icon.play}${label}</button><p role="status"></p></form>`;
 const uses = json('site/uses.json');
-const use = u => `<article class="use" id="${u.id}"><div><h3>${esc(u.name)}</h3><p class="swap">${esc(u.swap)}</p><p>${esc(u.text)}</p><ul>${u.points.map(x => `<li>${icon.check}${esc(x)}</li>`).join('')}</ul><p class="state">In development${u.try ? `<a class="btn small line" href="${u.try}">${icon.play}Run the starter code</a>` : ''}</p></div>
+const task = u => `${u.ask}${/[?.]$/.test(u.ask) ? '' : '.'}
+
+Do it with OpenStreet3D:
+1. Read ${SITE}/llms.txt
+2. Ask me which street or address to use.
+3. Start from ${SITE}/examples/${u.start}/index.js and change it to do what I asked.
+4. Show me the result on the street in 3D, and tell me how you got every number.`;
+const use = u => `<article class="use" id="${u.id}"><div><h3>${esc(u.name)}</h3><p class="swap">${esc(u.swap)}</p><p>${esc(u.text)}</p><ul>${u.points.map(x => `<li>${icon.check}${esc(x)}</li>`).join('')}</ul><p class="state">${copy(`p-${u.id}`, 'Copy this prompt', 'small')}</p><pre id="p-${u.id}" hidden>${esc(task(u))}</pre></div>
 <figure class="win">${bar(`<b>${esc(u.ask)}</b>`)}<img src="/assets/use-${u.id}.webp" width="1800" height="1125" loading="lazy" alt="${esc(u.alt)}"><figcaption>${esc(u.answer)}</figcaption></figure></article>`;
 const term = {
   agent: ['Agent', PROMPT, `<b>&rsaquo;</b> Help me build something on a real American street with OpenStreet3D.
@@ -116,7 +123,7 @@ const term = {
   mcp: ['MCP', `claude mcp add --transport http openstreet3d ${SITE}/mcp`, `<b>$</b> claude mcp add --transport http openstreet3d <u>${SITE}/mcp</u>
 <b>$</b> claude
 
-<b>&rsaquo;</b> Which cities in Texas have street data?
+<b>&rsaquo;</b> Which cities in Texas are supported?
 <b>&rsaquo;</b> Where are the curb ramps near Davis Square, and which have no warning dots?
 <b>&rsaquo;</b> Get me the code for the flood example and run it on my street.
 
@@ -152,7 +159,7 @@ const st2 = c => c.id.slice(0, 2).toUpperCase();
 const chart = `<div class="map"><svg viewBox="0 0 975 610" role="group" aria-label="Map of ${scanned.length} US cities">
 <defs><radialGradient id="dot" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#a6e3ff"/><stop offset=".5" stop-color="#2f80f2"/><stop offset="1" stop-color="#1150cc"/></radialGradient></defs>
 <path class="land" d="${d3.geoPath().digits(1)(topo.merge(us, us.objects.states.geometries))}"/><path class="edge" d="${d3.geoPath().digits(1)(topo.mesh(us, us.objects.states, (a, b) => a !== b))}"/>
-${scanned.map(c => { const [x, y] = albers(c.at).map(v => +v.toFixed(1)), s = side[c.id]; return `<a href="/cities/${c.id}/" data-x="${x}" data-y="${y}" data-n="${esc(c.name)}, ${st2(c)}" data-s="${c.public_data ? 'Data ready to download' : 'Street model on the way'}" aria-label="${esc(c.name)}, ${st2(c)}"><circle cx="${x}" cy="${y}" r="5"/>${s ? `<text x="${x + s * (c.id === 'ga/atlanta' ? 4 : 10)}" y="${y + (c.id === 'ga/atlanta' ? 13 : 4.5)}"${s < 0 ? ' text-anchor="end"' : ''}>${esc(c.name.replace(' City', '').replace('Washington', 'Washington DC'))}</text>` : ''}</a>`; }).join('\n')}</svg><p id="tip" hidden><b></b><span></span></p></div>`;
+${scanned.map(c => { const [x, y] = albers(c.at).map(v => +v.toFixed(1)), s = side[c.id]; return `<a href="/cities/${c.id}/" data-x="${x}" data-y="${y}" data-n="${esc(c.name)}, ${st2(c)}" aria-label="${esc(c.name)}, ${st2(c)}"><circle cx="${x}" cy="${y}" r="5"/>${s ? `<text x="${x + s * (c.id === 'ga/atlanta' ? 4 : 10)}" y="${y + (c.id === 'ga/atlanta' ? 13 : 4.5)}"${s < 0 ? ' text-anchor="end"' : ''}>${esc(c.name.replace(' City', '').replace('Washington', 'Washington DC'))}</text>` : ''}</a>`; }).join('\n')}</svg><p id="tip" hidden></p></div>`;
 
 page({
   path: '/', title: `${NAME}: real streets in 3D, free and open source`, desc: DESC, cls: 'home', head: '<noscript><style>.hero.opening .say{opacity:1}.hero .intro,.hero .flat{display:none}</style></noscript>',
@@ -168,24 +175,24 @@ page({
 <div class="say"><h1>Finally, do anything on a real street in 3D.</h1><p>Free and open source.</p>
 <div class="acts">${copy('prompt', 'Copy prompt for your agent')}${github()}</div><pre id="prompt" hidden>${esc(PROMPT)}</pre></div></section>
 
-<section class="in uses"><header><h2>What it replaces</h2><p>Engineers, surveyors and city crews buy separate software and measure the same street over and over. With OpenStreet3D they all work from one measured model, and AI does the drafting.</p></header>
+<section class="in uses"><header><h2>Examples</h2><p>Type what you want and your agent does the work on the 3D street. There is nothing to download and no software to learn.</p></header>
 ${uses.map(use).join('\n')}</section>
 
-<section class="in cities" id="cities"><header><h2>Cities</h2><p>We have scanned streets in ${scanned.length} cities. The 3D models go up as they finish.</p></header>
+<section class="in cities" id="cities"><header><h2>Cities</h2><p>${scanned.length} cities supported.</p></header>
 ${chart}
-<div class="under"><details><summary>See the list</summary><p>${scanned.map(c => `<a href="/cities/${c.id}/">${esc(c.name)}</a>`).join('')}</p></details><p>Need a city we don't have? <a href="${REPO}/issues/new?template=request-a-city.yml" ${NEW}>Ask us</a>, or <a href="${DOCS}/contribute" ${NEW}>add it yourself</a>.</p></div></section>
+<div class="under"><details><summary>See the list</summary><p>${scanned.map(c => `<a href="/cities/${c.id}/">${esc(c.name)}</a>`).join('')}</p></details><p>City missing? <a href="${REPO}/issues/new?template=request-a-city.yml" ${NEW}>Ask for it</a>, or <a href="${DOCS}/contribute" ${NEW}>add it yourself</a>.</p></div></section>
 
-<section class="in start"><header><h2>Get started</h2><p>No key and no account.</p></header>
+<section class="in start"><header><h2>Get started</h2><p>Paste one line and your agent takes it from there. No key and no account.</p></header>
 <div class="win term">${bar(`<div class="tabs" role="tablist">${Object.entries(term).map(([k, [n]], i) => `<button role="tab" id="t-${k}" aria-controls="c-${k}" aria-selected="${!i}">${n}</button>`).join('')}</div>`)}
 ${Object.entries(term).map(([k, [, plain, html]], i) => `<div class="pane" id="c-${k}" role="tabpanel" aria-labelledby="t-${k}"${i ? ' hidden' : ''}><pre tabindex="0"><code>${html}</code></pre><pre id="k-${k}" hidden>${esc(plain)}</pre>${copy('k-' + k, 'Copy', 'small')}</div>`).join('')}</div>
 <div class="yours"><h3>Open your own street</h3>${search('look')}</div></section>
 
 <section class="in qa"><h2>Questions people ask</h2><div>
-<h3>Is it really free?</h3><p>Yes. The code is MIT and our data is CC BY 4.0. Use it for paid work, just credit it.</p>
-<h3>How is it different from Google Maps?</h3><p>You can download the data, take measurements from it and use it in your own software. Google Maps does not allow that.</p>
+<h3>Is it really free?</h3><p>Yes. The code is MIT and the data is CC BY 4.0. Use it for paid work, just credit it.</p>
+<h3>How is it different from Google Maps?</h3><p>Your agent can measure it, change it and use it in your own software. Google Maps does not allow that.</p>
 <h3>Can I open it in Civil 3D, Revit or QGIS?</h3><p>Yes. QGIS opens LAS and LAZ files directly. For Civil 3D and Revit, save a LAS and bring it in through ReCap.</p>
-<h3>Can I stamp drawings from it?</h3><p>No. Use it for planning, concepts and quantities. A licensed surveyor still needs to check it before you build. We <a href="${DOCS}/accuracy" ${NEW}>publish how we check accuracy</a>.</p>
-<h3>Who makes it?</h3><p><a href="https://cyvl.com" ${NEW}>Cyvl</a> scans the streets and started the project. Anyone can contribute.</p></div></section>
+<h3>Can I stamp drawings from it?</h3><p>No. Use it for planning, concepts and quantities. A licensed surveyor still needs to check it before you build. See <a href="${DOCS}/accuracy" ${NEW}>how accuracy is checked</a>.</p>
+<h3>Who makes it?</h3><p><a href="https://cyvl.com" ${NEW}>Cyvl</a> and a community of contributors. Anyone can join in.</p></div></section>
 
 <section class="in last"><div><h2>Build something on a real street.</h2><div class="acts">${copy('prompt', 'Copy prompt for your agent')}<a class="btn line" href="${DOCS}" ${NEW}>${icon.book}Read the docs</a></div></div></section>
 </main>`,
@@ -194,7 +201,7 @@ ${Object.entries(term).map(([k, [, plain, html]], i) => `<div class="pane" id="c
 // ---- Examples ----
 page({
   path: '/examples/', title: `Examples: ${NAME}`, desc: 'Working tools on real streets. Run one, read the code, then move it to your own city.', cls: 'home',
-  body: `<main class="in uses top0"><header><h1>Examples</h1><p>Tools we are building on real streets. Each one will run in your browser, with code you can copy and point at your own city.</p></header>${uses.map(use).join('\n')}
+  body: `<main class="in uses top0"><header><h1>Examples</h1><p>Type what you want and your agent does the work on the 3D street. There is nothing to download and no software to learn.</p></header>${uses.map(use).join('\n')}
 <section class="starter"><header><h2>Starter code</h2><p>Short files that run on raw LiDAR today.</p></header><div class="list">${examples.map(shot).join('')}</div></section></main>`,
 });
 for (const e of examples) {
@@ -209,7 +216,7 @@ for (const e of examples) {
 <div class="hud"><h1>${esc(e.name)}</h1><output>Loading the street</output><p class="src"></p><div class="actions"><button class="btn small" data-open="move">${icon.pin}${e.any ? 'Use another street' : 'Use another city'}</button><button class="btn small line" data-open="code">${icon.code}Code</button></div></div>
 <aside id="code" hidden><header><h2>index.js</h2><button data-close aria-label="Close">Close</button></header><pre><code id="source">${esc(code)}</code></pre><footer>${copy('source', 'Copy code')}<a class="btn line" href="${REPO}/blob/main/examples/${e.id}/index.js" ${NEW}>Open on GitHub</a></footer></aside>
 <aside id="move" hidden><header><h2>${e.any ? 'Pick a street' : 'Take it to another city'}</h2><button data-close aria-label="Close">Close</button></header>
-${e.any ? `${search(e.id, 'Go')}<div class="spots">${others}</div>` : '<p>This one needs street data that only a scan from the ground can give. Not every city has one yet. Use the prompt below to run it on your city\'s own open data.</p>'}
+${e.any ? `${search(e.id, 'Go')}<div class="spots">${others}</div>` : '<p>This one uses city data. The prompt below runs it on another city.</p>'}
 <h3>Or have your agent do it</h3><pre id="ask">${esc(move(e))}</pre><footer>${copy('ask', 'Copy prompt')}</footer></aside></main>`,
   });
 }
@@ -218,14 +225,14 @@ ${e.any ? `${search(e.id, 'Go')}<div class="spots">${others}</div>` : '<p>This o
 page({
   path: '/showcase/', title: `Showcase: ${NAME}`, desc: 'What people are building on open 3D streets.',
   body: `<main class="wide"><header class="head"><h1>Showcase</h1><p>What people are building on open 3D streets.</p></header>
-${showcase.length ? `<div class="gallery all">${showcase.map(p => `<a class="ex" href="${esc(p.url)}" ${NEW}><img src="${esc(p.image)}" width="960" height="600" loading="lazy" alt=""><b>${esc(p.name)}</b><span>${esc(p.say)} By ${esc(p.by)}.</span></a>`).join('')}</div>` : `<div class="empty"><h2>The first spot is open</h2><p>Send a link and a picture. It can be a game, a class project, a robot test or something half finished. We read every one and add it here.</p></div>`}
+${showcase.length ? `<div class="gallery all">${showcase.map(p => `<a class="ex" href="${esc(p.url)}" ${NEW}><img src="${esc(p.image)}" width="960" height="600" loading="lazy" alt=""><b>${esc(p.name)}</b><span>${esc(p.say)} By ${esc(p.by)}.</span></a>`).join('')}</div>` : `<div class="empty"><h2>The first spot is open</h2><p>Send a link and a picture. It can be a game, a class project, a robot test or something half finished. Good ones go up here.</p></div>`}
 <p class="acts"><a class="btn" href="${REPO}/issues/new?template=show-your-project.yml" ${NEW}>${icon.image}Share your project</a><a class="btn line" href="/examples/">${icon.box}Start from an example</a></p></main>`,
 });
 
 // ---- Cities ----
 for (const c of cities) {
-  const open = c.public_data, wait = c.status === 'coming_soon', st = c.id.slice(0, 2).toUpperCase(), here2 = blocks.filter(b => b.city === c.name && b.state === st);
-  const say = open ? 'Street LiDAR and photos are ready to download.' : wait ? 'Not scanned yet. The aerial version works today.' : 'The street model is on the way. The aerial version works today.';
+  const open = c.public_data, st = c.id.slice(0, 2).toUpperCase(), here2 = blocks.filter(b => b.city === c.name && b.state === st);
+  const say = open ? 'Street LiDAR, photos and city data are open here.' : 'Open a street here in 3D, or run any example on it.';
   page({
     path: `/cities/${c.id}/`, title: `${c.name}, ${st} in 3D: ${NAME}`, desc: `Open ${c.name}, ${c.state} in 3D. ${say}`, listing: Boolean(open || here2.length),
     body: `<main class="doc"><h1>${esc(c.name)}, ${st}</h1><p class="lead">${esc(say)}</p>

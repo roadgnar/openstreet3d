@@ -3,7 +3,7 @@ const map = document.querySelector('.map'), svg = map.querySelector('svg'), tip 
 const all = [...svg.querySelectorAll('a')].map(el => ({ el, x: +el.dataset.x, y: +el.dataset.y })); let now;
 const show = c => {
   if (c === now) return; now?.el.classList.remove('on'); now = c; tip.hidden = !c; svg.classList.toggle('hot', !!c); if (!c) return;
-  c.el.classList.add('on'); tip.children[0].textContent = c.el.dataset.n; tip.children[1].textContent = c.el.dataset.s;
+  c.el.classList.add('on'); tip.textContent = c.el.dataset.n;
   const k = svg.clientWidth / 975, w = tip.offsetWidth / 2 + 4;
   tip.style.left = Math.max(w, Math.min(map.clientWidth - w, c.x * k)) + 'px'; tip.style.top = c.y * k + 'px';
 };

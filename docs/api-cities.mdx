@@ -11,13 +11,14 @@ curl "https://openstreet3d.org/v1/cities/somerville.json"
 curl "https://openstreet3d.org/v1/cities/somerville/signs.geojson"
 ```
 
-## City status
+## What each city has
 
-| Status | What it means |
+| Field | What it means |
 | --- | --- |
-| `open` | Street data you can download now |
-| `planned` | Scanned. The 3D model is on the way |
-| `coming_soon` | Not scanned yet |
+| `supported` | `true` for the cities on the [map](https://openstreet3d.org/#cities) |
+| `layers` | A link to the city's data, when it has any |
+
+Streets in any US city open in 3D, on the list or not.
 
 ## Layers
 

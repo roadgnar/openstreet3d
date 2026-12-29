@@ -1,0 +1,11 @@
+{
+  "name": "openstreet3d-site",
+  "private": true,
+  "description": "Only the hosted API needs this. The site, examples and docs build with no install.",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  }
+}

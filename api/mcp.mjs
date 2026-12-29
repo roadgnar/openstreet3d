@@ -1,10 +1,11 @@
-// POST /mcp  ->  the public data for coding agents, over the Model Context Protocol. No key, nothing stored.
+// POST /mcp  ->  the public data for coding agents, over the Model Context Protocol. No key needed.
+import { lookup, NO_MATCH } from './_find.mjs'; import { asked } from './_asked.mjs';
 const SITE = process.env.MCP_DATA || 'https://openstreet3d.org', VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26'];
 const text = { type: 'string' }, number = { type: 'number' };
 const tool = (name, description, properties = {}, required = []) => ({ name, description, inputSchema: { type: 'object', properties, required }, annotations: { readOnlyHint: true, openWorldHint: false } });
 const TOOLS = [
   tool('find_address', 'Turn a US street address into latitude and longitude. Pass "at" from the answer to openStreet or an example.', { address: { ...text, description: '416 Broadway, Nashville TN' } }, ['address']),
-  tool('list_cities', 'Cities in OpenStreet3D and their status. "open" has data to download now, "planned" is scanned with the model on the way, "coming_soon" is not scanned yet.', { state: { ...text, description: 'Full state name, such as Texas' }, status: { ...text, enum: ['open', 'planned', 'coming_soon'] } }),
+  tool('list_cities', 'Cities in OpenStreet3D and whether each is supported. A city with a "layers" link also has city data. Streets in any US city open in 3D.', { state: { ...text, description: 'Full state name, such as Texas' }, supported: { type: 'boolean' } }),
   tool('list_streets', 'Streets that are ready to open in 3D, with scan date, source, license and file links.'),
   tool('list_layers', 'Data layers in a city, such as signs, ramps and pavement, with counts.', { city: { ...text, description: 'somerville' } }, ['city']),
   tool('get_layer', 'Items from one city layer as GeoJSON. Give lat and lon to get the nearest first.', { city: text, layer: { ...text, description: 'signs, ramps, pavement, trees and more. See list_layers.' }, lat: number, lon: number, radius: { ...number, description: 'Metres around lat and lon. Default 200' }, limit: { ...number, description: '1 to 200. Default 50' } }, ['city', 'layer']),
@@ -12,20 +13,26 @@ const TOOLS = [
 ];
 class Say extends Error {}
 const get = async (path, as = 'json') => {
-  const r = await fetch(SITE + path, { signal: AbortSignal.timeout(9000) });
+  const r = await fetch(SITE + path, { headers: { 'x-via': 'mcp' }, signal: AbortSignal.timeout(9000) });
   if (r.ok) return r[as]();
-  if (path.startsWith('/v1/find')) throw new Say((await r.json()).error.message);
+  if (path.startsWith('/v1/cities/') && r.status === 404) throw new Say((await r.json().catch(() => null))?.error?.message ?? 'No data layers for that city.');
   throw new Say(r.status === 404 ? 'Nothing by that name.' : 'The data is not answering. Try again in a minute.');
 };
 const slug = s => { const v = String(s ?? '').trim().toLowerCase().replace(/\s+/g, '-'); if (!/^[a-z0-9-]{1,60}$/.test(v)) throw new Say('Use a plain name with letters, numbers and hyphens.'); return v; };
 const spots = g => g.type === 'Point' ? [g.coordinates] : g.coordinates.flat(g.type === 'LineString' ? 0 : g.type.startsWith('Multi') && g.type !== 'MultiLineString' && g.type !== 'MultiPoint' ? 2 : g.type === 'MultiPoint' ? 0 : 1);
 const run = {
-  find_address: a => get('/v1/find.json?q=' + encodeURIComponent(String(a.address ?? ''))),
-  async list_cities(a) { const all = (await get('/v1/cities.json')).cities, q = String(a.state ?? '').trim().toLowerCase(); return all.filter(c => (!q || c.state.toLowerCase() === q || c.id.startsWith(q + '/')) && (!a.status || c.status === a.status)); },
+  async find_address(a) {
+    const q = String(a.address ?? '').trim().slice(0, 160); if (q.length < 5) throw new Say('Pass a full address, like 416 Broadway, Nashville TN.');
+    let hits; try { hits = await lookup(q); } catch { throw new Say('The address search is not answering. Try again in a minute, or use coordinates.'); }
+    await asked('mcp', hits.length ? { ...hits[0].hit, street: hits[0].street } : { text: q });
+    if (!hits.length) throw new Say(NO_MATCH);
+    return { query: q, results: hits.map(h => h.hit), source: 'US Census Bureau' };
+  },
+  async list_cities(a) { const all = (await get('/v1/cities.json')).cities, q = String(a.state ?? '').trim().toLowerCase(); return all.filter(c => (!q || c.state.toLowerCase() === q || c.id.startsWith(q + '/')) && (typeof a.supported !== 'boolean' || c.supported === a.supported)); },
   list_streets: () => get('/v1/blocks.json'),
-  list_layers: a => get(`/v1/cities/${slug(a.city)}.json`).catch(e => { throw e.message === 'Nothing by that name.' ? new Say('No street data for that city yet. Use list_cities with status "open".') : e; }),
+  list_layers: a => get(`/v1/cities/${slug(a.city)}.json`),
   async get_layer(a) {
-    const all = (await get(`/v1/cities/${slug(a.city)}/${slug(a.layer)}.geojson`).catch(e => { throw e.message === 'Nothing by that name.' ? new Say('No such layer. Use list_layers to see the names.') : e; })).features;
+    const all = (await get(`/v1/cities/${slug(a.city)}/${slug(a.layer)}.geojson`)).features;
     const limit = Math.min(200, Math.max(1, Math.round(+a.limit || 50))), near = Number.isFinite(a.lat) && Number.isFinite(a.lon), kx = 111320 * Math.cos(a.lat * Math.PI / 180), radius = +a.radius || 200;
     const far = near ? all.map(f => ({ f, d: Math.min(...spots(f.geometry).map(([x, y]) => Math.hypot((x - a.lon) * kx, (y - a.lat) * 110540))) })).sort((p, q) => p.d - q.d) : [];
     const hits = near ? far.filter(h => h.d <= radius).map(h => ({ ...h.f, properties: { ...h.f.properties, metres_away: Math.round(h.d) } })) : all;
