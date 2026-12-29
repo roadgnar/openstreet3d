@@ -911,17 +911,6 @@
       "blocks": []
     },
     {
-      "id": "mo/st-louis",
-      "name": "St. Louis",
-      "status": "planned",
-      "schools": [
-        "Washington University in St. Louis",
-        "Saint Louis University"
-      ],
-      "public_data": false,
-      "blocks": []
-    },
-    {
       "id": "ms/starkville",
       "name": "Starkville",
       "status": "coming_soon",
