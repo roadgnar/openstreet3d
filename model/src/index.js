@@ -44,7 +44,7 @@ export async function openModel(canvas, { name = 'elm-street', eye = [-58, 3, .3
   Object.assign(renderer, { toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: LOOK.exposure }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const [shapes, shapeBin, street, streetBin, place, light, sky, records, color, relief, ash, aspen, oak, bark, map, words, paintPic, signs, walk, lmWall, lmGround, pano, ground, fronts, skyPic] = await Promise.all([
     json('models.json'), bin('models.bin.gz'), json('street.json'), bin('street.bin.gz'), json('place.json'), json('light.json'), json('sky.json'), json('conditions.json'),
-    ...['mat_color.jpg', 'mat_relief.jpg', 'leaf_ash.webp', 'leaf_aspen.webp', 'leaf_oak.webp', 'bark.jpg', 'ground_map.png', 'words.png', 'paint.png', 'signs.webp', 'walk.png', 'lm_walls_gold.jpg', 'lm_ground_gold.jpg', 'pano_gold.jpg', 'ground_c.jpg', 'fronts.jpg', 'sky_gold.jpg'].map(pic)]);
+    ...['mat_color.webp', 'mat_relief.webp', 'leaf_ash.webp', 'leaf_aspen.webp', 'leaf_oak.webp', 'bark.jpg', 'ground_map.png', 'words.png', 'paint.png', 'signs.webp', 'walk.png', 'lm_walls_gold.webp', 'lm_ground_gold.webp', 'pano_gold.jpg', 'ground_c.webp', 'fronts.webp', 'sky_gold.jpg'].map(pic)]);
 
   // ---- Where the ground is, and how far the nearest obstacle is ----
   const W = walk.width, H = walk.height, wc = document.createElement('canvas'); wc.width = W; wc.height = H; const wg = wc.getContext('2d', { willReadFrequently: true }); wg.drawImage(walk, 0, 0); const px = wg.getImageData(0, 0, W, H).data;
