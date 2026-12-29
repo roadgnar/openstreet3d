@@ -15,6 +15,11 @@
     "href": "https://openstreet3d.org"
   },
   "favicon": "/favicon.svg",
+  "seo": {
+    "metatags": {
+      "canonical": "https://docs.openstreet3d.org"
+    }
+  },
   "appearance": {
     "default": "light"
   },
