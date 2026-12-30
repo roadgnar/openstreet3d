@@ -18,8 +18,6 @@ logger = logging.getLogger(__name__)
 LAYER_ALIASES = {
     "signs": "signs",
     "pavements": "pavements",
-    "distresses": "distresses",
-    "inspection_cells": "distressInspectionCells",
     "markings": "sam",
     "assets": "aboveGroundAssets",
     "pano": "panoramicImagery",
