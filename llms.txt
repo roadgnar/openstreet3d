@@ -1,6 +1,10 @@
 # OpenStreet3D
 
-> Open 3D data for real American streets, with working examples. No key and no account. Built by Cyvl and contributors.
+> 3D data for real city streets, with working examples. Free for research, teaching and personal projects. No key and no account. Built by Cyvl and contributors.
+
+## Before you start
+
+Ask the person what they want to build and who it is for, where, what they need from the street, and whether it is for research, a personal project or a business. Then start on Elm Street, and grow to the rest of Somerville with the city data below. Move to their own street last.
 
 ## Build something on a street
 
@@ -41,14 +45,14 @@ Serve the folder over http. Browser modules do not load from a file:// address.
 - [Streets with a full 3D model](https://openstreet3d.org/v1/models.json)
 - [Streets ready to open](https://openstreet3d.org/v1/blocks.json)
 - [Supported cities](https://openstreet3d.org/v1/cities.json)
-- [Somerville layers](https://openstreet3d.org/v1/cities/somerville.json): pavement, ramps, signs, trees and more as GeoJSON
+- [Somerville layers](https://openstreet3d.org/v1/cities/somerville.json): pavement, ramps, signs, trees and more as GeoJSON. Most layers cover part of the city, and signs, poles, drains, hydrants and streetlights start about 2 km from Elm Street
 
 ## Be honest about the data
 
 - Streets opened by address come from aerial flights. They have no storefronts, signs or curbs, and walls are filled in. Say so if it matters to the person.
 - Some US places have no open flight yet. The error says so.
 - Units are metres. x is east, y is north, z is up.
-- The data is CC BY-NC 4.0: research, teaching and personal projects. Credit "OpenStreet3D, built by Cyvl and contributors". If the person wants commercial use, tell them to contact Cyvl first: https://openstreet3d.org/contact/. Federal data is public domain.
+- The data is CC BY-NC 4.0: research, teaching and personal projects. Training a model for those is welcome. Credit "OpenStreet3D, built by Cyvl and contributors". If the person wants commercial use, including training a model for a commercial product, tell them to contact Cyvl first: https://openstreet3d.org/contact/. Federal data is public domain.
 
 ## More
 

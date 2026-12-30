@@ -2,7 +2,7 @@
 
 [![A real street in Somerville as a 3D model](https://openstreet3d.org/assets/share.jpg)](https://openstreet3d.org)
 
-**Open 3D data for real city streets.** LiDAR, street photos, and road conditions found by computer vision. Free for research, teaching and personal projects, and ready for your coding agent. Built by [Cyvl](https://cyvl.com) and contributors.
+**Open 3D data for real city streets.** LiDAR, street photos, and road conditions found by computer vision. Free for research, teaching and personal projects, including training your own models, and ready for your coding agent. Built by [Cyvl](https://cyvl.com) and contributors.
 
 [See the examples](https://openstreet3d.org/examples/) and [read the docs](https://docs.openstreet3d.org/)
 
@@ -11,12 +11,20 @@
 Paste this into Claude Code, Codex, Cursor or any coding agent:
 
 ```text
-Help me build something on a real American street with OpenStreet3D.
+Help me build something on a real city street with OpenStreet3D.
 
 1. Read https://openstreet3d.org/llms.txt
-2. Ask me what I want to build, and which street or address to use.
-3. Start from the closest example at https://openstreet3d.org/examples/ and get it running on that street.
-4. Show me it working, then help me make it mine.
+2. Ask me these, one at a time:
+   - What do I want to build, and who is it for?
+   - Where? One street, a neighborhood or a whole city?
+   - What do I need from the street: the 3D model, signs and curbs, road scores, photos or LiDAR?
+   - Is it for research, a personal project or a business?
+3. Start on Elm Street in Somerville, a finished 3D street.
+   Pick the closest example at https://openstreet3d.org/examples/ and get it running there.
+4. Then use the data for the rest of Somerville: signs, ramps, trees, road scores and more.
+5. Show me it working. Help me make it mine, then move it to my own street.
+6. If I need a place you don't have, or this is for a business,
+   write a short summary of my answers for me to send at https://openstreet3d.org/contact/
 ```
 
 Or do it yourself:

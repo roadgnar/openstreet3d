@@ -3,7 +3,7 @@
   "theme": "luma",
   "version": 2,
   "name": "OpenStreet3D",
-  "description": "Open 3D data for real American streets.",
+  "description": "3D data for real city streets.",
   "colors": {
     "primary": "#1355d3",
     "light": "#6fb4ff",
