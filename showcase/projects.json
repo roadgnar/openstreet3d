@@ -123,5 +123,82 @@
         "url": "https://data.somervillema.gov/d/uzdd-gyjv"
       }
     ]
+  },
+  {
+    "id": "delivery-robot-rl",
+    "name": "Delivery Robot RL on a Real-World Mesh",
+    "by": "John Pignato",
+    "by_url": "https://github.com/jpig18",
+    "summary": "A delivery robot learns to drive with reinforcement learning, in simulation. Then it meets a 3D mesh of a real street, with curbs, poles and planters.",
+    "hook": "In the flat world it learned in, my simulated delivery robot finishes 63 of 100 deliveries. On Elm Street it finishes 43. One that practiced with real curbs finishes 61.",
+    "date": "2026-12",
+    "streets": [
+      "elm-street",
+      "ma/somerville"
+    ],
+    "background": "Sidewalk robots learn in simulators, and many simulated sidewalks are made up. A 2026 benchmark from UCLA and Coco Robotics tested robot drivers in made-up scenes and in scans of real places. It found that \"identifying the ramp at the end of the crosswalk remains challenging for many models\", and that the differences between the two \"suggest a potential sim-to-real gap arising from variations in terrain geometry, camera observation, sidewalk layouts, and obstacle configurations\". https://arxiv.org/abs/2606.16953\n\nOpenStreet3D has a real street with its curbs and ramps, for free. So I tried it on a laptop.",
+    "story": {
+      "built": {
+        "text": "A virtual delivery robot: a cooler on six wheels, 35 kg, with a scanner that sees 6 metres. It learned by trial and error (reinforcement learning, with PPO), 8 million small decisions per robot.\n\nI trained it in different worlds. One is flat, with random boxes, as in some simulators. Another has the same boxes on the real curbs and ramps of Elm Street. Then every robot made the same 200 deliveries in MuJoCo, Google DeepMind's open source physics engine (https://github.com/google-deepmind/mujoco), always on the half of the street it never practiced on.\n\nOn the page you can click any sidewalk, and both robots drive there live in your browser.",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://jpig18.github.io/elm-street-lab/robot/media/walk.mp4",
+            "poster": "https://jpig18.github.io/elm-street-lab/robot/media/walk.jpg",
+            "caption": "The flat world, then Elm Street. Orange learned in the flat world, blue practiced with real curbs."
+          }
+        ]
+      },
+      "uses": {
+        "text": "The curbs, ramps, poles, benches, planters and dining decks all come from OpenStreet3D, each in its real place and at its real height. The robot can climb about 10 cm, and most of the curb on Elm Street is higher than that. So it has to find a ramp, and it has to squeeze past a pole without falling off the edge.",
+        "media": [
+          {
+            "type": "image",
+            "src": "https://jpig18.github.io/elm-street-lab/robot/media/share.jpg",
+            "caption": "Orange went off the curb early and can't get back up. Blue took the ramp."
+          }
+        ]
+      },
+      "found": {
+        "text": "The flat-world robot finishes 63 of 100 deliveries at home and 43 on Elm Street. The one that practiced with real curbs finishes 61.\n\nNeither curbs nor clutter does it alone. With the objects taken away, the flat-world robot finishes 98. My guess is that it's the mix: a pole to get around, next to an edge you can't climb back over.\n\nPracticing among the exact poles and benches of Elm Street didn't help (46). Moving the obstacles around, on real ground, did. That was one part of my test and not the main thing I set out to check, so it needs repeating.\n\nIt's a simulation with a small brain and little practice, so it says nothing about how good real delivery robots are. Nothing here was tested on a street. Training is partly luck: the flat-world robots ranged from 41 to 46, the ones with real curbs from 55 to 66.",
+        "media": [
+          {
+            "type": "image",
+            "src": "https://jpig18.github.io/elm-street-lab/robot/media/chart.png",
+            "caption": "Every test drive on Elm Street, and where the robots fail."
+          }
+        ]
+      },
+      "next": "Do you work on sidewalk robots? I'd like to run a driver that is really used outside through this street, and compare it with a real drive down Elm Street. I'd also like to try more streets, to see how many a robot needs before it stops being surprised."
+    },
+    "repo": "https://github.com/jpig18/elm-street-lab",
+    "live": "https://jpig18.github.io/elm-street-lab/robot/",
+    "image": "https://jpig18.github.io/elm-street-lab/robot/media/card.jpg",
+    "links": [
+      {
+        "label": "Send the robots somewhere",
+        "url": "https://jpig18.github.io/elm-street-lab/robot/"
+      },
+      {
+        "label": "The code, with how to run it",
+        "url": "https://github.com/jpig18/elm-street-lab/tree/main/robot"
+      },
+      {
+        "label": "Every setting and assumption",
+        "url": "https://github.com/jpig18/elm-street-lab/blob/main/robot/ASSUMPTIONS.md"
+      },
+      {
+        "label": "SidewalkBench: robot drivers in copies of real places, 2026",
+        "url": "https://arxiv.org/abs/2606.16953"
+      },
+      {
+        "label": "Vid2Sim: training robots in simulation, 2025",
+        "url": "https://arxiv.org/abs/2501.06693"
+      },
+      {
+        "label": "MuJoCo, the open source physics engine",
+        "url": "https://github.com/google-deepmind/mujoco"
+      }
+    ]
   }
 ]
