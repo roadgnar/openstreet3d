@@ -22,6 +22,7 @@ function sunAt(date) {
 
 // Look at the street from the sun and record how far away each thing is. A spot on the ground is
 // in shadow when something sits between it and the sun.
+if (!renderer.extensions.has('EXT_color_buffer_float')) throw Error('This browser cannot read back depth, so it cannot work out shadows. Try a recent Chrome, Edge or Firefox.');
 const SIZE = 1024, target = new THREE.WebGLRenderTarget(SIZE, SIZE, { type: THREE.FloatType }), pixels = new Float32Array(SIZE * SIZE * 4);
 const eye = new THREE.OrthographicCamera(-80, 80, 80, -80, 1, 500), depth = new THREE.MeshDepthMaterial();
 const X0 = -88, X1 = 44, Z0 = -10, Z1 = 10, CELL = .25, NX = (X1 - X0) / CELL, NZ = (Z1 - Z0) / CELL;
@@ -41,13 +42,15 @@ function cast(sun) {
   renderer.setRenderTarget(target); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, eye); renderer.readRenderTargetPixels(target, 0, 0, SIZE, SIZE, pixels);   // black means nothing there
   renderer.setRenderTarget(null); renderer.setClearColor(clear, alpha);
   scene.overrideMaterial = null; scene.environment = env; sheet.visible = true;
+  // Low sun stretches each pixel of the map along the ground, so allow more slack then.
+  const slack = Math.min(3, .4 + 160 / SIZE / Math.tan(Math.max(1, sun.up) * rad)) / 499;
   let walk = 0, lit = 0; const p = new THREE.Vector3();
   for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
     const x = X0 + (i + .5) * CELL, z = Z0 + (j + .5) * CELL, k = (j * NX + i) * 4;
     if (street.free(x, z) < .05) { mask[k + 3] = 0; continue; }                     // inside a building or a tree trunk
     p.set(x, street.height(x, z) + .05, z).project(eye);
     const u = Math.floor((p.x + 1) / 2 * SIZE), v = Math.floor((p.y + 1) / 2 * SIZE), seen = 1 - pixels[(v * SIZE + u) * 4];   // MeshDepthMaterial writes 1 - depth
-    const shade = sun.up <= 0 || (u >= 0 && v >= 0 && u < SIZE && v < SIZE && seen < (p.z + 1) / 2 - .4 / 499);   // 40 cm of slack
+    const shade = sun.up <= 0 || (u >= 0 && v >= 0 && u < SIZE && v < SIZE && seen < (p.z + 1) / 2 - slack);
     mask[k + 3] = shade ? 120 : 0;
     if (!street.road(x, z) && Math.abs(z) < 9) { walk++; if (!shade) lit++; }
   }
@@ -58,16 +61,15 @@ function cast(sun) {
 // A date and a time slider, in Somerville's own clock time.
 const bar = document.querySelector('.actions');
 bar.innerHTML = '<input type="date" aria-label="Day"> <input type="range" min="300" max="1260" step="10" style="width:100%" aria-label="Time of day">';
-const [day, time] = bar.querySelectorAll('input'); day.valueAsDate = new Date(); time.value = 720;
+const [day, time] = bar.querySelectorAll('input'); day.value = new Date().toLocaleDateString('en-CA'); time.value = 720;   // today at noon
 const offset = d => +(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'shortOffset' }).formatToParts(d).find(p => p.type === 'timeZoneName').value.slice(3) || 0);
 let busy = false;
 function update() {
-  if (busy) return; busy = true;
-  requestAnimationFrame(() => {
+  if (busy || !day.value) return; busy = true;
+  requestAnimationFrame(() => { try {
     const [y, m, dd] = day.value.split('-').map(Number), mins = +time.value, noon = new Date(Date.UTC(y, m - 1, dd, 12));
     const sun = sunAt(new Date(Date.UTC(y, m - 1, dd, 0, mins) - offset(noon) * 36e5)), sunny = cast(sun), clock = `${Math.floor(mins / 60) % 12 || 12}:${String(mins % 60).padStart(2, '0')} ${mins < 720 ? 'am' : 'pm'}`;
     say.textContent = sun.up <= 0 ? `${clock}: the sun is down.` : `${clock}: sun ${sun.up.toFixed(0)}° up, from ${sun.bearing.toFixed(0)}° on the compass. ${sunny}% of the sidewalk is in the sun.`;
-    busy = false;
-  });
+  } finally { busy = false; } });
 }
 day.oninput = time.oninput = update; update();

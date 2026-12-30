@@ -7,7 +7,8 @@ const { THREE, scene } = street;
 
 // The crosswalk comes from the street's own records: the painted one that spans the whole road.
 const box = r => { const xs = r.g[0].map(p => p[0]), zs = r.g[0].map(p => p[1]); return { x: (Math.min(...xs) + Math.max(...xs)) / 2, z0: Math.min(...zs), z1: Math.max(...zs) }; };
-const cross = street.records.filter(r => r.n === 'Crosswalk').map(box).find(b => b.z1 - b.z0 > 8 && b.x > -60);
+const cross = street.records.filter(r => r.n === 'Crosswalk' && r.g).map(box).find(b => b.z1 - b.z0 > 8 && b.x > -60);
+if (!cross) throw Error('No crosswalk found in the street records.');
 const walkway = (x, side) => street.curb(x, side) + side * 1.4;                 // a little in from the curb
 
 // A person made of simple shapes. Forward is +x. Each leg and arm turns at its top.
@@ -32,6 +33,7 @@ let gone = 0, waited = 0, heading = 0, stride = 0;
 street.onFrame(dt => {
   let i = Math.floor(gone);
   if (i >= path.length - 1) { say.textContent = `Made it: ${Math.round(long * 3.28)} feet. Click Walk again to repeat.`; return false; }
+  if (waited < 2 && gone > waitAt) { gone = waitAt; i = waitAt; }               // never skip the curb, even at a low frame rate
   const waiting = i === waitAt && waited < 2;                                  // stop at the curb and look both ways
   if (waiting) { waited += dt; person.rotation.y = heading + Math.sin(waited * 5) * .6; say.textContent = 'Waiting at the curb, looking both ways'; return; }
   const step = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]) || .01;

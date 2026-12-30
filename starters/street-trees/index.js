@@ -9,7 +9,7 @@ const { THREE, scene, block } = street, ground = street.grid(), { xyz, kind } = 
 say.textContent = 'Asking OpenStreetMap for trees, buildings and roads';
 const [w, s] = block.toLonLat(-R, -R), [e, n] = block.toLonLat(R, R), box = `${s},${w},${n},${e}`;
 const osm = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: new URLSearchParams({ data: `[out:json][timeout:25];(way[building](${box});node[natural=tree](${box});way[highway~"^(primary|secondary|tertiary|residential|unclassified|service|busway)$"](${box}););out geom;` }) })
-  .then(r => r.ok ? r.json() : null, () => null);
+  .then(r => r.ok ? r.json() : null).then(j => j?.remark ? null : j).catch(() => null);   // a remark means it ran out of time
 const local = p => block.toLocal(p.lon, p.lat), els = osm?.elements ?? [];
 const buildings = els.filter(x => x.tags?.building).map(x => x.geometry.map(local)), roads = els.filter(x => x.tags?.highway).map(x => x.geometry.map(local));
 const mapped = els.filter(x => x.type === 'node').map(local);
