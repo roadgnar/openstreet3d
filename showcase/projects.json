@@ -200,5 +200,106 @@
         "url": "https://github.com/google-deepmind/mujoco"
       }
     ]
+  },
+  {
+    "id": "where-the-rain-goes",
+    "name": "Where the Rain Goes",
+    "by": "John Pignato",
+    "by_url": "https://github.com/jpig18",
+    "summary": "The same cloudburst on the national elevation map and on a street scan that can see the curbs.",
+    "hook": "I ran the same cloudburst over Davis Square on two maps. The national one misses 83% of the ground that floods on the street scan.",
+    "date": "2026-12",
+    "streets": [
+      "elm-street",
+      "ma/somerville"
+    ],
+    "background": "A curb is about 15 cm tall, and it decides which side of it gets wet. The national elevation map has one ground height every 10 metres. It can't see a curb.\n\nA 2026 study that watched real street floods with trail cameras says maps made from planes do \"not resolve fine-scale topographic features such as street curbs or shallow depressions common in urban environments\". https://doi.org/10.5194/hess-30-2183-2026\n\nSo I ran the same storm twice: once on the national map, once on the street scan from OpenStreet3D.",
+    "story": {
+      "built": {
+        "text": "This is a cloudburst over Davis Square, where Elm Street comes in. It is the kind of storm that comes about once in 10 years: 43 mm of rain in an hour, from NOAA's tables for Somerville.\n\nThe water is simulated in ANUGA (https://github.com/anuga-community/anuga_core), the open source flood engine from Geoscience Australia and the Australian National University. Same rain, same buildings, same everything. Only the ground changes. Play the storm, switch the map, and click the street to see how deep it gets.",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://jpig18.github.io/elm-street-lab/flood/media/walk.mp4",
+            "poster": "https://jpig18.github.io/elm-street-lab/flood/media/walk.jpg",
+            "caption": "The same storm on the national map and on the street scan, then the gap between them."
+          }
+        ]
+      },
+      "uses": {
+        "text": "OpenStreet3D's scan of Davis Square (https://openstreet3d.org/v1/blocks/davis-square.json) has the real ground, with every curb and gutter. I turned its ground points into a surface, and lined it up with the federal map. Half of the ground is within 2 cm of the best federal map, so the two agree on the street. They differ at the curbs.\n\nThe street you see on the page is the scan itself, with the trees and traffic taken out.",
+        "media": [
+          {
+            "type": "image",
+            "src": "https://jpig18.github.io/elm-street-lab/flood/media/share.jpg",
+            "caption": "The live page. Red floods on the street scan but not on the national map. Yellow floods only on the map."
+          }
+        ]
+      },
+      "found": {
+        "text": "Same storm. Same street. Different puddles. On the scan 914 square metres flood, mostly along the curbs. The national map floods 375, and more than half of that is in the wrong place. Its deepest pond is the stairwell of the T station, smeared across the plaza.\n\nThe best federal map, with a height every metre, does much better. It misses 31%.\n\nIt's a simulation, and nobody measured the water. Storm drains are left out, because I found no open map of them here. With a drain allowance in, the national map still misses 92%. In a storm that comes about once in 100 years, it misses 58%. It is one square, so it says nothing about any one building.",
+        "media": [
+          {
+            "type": "image",
+            "src": "https://jpig18.github.io/elm-street-lab/flood/media/chart.png",
+            "caption": "Simulated flooding on the national map, on the street scan, and the gap between them."
+          }
+        ]
+      },
+      "next": "Next time it pours, who wants to stand in Davis Square with me and take pictures of the puddles? That would show which map is right. I'd also love to hear from anyone who knows where the storm drains are, or who runs flood models for a city."
+    },
+    "repo": "https://github.com/jpig18/elm-street-lab",
+    "live": "https://jpig18.github.io/elm-street-lab/flood/",
+    "image": "https://jpig18.github.io/elm-street-lab/flood/media/card.jpg",
+    "links": [
+      {
+        "label": "Play the storm and click the street",
+        "url": "https://jpig18.github.io/elm-street-lab/flood/"
+      },
+      {
+        "label": "The code, with how to run it",
+        "url": "https://github.com/jpig18/elm-street-lab/tree/main/flood"
+      },
+      {
+        "label": "Every setting and assumption",
+        "url": "https://github.com/jpig18/elm-street-lab/blob/main/flood/ASSUMPTIONS.md"
+      },
+      {
+        "label": "The numbers behind the chart",
+        "url": "https://github.com/jpig18/elm-street-lab/blob/main/flood/results/comparisons.csv"
+      },
+      {
+        "label": "Curbs and trail cameras: Dale et al., 2026",
+        "url": "https://doi.org/10.5194/hess-30-2183-2026"
+      },
+      {
+        "label": "Flooding a laser-scanned street: Ozdemir et al., 2013",
+        "url": "https://doi.org/10.5194/hess-17-4015-2013"
+      },
+      {
+        "label": "National elevation data and flood maps: Aristizabal et al., 2024",
+        "url": "https://doi.org/10.5194/hess-28-1287-2024"
+      },
+      {
+        "label": "ANUGA, the flood engine",
+        "url": "https://github.com/anuga-community/anuga_core"
+      },
+      {
+        "label": "NOAA Atlas 14 rain tables",
+        "url": "https://hdsc.nws.noaa.gov/pfds/"
+      },
+      {
+        "label": "USGS 3D Elevation Program",
+        "url": "https://www.usgs.gov/3d-elevation-program"
+      },
+      {
+        "label": "The Davis Square scan on OpenStreet3D",
+        "url": "https://openstreet3d.org/v1/blocks/davis-square.json"
+      },
+      {
+        "label": "City of Somerville building outlines",
+        "url": "https://data.somervillema.gov/d/uzdd-gyjv"
+      }
+    ]
   }
 ]
