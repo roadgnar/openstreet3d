@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from openstreet3d.api import get, place, saved
+from openstreet3d.api import get, place, plain, saved
 
 GROUND = (2, 12)   # aerial ground, and aerial ground added around a street scan
 
@@ -15,8 +15,13 @@ def open_street(at="davis-square", radius=80, color=True):
     """Open a street by block name, address, "lat,lon" or (lat, lon). Works almost anywhere in the US."""
     block, lat, lon = place(at)
     if block:
+        name = plain(block["id"], "block id")
         info = get(block["info"]).json()
-        raw = np.fromfile(saved(block["data"], f"blocks/{block['id']}-{info['points']}.bin"), "u1").reshape(-1, info["stride"])
+        points = info["points"]
+        if type(points) is not int or points < 0:
+            raise ValueError(f"The site sent a point count that is not a whole number: {points!r}")
+        name = f"blocks/{name}-{points}.bin"   # only checked parts go in the file name
+        raw = np.fromfile(saved(block["data"], name), "u1").reshape(-1, info["stride"])
         xyz = raw[:, :6].copy().view("<i2").astype("f4") / 100
         return Street(xyz, raw[:, 6:9].copy(), raw[:, 10].copy(), info)
     from openstreet3d import usgs
