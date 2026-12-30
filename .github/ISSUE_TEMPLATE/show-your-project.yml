@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Every project in the showcase gets its own page: the question behind it, what you built, how it uses OpenStreet3D and what you found. Plain sentences are best. See a filled example in [Share your project](https://docs.openstreet3d.org/share).
+        Every project in the showcase gets its own page, told like a short thread: a hook with your main result, then the question behind it, what you built, how it uses OpenStreet3D and what you found, each with its own pictures or video. Write in your own voice, with "I" or "we", in short paragraphs. See a filled example in [Share your project](https://docs.openstreet3d.org/share).
   - type: input
     id: name
     attributes: { label: "What is it called?" }
@@ -18,6 +18,10 @@ body:
   - type: input
     id: summary
     attributes: { label: "One line about it", description: "Goes on the card. Up to 160 characters" }
+    validations: { required: true }
+  - type: textarea
+    id: hook
+    attributes: { label: "The hook", description: "One or two short sentences with your main result, as you would open a post. Up to 240 characters", placeholder: "I spent my holiday break simulating 6G on a real street. 45% of the sidewalk came out over 6 dB different." }
     validations: { required: true }
   - type: textarea
     id: background
@@ -37,7 +41,7 @@ body:
     validations: { required: true }
   - type: textarea
     id: next
-    attributes: { label: "What comes next?", description: "Optional. Where you would take it, or what help you want" }
+    attributes: { label: "Help wanted", description: "Optional. What comes next, and what help you would like" }
   - type: input
     id: repo
     attributes: { label: "Link to the code", description: "A public repo, such as on GitHub. Every project needs one", placeholder: "https://github.com/you/your-project" }
@@ -45,6 +49,9 @@ body:
   - type: input
     id: live
     attributes: { label: "Link to a live version", description: "A page people can open and try. Strongly preferred", placeholder: "https://you.github.io/your-project/" }
+  - type: textarea
+    id: links
+    attributes: { label: "More links", description: "Optional. Papers, data, tools or write-ups, one per line with a few words about each" }
   - type: input
     id: streets
     attributes: { label: "Which streets did you use?", description: "Blocks such as elm-street, cities, or addresses" }
@@ -55,7 +62,7 @@ body:
     validations: { required: true }
   - type: textarea
     id: media
-    attributes: { label: "More pictures and videos", description: "Optional. Drag in pictures. For a video, paste a YouTube or Vimeo link, or a link to an .mp4 or .webm file you host. Videos dragged in here cannot be shown. Add one line under each saying what it shows" }
+    attributes: { label: "More pictures and videos", description: "Optional. Drag in pictures. For a video, paste a YouTube or Vimeo link, or a link to an .mp4 or .webm file you host. Videos dragged in here cannot be shown. Add one line under each saying what it shows, and which part of the story it goes with" }
   - type: textarea
     id: missing
     attributes: { label: "What data or tool was missing?", description: "This is how we choose what to release next" }

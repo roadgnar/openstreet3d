@@ -26,9 +26,9 @@ KINDS = ("building", "road", "sidewalk", "marking", "sign", "signal", "light", "
 BASIS = ("measured", "traced", "inferred")
 MAX_FILE = 5_000_000
 # Showcase projects: limits match showcase/project.schema.json.
-SHOWCASE_TEXT = {"name": 80, "by": 80, "summary": 160, "background": 1500}
+SHOWCASE_TEXT = {"name": 80, "by": 80, "summary": 160, "hook": 240, "background": 1500}
 STORY_TEXT = {"built": 1500, "uses": 1500, "found": 1500, "next": 800}
-SHOWCASE_KEYS = {"id", "name", "by", "by_url", "summary", "date", "streets", "background", "story", "repo", "live", "image", "media"}
+SHOWCASE_KEYS = {"id", "name", "by", "by_url", "summary", "hook", "date", "streets", "background", "story", "repo", "live", "image", "media", "links"}
 MONTH = re.compile(r"^[0-9]{4}-(0[1-9]|1[0-2])$")
 VIDEO_ID = {"youtube": re.compile(r"^[A-Za-z0-9_-]{11}$"), "vimeo": re.compile(r"^[0-9]{1,12}$")}
 HEAVY = {".las", ".laz", ".pcd", ".ply", ".e57", ".mp4", ".mov", ".zip", ".tif", ".tiff", ".bag", ".mcap"}
@@ -121,6 +121,7 @@ def check_project(p):
     streets = p.get("streets")
     if not (isinstance(streets, list) and 1 <= len(streets) <= 10 and all(text(s) and len(s) <= 120 for s in streets)):
         out.append("streets must list 1 to 10 streets, block ids, cities or addresses, each up to 120 characters")
+    media = []                          # (name, item) for every picture and video, wherever it sits
     story = p.get("story")
     if not isinstance(story, dict):
         out.append("story is missing: it needs built, uses and found")
@@ -129,39 +130,66 @@ def check_project(p):
         for key, most in STORY_TEXT.items():
             if key == "next" and key not in story:
                 continue
-            if not text(story.get(key)):
-                out.append(f"story.{key} is missing")
-            elif len(story[key]) > most:
-                out.append(f"story.{key} is longer than {most} characters")
+            part, name = story.get(key), f"story.{key}"
+            if isinstance(part, dict):      # {"text": ..., "media": [...]}
+                out += [f"{name}.{k} is not part of the template" for k in sorted(set(part) - {"text", "media"})]
+                media += listed(part.get("media", []), f"{name}.media", out)
+                part, name = part.get("text"), f"{name}.text"
+            if not text(part):
+                out.append(f"{name} is missing")
+            elif len(part) > most:
+                out.append(f"{name} is longer than {most} characters")
     for key in ("repo", "image", "by_url", "live"):
         if key not in p:
             if key in ("repo", "image"):
                 out.append(f"{key} is missing: it needs an https link")
         elif not https(p[key]):
             out.append(f"{key} must be an https link")
-    media = p.get("media", [])
-    if not (isinstance(media, list) and len(media) <= 12):
-        out.append("media must be a list of up to 12 pictures and videos")
-        media = []
-    for i, m in enumerate(media):
-        name = f"media[{i}]"
-        if not isinstance(m, dict):
-            out.append(f"{name} must be an object")
-            continue
-        out += [f"{name}.{k} is not part of the template" for k in sorted(set(m) - {"type", "src", "caption", "poster"})]
-        if m.get("type") not in ("image", "video"):
-            out.append(f'{name}.type must be "image" or "video"')
-        if not (text(m.get("caption")) and len(m["caption"]) <= 200):
-            out.append(f"{name}.caption is missing: say what is in it, up to 200 characters")
-        if not https(m.get("src")):
-            out.append(f"{name}.src must be an https link")
-        elif m.get("type") == "video" and not video(m["src"]):
-            out.append(f"{name}.src must be an .mp4 or .webm file, or a YouTube or Vimeo link")
-        if "poster" in m:
-            if m.get("type") != "video" or not video(m.get("src")) or video(m["src"])[0] != "file":
-                out.append(f"{name}.poster only goes with an .mp4 or .webm video")
-            elif not https(m["poster"]):
-                out.append(f"{name}.poster must be an https link")
+    links = p.get("links", [])
+    if not (isinstance(links, list) and len(links) <= 20):
+        out.append("links must be a list of up to 20 links")
+        links = []
+    for i, link in enumerate(links):
+        if not isinstance(link, dict) or set(link) != {"label", "url"}:
+            out.append(f"links[{i}] needs a label and a url, and nothing else")
+        elif not (text(link["label"]) and len(link["label"]) <= 100):
+            out.append(f"links[{i}].label is missing: up to 100 characters")
+        elif not https(link["url"]):
+            out.append(f"links[{i}].url must be an https link")
+    media = listed(p.get("media", []), "media", out) + media
+    if len(media) > 12:
+        out.append(f"{len(media)} pictures and videos is too many: keep it to 12 in all")
+    for name, m in media:
+        out += check_medium(m, name)
+    return out
+
+
+def listed(media, name, out):
+    """[(name, item)] for a media list, noting in out if it is not a list."""
+    if not isinstance(media, list):
+        out.append(f"{name} must be a list of pictures and videos")
+        return []
+    return [(f"{name}[{i}]", m) for i, m in enumerate(media)]
+
+
+def check_medium(m, name):
+    """Return a list of plain English problems with one picture or video."""
+    if not isinstance(m, dict):
+        return [f"{name} must be an object"]
+    out = [f"{name}.{k} is not part of the template" for k in sorted(set(m) - {"type", "src", "caption", "poster"})]
+    if m.get("type") not in ("image", "video"):
+        out.append(f'{name}.type must be "image" or "video"')
+    if not (text(m.get("caption")) and len(m["caption"]) <= 200):
+        out.append(f"{name}.caption is missing: say what is in it, up to 200 characters")
+    if not https(m.get("src")):
+        out.append(f"{name}.src must be an https link")
+    elif m.get("type") == "video" and not video(m["src"]):
+        out.append(f"{name}.src must be an .mp4 or .webm file, or a YouTube or Vimeo link")
+    if "poster" in m:
+        if m.get("type") != "video" or not video(m.get("src")) or video(m["src"])[0] != "file":
+            out.append(f"{name}.poster only goes with an .mp4 or .webm video")
+        elif not https(m["poster"]):
+            out.append(f"{name}.poster must be an https link")
     return out
 
 

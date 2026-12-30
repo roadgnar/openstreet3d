@@ -65,7 +65,7 @@ class CheckShowcase(unittest.TestCase):
         self.assertEqual(self.problems(PROJECT), [])
 
     def test_optional_parts(self):
-        self.assertEqual(self.problems(self.changed(drop=("live", "by_url", "media", "story.next"))), [])
+        self.assertEqual(self.problems(self.changed(drop=("live", "by_url", "media", "links", "story.next"))), [])
 
     def test_catches_missing_parts(self):
         for key in SCHEMA["required"] + ["story." + k for k in SCHEMA["properties"]["story"]["required"]]:
@@ -99,6 +99,28 @@ class CheckShowcase(unittest.TestCase):
             self.assertEqual(os3d.video(src)[0], kind, src)
             self.assertEqual(self.problems(self.changed(media=[{"type": "video", "src": src, "caption": "A"}])), [], src)
 
+    def test_story_parts_take_text_or_media(self):
+        pic = {"type": "image", "src": "https://example.com/a.jpg", "caption": "A"}
+        self.assertEqual(self.problems(self.changed(story={"uses": {"text": "Plain words."}, "next": {"text": "Help.", "media": [pic]}})), [])
+        for part in ({"media": [pic]}, {"text": ""}, {"text": "x", "media": pic}, {"text": "x", "extra": 1},
+                     {"text": "x", "media": [{**pic, "src": "http://example.com/a.jpg"}]}, {"text": "x" * 1501}, 42):
+            self.assertTrue(self.problems(self.changed(story={"uses": part})), part)
+
+    def test_catches_too_much_media(self):
+        pic = {"type": "image", "src": "https://example.com/a.jpg", "caption": "A"}
+        self.assertEqual(self.problems(self.changed(media=[pic] * 4, story={"uses": {"text": "x", "media": [pic] * 6}})), [])
+        found = self.problems(self.changed(media=[pic] * 4, story={"uses": {"text": "x", "media": [pic] * 7}}))
+        self.assertTrue(any("12 in all" in m for m in found), found)
+
+    def test_catches_bad_links(self):
+        for links in ({"label": "A", "url": "https://example.com/"}, [{"label": "A"}], [{"label": "", "url": "https://example.com/"}],
+                      [{"label": "A", "url": "http://example.com/"}], [{"label": "A", "url": "https://example.com/", "x": 1}],
+                      [{"label": "A", "url": "https://example.com/"}] * 21):
+            self.assertTrue(self.problems(self.changed(links=links)), links)
+
+    def test_catches_long_hook(self):
+        self.assertTrue(self.problems(self.changed(hook="x" * 241)))
+
     def test_catches_duplicate_ids(self):
         self.assertTrue(any("used twice" in m for m in self.problems(PROJECT, PROJECT)))
 
@@ -108,8 +130,8 @@ class CheckShowcase(unittest.TestCase):
         for key, most in os3d.SHOWCASE_TEXT.items():
             self.assertEqual(props[key].get("maxLength") or SCHEMA["$defs"]["long"]["maxLength"], most, key)
         for key, most in os3d.STORY_TEXT.items():
-            p = props["story"]["properties"][key]
-            self.assertEqual(p.get("maxLength") or SCHEMA["$defs"]["long"]["maxLength"], most, key)
+            part = SCHEMA["$defs"][props["story"]["properties"][key]["$ref"].split("/")[-1]]["oneOf"][0]
+            self.assertEqual(part.get("maxLength") or SCHEMA["$defs"]["long"]["maxLength"], most, key)
         self.assertEqual(set(props["story"]["properties"]), set(os3d.STORY_TEXT))
 
 

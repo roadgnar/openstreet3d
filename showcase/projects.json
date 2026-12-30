@@ -5,22 +5,123 @@
     "by": "John Pignato",
     "by_url": "https://github.com/jpig18",
     "summary": "Simulated 6G on a real street twice: with buildings only, and with the trees, storefronts and poles too.",
+    "hook": "I spent my holiday break simulating 6G on a real street in Somerville. 45% of the sidewalk came out over 6 dB different.",
     "date": "2026-12",
-    "streets": ["elm-street", "ma/somerville"],
-    "background": "Recent research says most digital twin datasets rely on \"simplified, building-only environments\": each building is its outline raised to one flat height, all concrete, with nothing else on the street.\n\n6G is headed for higher frequencies, where trees, storefronts and poles change the signal more. So how much does leaving them out change the answer?",
+    "streets": [
+      "elm-street",
+      "ma/somerville"
+    ],
+    "background": "A new study says most digital twin datasets are \"simplified, building-only\": every building is its outline raised to one flat height, all concrete, with nothing else on the street. Where there are trees, leaving them out overstates capacity by 1.64x at 3.5 GHz and 1.87x at 60 GHz. It says the main cost is \"scene preparation\". https://arxiv.org/abs/2612.09180\n\nSo I ran it twice: buildings only, then the full street from OpenStreet3D.",
     "story": {
-      "built": "The same 132 m block of Elm Street in Davis Square, Somerville, simulated twice with NVIDIA's open-source Sionna ray tracer: once with buildings only, and once with the trees, storefronts, poles and materials of the real street. Ten setups at 3.5, 12.7 and 28 GHz, from the cell site on the roof of 49 Davis Square, placed and pointed as in the city's permit.\n\nThe live page lets you click around the street, compare the two versions and the gap between them, and see where the antenna points. A 38 second film shows the scan behind the model.",
-      "uses": "It downloads OpenStreet3D's 3D model of Elm Street from openstreet3d.org/v1/models/elm-street/: storefronts, windows, signs, poles and trees, each with its material, which it maps to ITU radio materials. Tree positions and heights come from the model, and crown base and radius from federal 3DEP aerial LiDAR. Further out, both versions use City of Somerville building outlines raised to LiDAR heights.",
-      "found": "At 12.7 GHz the two answers were more than 6 dB apart, a factor of four in power, on 45% of the sidewalk. The gap grows with frequency: 37% at 3.5 GHz and 51% at 28 GHz. Trees do the most: adding the same ten trees to the buildings-only version brings the 12.7 GHz figure down to 21%. Storefronts, poles, signs and roof shapes still move the signal by more than 6 dB on 21% of the sidewalk. Both versions have signal everywhere, so this is about how strong it is, not whether you get any.\n\nNothing was measured. Two simulations disagree, which shows the answer depends on the map, not which map is right. It is one block with one cell site, simple trees in full leaf, and no cars, people or awnings.",
-      "next": "A walk down Elm Street with a receiver would settle which version is right, and John would love help with that."
+      "built": {
+        "text": "This is 6G at street level. Each beam is a path the signal takes to the phone: straight in, bounced off a storefront, or bent around an edge. Buildings-only maps leave out the trees, poles and storefronts.\n\nI simulated the same 132 m block of Elm Street both ways with Sionna from NVIDIA (https://nvlabs.github.io/sionna/), from the real cell site on the roof of 49 Davis Square, placed and pointed as in the city's permit. Ten setups, at 3.5, 12.7 and 28 GHz.",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://jpig18.github.io/6g-in-the-real-world/media/walk.mp4",
+            "poster": "https://jpig18.github.io/6g-in-the-real-world/media/walk.jpg",
+            "caption": "Walking Elm Street in the live demo. The lines show how the signal reaches the phone: direct, bounced or bent."
+          }
+        ]
+      },
+      "uses": {
+        "text": "OpenStreet3D did most of the scene preparation for me. I downloaded its 3D model of Elm Street (https://openstreet3d.org/v1/models/elm-street/model.json), with storefronts, windows, signs, poles and trees, each with its material, and mapped those to radio materials. Tree crowns come from federal 3DEP LiDAR, and the blocks further out are City of Somerville building outlines raised to LiDAR heights.",
+        "media": [
+          {
+            "type": "image",
+            "src": "https://jpig18.github.io/6g-in-the-real-world/media/share.jpg",
+            "caption": "The difference painted on the street at 12.7 GHz: red where the full street is weaker than buildings only, blue where it is stronger."
+          }
+        ]
+      },
+      "found": {
+        "text": "Same street. Same antennas. Different answer. Trees do the most: add them to the buildings-only map and 45% drops to 21%. The rest is storefronts, poles and rooflines. The gap grows with frequency: 37% at 3.5 GHz, 45% at 12.7, 51% at 28.\n\nIt's a simulation. Nothing was measured, so it shows the answer depends on the map, not which map is right. It is one block with one cell site, and the trees are simple shapes in full leaf.",
+        "media": [
+          {
+            "type": "image",
+            "src": "https://jpig18.github.io/6g-in-the-real-world/media/chart.png",
+            "caption": "Simulated signal on Elm Street: buildings only, the street in 3D, and the gap between them."
+          }
+        ]
+      },
+      "next": "Who wants to come measure this in the field and hack on it with me? It's a simulation, so next is a walk down Elm Street with a receiver. Got gear, ideas or a free afternoon?\n\nThe method follows Testolina, Polese and Melodia (2024): https://arxiv.org/abs/2402.08649"
     },
     "repo": "https://github.com/jpig18/6g-in-the-real-world",
     "live": "https://jpig18.github.io/6g-in-the-real-world/",
     "image": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg",
     "media": [
-      {"type": "video", "src": "https://jpig18.github.io/6g-in-the-real-world/media/film.mp4", "poster": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg", "caption": "The 38 second film: the scan behind the model, and an earlier, more detailed build of the same block."},
-      {"type": "image", "src": "https://jpig18.github.io/6g-in-the-real-world/media/chart.png", "caption": "Simulated signal on Elm Street: buildings only, the street in 3D, and the gap between them."},
-      {"type": "image", "src": "https://jpig18.github.io/6g-in-the-real-world/media/share.jpg", "caption": "The live page, showing where the 3D street is weaker or stronger than buildings only at 12.7 GHz."}
+      {
+        "type": "video",
+        "src": "https://jpig18.github.io/6g-in-the-real-world/media/film.mp4",
+        "poster": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg",
+        "caption": "The 38 second film: the scan behind the model, and an earlier, more detailed build of the same block."
+      }
+    ],
+    "links": [
+      {
+        "label": "Try the live demo: click any spot on Elm Street and compare",
+        "url": "https://jpig18.github.io/6g-in-the-real-world/"
+      },
+      {
+        "label": "The code, with how to run it",
+        "url": "https://github.com/jpig18/6g-in-the-real-world"
+      },
+      {
+        "label": "Watch the 38 second film",
+        "url": "https://jpig18.github.io/6g-in-the-real-world/media/film.mp4"
+      },
+      {
+        "label": "Every setting and assumption",
+        "url": "https://github.com/jpig18/6g-in-the-real-world/blob/main/ASSUMPTIONS.md"
+      },
+      {
+        "label": "The numbers behind the chart",
+        "url": "https://github.com/jpig18/6g-in-the-real-world/blob/main/results/comparisons.csv"
+      },
+      {
+        "label": "The study: Yildirim et al., 2026",
+        "url": "https://arxiv.org/abs/2612.09180"
+      },
+      {
+        "label": "The method: Testolina, Polese and Melodia, 2024",
+        "url": "https://arxiv.org/abs/2402.08649"
+      },
+      {
+        "label": "Sionna against measurements in Rome: Manukyan et al., 2025",
+        "url": "https://arxiv.org/abs/2507.19653"
+      },
+      {
+        "label": "Foliage loss from 6 to 18 GHz in Los Angeles: Abbasi et al., 2024",
+        "url": "https://arxiv.org/abs/2412.17864"
+      },
+      {
+        "label": "A detailed campus model checked against measurements: Ying et al., 2025",
+        "url": "https://arxiv.org/abs/2507.22027"
+      },
+      {
+        "label": "Sionna, NVIDIA's open-source ray tracer",
+        "url": "https://nvlabs.github.io/sionna/"
+      },
+      {
+        "label": "Sionna on GitHub",
+        "url": "https://github.com/NVlabs/sionna"
+      },
+      {
+        "label": "OpenStreet3D's Elm Street model",
+        "url": "https://openstreet3d.org/v1/models/elm-street/model.json"
+      },
+      {
+        "label": "Elm Street in 3D on OpenStreet3D",
+        "url": "https://openstreet3d.org/examples/survey/"
+      },
+      {
+        "label": "USGS 3D Elevation Program (3DEP) LiDAR",
+        "url": "https://www.usgs.gov/3d-elevation-program"
+      },
+      {
+        "label": "City of Somerville building outlines",
+        "url": "https://data.somervillema.gov/d/uzdd-gyjv"
+      }
     ]
   }
 ]

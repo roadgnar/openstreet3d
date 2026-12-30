@@ -13,20 +13,22 @@ The form also asks what data or tool was missing. That is how we choose what to 
 
 ## What goes on your page
 
-Every project gets a page at `openstreet3d.org/showcase/<id>/`, and they all tell the same kind of story, so people can compare them.
+Every project gets a page at `openstreet3d.org/showcase/<id>/`, told like a short thread: a hook with the main result, then short parts, each followed by its own pictures or video. Write it in your own voice, with "I" or "we", and keep paragraphs short.
 
 | Part | What to write | Needed |
 | --- | --- | --- |
 | Name, who made it, one line | The one line goes on the card, up to 160 characters | Yes |
+| Hook | One or two sentences with your main result, shown large under the title. Up to 240 characters | Yes |
 | Background | The problem or question behind it | Yes |
-| What we built | What it is and what it does | Yes |
+| What I built | What it is and what it does | Yes |
 | How it uses OpenStreet3D | Which data, streets and tools | Yes |
-| What we found | Results, numbers and what it does not show | Yes |
-| What's next | Where it goes from here, or what help you want | No |
+| What I found | Results, numbers and what it does not show | Yes |
+| Help wanted | What comes next, and what help you would like | No |
 | Code | A link to a public repo | Yes |
-| Live project | A page people can open and try. Shown as the main button | Strongly preferred |
+| Live project | A page people can open and try. Shown as the main button, and again under Try it yourself | Strongly preferred |
 | Card picture | 8 by 5, at least 960 by 600 | Yes |
-| Pictures and videos | Up to 12, each with a line saying what it shows. Videos can be .mp4 or .webm files, or YouTube or Vimeo links | No |
+| Pictures and videos | Up to 12 in all, each with a line saying what it shows. Put each next to the part it goes with. Videos can be .mp4 or .webm files, or YouTube or Vimeo links | No |
+| Links | Up to 20 more links, each with a label: papers, data, tools, write-ups | No |
 | Streets | Blocks such as `elm-street`, cities such as `ma/somerville`, or addresses | Yes |
 
 All links start with `https://`. No faces or licence plates in pictures or videos.
@@ -35,6 +37,8 @@ All links start with `https://`. No faces or licence plates in pictures or video
 
 This is how a project is stored in [`showcase/projects.json`](https://github.com/roadgnar/openstreet3d/blob/main/showcase/projects.json). You only fill in the form; we write this part. The rules are in [`showcase/project.schema.json`](https://github.com/roadgnar/openstreet3d/blob/main/showcase/project.schema.json), and `python3 kit/os3d.py check` tests them.
 
+A story part is either plain text, or `{ "text": ..., "media": [...] }` when it has its own pictures or videos. Pictures and videos in the top-level `media` open the page.
+
 ```json
 {
   "id": "6g-in-the-real-world",
@@ -42,26 +46,36 @@ This is how a project is stored in [`showcase/projects.json`](https://github.com
   "by": "John Pignato",
   "by_url": "https://github.com/jpig18",
   "summary": "Simulated 6G on a real street twice: with buildings only, and with the trees, storefronts and poles too.",
+  "hook": "I spent my holiday break simulating 6G on a real street in Somerville. 45% of the sidewalk came out over 6 dB different.",
   "date": "2026-12",
   "streets": ["elm-street", "ma/somerville"],
-  "background": "Recent research says most digital twin datasets rely on simplified, building-only environments...",
+  "background": "A new study says most digital twin datasets are \"simplified, building-only\"... https://arxiv.org/abs/2612.09180",
   "story": {
-    "built": "The same 132 m block of Elm Street, simulated twice with Sionna...",
-    "uses": "It downloads OpenStreet3D's 3D model of Elm Street...",
-    "found": "At 12.7 GHz the two answers were more than 6 dB apart on 45% of the sidewalk...",
-    "next": "A walk down Elm Street with a receiver would settle which version is right."
+    "built": {
+      "text": "This is 6G at street level...",
+      "media": [{ "type": "image", "src": "https://jpig18.github.io/6g-in-the-real-world/media/share.jpg", "caption": "The live page." }]
+    },
+    "uses": "OpenStreet3D did most of the scene preparation for me...",
+    "found": {
+      "text": "Same street. Same antennas. Different answer...",
+      "media": [{ "type": "image", "src": "https://jpig18.github.io/6g-in-the-real-world/media/chart.png", "caption": "Simulated signal on Elm Street." }]
+    },
+    "next": "Who wants to come measure this in the field and hack on it with me?"
   },
   "repo": "https://github.com/jpig18/6g-in-the-real-world",
   "live": "https://jpig18.github.io/6g-in-the-real-world/",
   "image": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg",
   "media": [
-    { "type": "video", "src": "https://jpig18.github.io/6g-in-the-real-world/media/film.mp4", "poster": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg", "caption": "The 38 second film." },
-    { "type": "image", "src": "https://jpig18.github.io/6g-in-the-real-world/media/chart.png", "caption": "Simulated signal on Elm Street." }
+    { "type": "video", "src": "https://jpig18.github.io/6g-in-the-real-world/media/film.mp4", "poster": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg", "caption": "The 38 second film." }
+  ],
+  "links": [
+    { "label": "The study: Yildirim et al., 2026", "url": "https://arxiv.org/abs/2612.09180" },
+    { "label": "Sionna, NVIDIA's open-source ray tracer", "url": "https://nvlabs.github.io/sionna/" }
   ]
 }
 ```
 
-Text is plain: no HTML or Markdown. Leave a blank line between paragraphs.
+Text is plain: no HTML or Markdown. Leave a blank line between paragraphs. Links that start with `https://` become links.
 
 ## Turn it into an example
 
