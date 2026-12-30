@@ -36,28 +36,35 @@ def plain(value, what="name"):
     return value
 
 
+def inside(path, root):
+    """Refuse a path that, with links followed, is not inside the cache folder."""
+    if not path.resolve().is_relative_to(root):
+        raise ValueError(f"{path} would land outside the cache folder {root}")
+
+
 def saved(url, name):
     """Download once, then read from disk. A half finished download is never kept.
 
     name is a plain path inside the cache folder, like "blocks/davis-square-123.bin". Anything else is refused,
-    and so is a cache entry that is a link, so nothing is ever read or written outside the cache folder."""
+    and so is a cache entry that is a link, so files stay inside the cache folder."""
     parts = name.split("/") if isinstance(name, str) else []
     if not parts or not all(FILE.fullmatch(p) for p in parts):
         raise ValueError(f"Not a plain cache file name: {name!r}")
     root = CACHE.resolve()
     path = root.joinpath(*parts)
-    if not path.resolve().is_relative_to(root):
-        raise ValueError(f"{name} would land outside the cache folder {root}")
+    inside(path, root)
     if path.is_symlink() or (path.exists() and not path.is_file()):
         raise ValueError(f"{path} is in the cache but is not a plain file. Delete it and try again.")
     if path.exists():
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
     data = get(url).content
+    inside(path, root)   # again, in case a folder changed during the download
     fd, part = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".part")
     try:
         with os.fdopen(fd, "wb") as out:
             out.write(data)
+        os.chmod(part, 0o644)   # readable by others, like a normal download
         os.replace(part, path)
     except BaseException:
         Path(part).unlink(missing_ok=True)
