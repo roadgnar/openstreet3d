@@ -15,7 +15,7 @@ A maintainer with a PyPI account does this once, before the first release.
 
    The first upload creates the project, and the pending publisher becomes a normal one.
 2. **TestPyPI** (optional, for practice runs). Do the same on test.pypi.org, with environment name `testpypi`.
-3. **GitHub.** In the repository, open **Settings → Environments** and make an environment called `pypi`, and one called `testpypi` if you did step 2. For `pypi`, limit deployments to the `main` branch and tags matching `sdk-v*`, and add required reviewers if you want a second person to approve each release.
+3. **GitHub.** In the repository, open **Settings → Environments** and make an environment called `pypi`, and one called `testpypi` if you did step 2. For `pypi`, limit deployments to tags matching `sdk-v*`, and add required reviewers if you want a second person to approve each release.
 
 Until these are done, the publish step fails and nothing is uploaded.
 
@@ -32,7 +32,7 @@ Until these are done, the publish step fails and nothing is uploaded.
    ```
 
 3. Merge the change into `main`.
-4. *(Optional)* Try it on TestPyPI: **Actions → Publish Python package → Run workflow**, with target `testpypi`. Then `pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ openstreet3d`.
+4. *(Optional)* Try it on TestPyPI: **Actions → Publish Python package → Run workflow**. A hand run only ever goes to TestPyPI; only a pushed tag goes to PyPI. Then `pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ openstreet3d`.
 5. Tag `main` and push the tag. The tag must be `sdk-v` plus the version, or the workflow stops:
 
    ```sh
