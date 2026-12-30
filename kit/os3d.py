@@ -161,6 +161,8 @@ def check_project(p):
         out.append(f"{len(media)} pictures and videos is too many: keep it to 12 in all")
     for name, m in media:
         out += check_medium(m, name)
+        if isinstance(m, dict) and "poster" in m and m["poster"] == p.get("image"):
+            out.append(f"{name}.poster is the card picture: use a frame from the video")
     return out
 
 

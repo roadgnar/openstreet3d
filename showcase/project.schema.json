@@ -183,7 +183,7 @@
           "maxLength": 200
         },
         "poster": {
-          "description": "Still shown before an .mp4 or .webm video plays",
+          "description": "A frame from this video, shown before it plays. Only for an .mp4 or .webm video, and never the card picture",
           "$ref": "#/$defs/url"
         }
       }

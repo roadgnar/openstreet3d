@@ -118,6 +118,10 @@ class CheckShowcase(unittest.TestCase):
                       [{"label": "A", "url": "https://example.com/"}] * 21):
             self.assertTrue(self.problems(self.changed(links=links)), links)
 
+    def test_catches_card_as_poster(self):
+        film = {"type": "video", "src": "https://example.com/a.mp4", "caption": "A", "poster": PROJECT["image"]}
+        self.assertTrue(any("card picture" in m for m in self.problems(self.changed(media=[film]))))
+
     def test_catches_long_hook(self):
         self.assertTrue(self.problems(self.changed(hook="x" * 241)))
 
