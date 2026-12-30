@@ -12,10 +12,20 @@ icon: triangle-alert
 | Status | Code | What to do |
 | --- | --- | --- |
 | 400 | `missing_address` | Add `?q=` and an address |
+| 400 | `address_too_long` | Use 100 characters or fewer |
+| 400 | `bad_coordinates` | Put latitude first and keep any minus sign. Coordinates must be in the US. If they look swapped, the message gives them the right way round |
 | 404 | `not_found` | Check the spelling, or use coordinates |
 | 502 | `search_down` | The Census search is not answering. Wait a minute |
 
-Data files that do not exist return a normal 404 page. Check `blocks.json` or a city's file for the right address.
+City files answer the same way when there is no file at that address:
+
+| Status | Code | What to do |
+| --- | --- | --- |
+| 404 | `no_file` | That layer is not a file yet, or the city has nothing by that name. Get its items from the [MCP server](/mcp-server) with `get_layer`, or check the city's `.json` file for its layers |
+| 404 | `no_layers` | The city has no data layers. Its streets still open in 3D |
+| 503 | `try_again` | The data is not answering. Wait a minute |
+
+Other data files that do not exist return a normal 404 page. Check `blocks.json` or a city's file for the right address.
 
 ## Limits
 
