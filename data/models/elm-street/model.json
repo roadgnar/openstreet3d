@@ -7,7 +7,7 @@
  "length_m": 132,
  "units": "metres",
  "axes": "x along the street, y up, z across it",
- "license": "CC-BY-4.0",
+ "license": "CC-BY-NC-4.0",
  "credit": "OpenStreet3D, built by Cyvl and contributors",
  "bytes": 11833836
 }

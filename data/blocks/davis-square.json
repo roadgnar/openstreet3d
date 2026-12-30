@@ -17,6 +17,6 @@
  "captured": "2025-11",
  "source": "Cyvl street LiDAR and photos. Roofs and hidden ground from US Geological Survey 3DEP LiDAR, MA_CentralEastern_1_2021.",
  "color_from_photo": 0.27,
- "license": "CC-BY-4.0",
+ "license": "CC-BY-NC-4.0",
  "credit": "OpenStreet3D, built by Cyvl and contributors"
 }

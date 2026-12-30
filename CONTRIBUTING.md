@@ -14,6 +14,6 @@ The fastest way is to let a coding agent read [AGENTS.md](AGENTS.md) and work wi
 - No faces, licence plates, private data or closed map data.
 - Scans, video and files over 5 MB are linked, not committed.
 
-By contributing, you agree that your code is shared under MIT and your block data under CC BY 4.0.
+By contributing, you agree that your code is shared under MIT and your block data under [CC BY-NC 4.0](LICENSE-DATA.md). You also agree that Cyvl can offer your block data under other terms, including commercial licenses.
 
 **See something private or unsafe in the repo?** Open an issue that names the file, without repeating the private detail, and we will take it down.
