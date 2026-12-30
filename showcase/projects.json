@@ -301,5 +301,90 @@
         "url": "https://data.somervillema.gov/d/uzdd-gyjv"
       }
     ]
+  },
+  {
+    "id": "where-the-exhaust-goes",
+    "name": "Where the Exhaust Goes",
+    "by": "John Pignato",
+    "by_url": "https://github.com/jpig18",
+    "summary": "Turn the wind, park an idling van on a real street, and see who breathes the exhaust.",
+    "hook": "A van idles at the curb. Who breathes it? I simulated the air on Elm Street, and the side the wind comes from often gets the worst of it.",
+    "date": "2026-12",
+    "streets": [
+      "elm-street",
+      "ma/somerville"
+    ],
+    "background": "You're waiting for a bus, or eating outside, and someone leaves an engine running. You can smell it, but you can't see where it goes or which spot is better.\n\nIt matters most for kids. The EPA says children exposed to elevated levels of these pollutants \"have an increased risk of developing asthma, respiratory problems and other adverse health effects\", and that cutting idling \"can dramatically reduce\" them. https://www.epa.gov/schools/idle-free-schools-toolkit-healthy-school-environment\n\nMassachusetts already limits unnecessary idling to five minutes. There are two \"Do not idle\" signs on this block. I wanted to see the part you can't.",
+    "story": {
+      "built": {
+        "text": "It's a live simulation you can play with. Drag the dial to turn the wind. Park the van. Put yourself on the sidewalk and see how much reaches you. Then turn the engine off and watch the air clear.\n\nThe wind comes from OpenFOAM (https://www.openfoam.com), the open source simulator engineers use for air and water. I solved sixteen wind directions around the real buildings, awnings and trees. The haze rides on that wind in your browser.",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://jpig18.github.io/elm-street-lab/air/media/walk.mp4",
+            "poster": "https://jpig18.github.io/elm-street-lab/air/media/walk.jpg",
+            "caption": "A van idles on Elm Street. The wind turns, and the exhaust goes somewhere else."
+          }
+        ]
+      },
+      "uses": {
+        "text": "OpenStreet3D gave me the street: storefronts, awnings, planters, outdoor tables and every tree, each in its real place. Air has to go around all of it. I turned the 3D model into one solid shape for the wind. The trees let some air through and slow it down.\n\nEven the \"Do not idle\" signs come from the data.",
+        "media": [
+          {
+            "type": "image",
+            "src": "https://jpig18.github.io/elm-street-lab/air/media/share.jpg",
+            "caption": "The live page. Purple is how much exhaust hangs where people breathe."
+          }
+        ]
+      },
+      "found": {
+        "text": "You would think standing upwind of traffic keeps you clear. On this street it's the wrong side. In all 14 winds that blow across the street, the sidewalk the wind comes from gets more of the traffic's exhaust: about 2 to 11 times as much as the other side. The wind goes over the roofs, drops, and rolls back along the ground.\n\nInstruments on a street in Hannover, Germany found the same thing, at about four times: https://www.redalyc.org/articulo.oa?id=56520106\n\nThe direction is solid. The size is not: with a finer simulation the gap got smaller. This is one block and a steady wind, and nobody measured the air here. It shows where exhaust goes, not how harmful it is.",
+        "media": [
+          {
+            "type": "image",
+            "src": "https://jpig18.github.io/elm-street-lab/air/media/chart.png",
+            "caption": "Traffic exhaust at nose height in two opposite winds, and both sidewalks in all sixteen."
+          }
+        ]
+      },
+      "next": "Do you measure street air, or know someone who does? A low-cost sensor on each side of this block for a week would show whether the exhaust really rolls back."
+    },
+    "repo": "https://github.com/jpig18/elm-street-lab",
+    "live": "https://jpig18.github.io/elm-street-lab/air/",
+    "image": "https://jpig18.github.io/elm-street-lab/air/media/card.jpg",
+    "links": [
+      {
+        "label": "Turn the wind and park the van",
+        "url": "https://jpig18.github.io/elm-street-lab/air/"
+      },
+      {
+        "label": "The code, with how to run it",
+        "url": "https://github.com/jpig18/elm-street-lab/tree/main/air"
+      },
+      {
+        "label": "Every setting and assumption",
+        "url": "https://github.com/jpig18/elm-street-lab/blob/main/air/ASSUMPTIONS.md"
+      },
+      {
+        "label": "The numbers for all sixteen winds",
+        "url": "https://github.com/jpig18/elm-street-lab/blob/main/air/results/sides.csv"
+      },
+      {
+        "label": "EPA Idle-Free Schools Toolkit",
+        "url": "https://www.epa.gov/schools/idle-free-schools-toolkit-healthy-school-environment"
+      },
+      {
+        "label": "Massachusetts idling law",
+        "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section16A"
+      },
+      {
+        "label": "Measured on a street in Hannover: Mazzeo et al., 2007",
+        "url": "https://www.redalyc.org/articulo.oa?id=56520106"
+      },
+      {
+        "label": "OpenFOAM, the open source simulator",
+        "url": "https://www.openfoam.com"
+      }
+    ]
   }
 ]
