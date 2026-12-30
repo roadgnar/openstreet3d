@@ -19,11 +19,10 @@ test('names outside the folder or not matching the json are refused', () => {
     assert.throws(() => target(b, 'a.json', file), /a\.json: bad file/, String(file));
 });
 
-test('a linked scan is left alone, even a dangling one, and a folder is refused', () => {
+test('a linked target is refused, even a dangling one, and so is a folder', () => {
   const d = fresh(), b = join(d, 'blocks');
   writeFileSync(join(d, 'real'), ''); symlinkSync(join(d, 'real'), join(b, 'a.bin')); symlinkSync(join(d, 'nowhere'), join(b, 'c.bin')); mkdirSync(join(b, 'e.bin'));
-  assert.equal(target(b, 'a.json', 'a.bin'), null); assert.equal(target(b, 'c.json', 'c.bin'), null);
-  assert.throws(() => target(b, 'e.json', 'e.bin'), /not a file/);
+  for (const id of ['a', 'c', 'e']) assert.throws(() => target(b, `${id}.json`, `${id}.bin`), /not a plain file/);
   assert.equal(existsSync(join(d, 'nowhere')), false);
 });
 
@@ -50,7 +49,7 @@ test('a write cut short leaves no partial scan', { skip: process.platform === 'w
   const b = join(fresh(), 'blocks'); block(b, 'a'); writeFileSync(join(b, 'a.bin.part'), 'stale');
   const code = `globalThis.fetch = async () => new Response(new Uint8Array(1e6)); const { get } = await import(${JSON.stringify(new URL('./get-blocks.mjs', import.meta.url).href)}); await get(${JSON.stringify(b)});`;
   const r = spawnSync('bash', ['-c', 'ulimit -f 8; exec "$0" --input-type=module -e "$1"', process.execPath, code], { encoding: 'utf8' });
-  assert.match(r.stderr, /EFBIG/); assert.deepEqual(readdirSync(b), ['a.json']);
+  assert.match(r.stderr, /a\.json: .*EFBIG/); assert.deepEqual(readdirSync(b), ['a.json']);
 });
 
 test('a leftover .part link is replaced, not followed', async () => {
@@ -59,10 +58,18 @@ test('a leftover .part link is replaced, not followed', async () => {
   assert.equal(existsSync(join(d, 'nowhere')), false); assert.deepEqual(readdirSync(b).sort(), ['a.bin', 'a.json']);
 });
 
-test('get skips a linked scan and writes nothing through it', async () => {
+test('get stops at a linked scan and writes nothing through it', async () => {
   const d = fresh(), b = join(d, 'blocks'); block(b, 'a'); symlinkSync(join(d, 'nowhere'), join(b, 'a.bin'));
-  const urls = serve(() => new Response('new')); await get(b);
+  const urls = serve(() => new Response('new')); await assert.rejects(get(b), /a\.json: a\.bin exists but is not a plain file/);
   assert.deepEqual(urls, []); assert.equal(existsSync(join(d, 'nowhere')), false);
+});
+
+test('a network error names the block and the cause', async () => {
+  const b = join(fresh(), 'blocks'); block(b, 'a');
+  globalThis.fetch = async () => { throw TypeError('fetch failed', { cause: Object.assign(Error('getaddrinfo'), { code: 'ENOTFOUND' }) }); };
+  await assert.rejects(get(b), { message: 'a.json: fetch failed (ENOTFOUND)' });
+  serve({ ok: true, arrayBuffer: async () => { throw Error('terminated', { cause: Error('other side closed') }); } });
+  await assert.rejects(get(b), { message: 'a.json: terminated (other side closed)' }); assert.deepEqual(readdirSync(b), ['a.json']);
 });
 
 test('a bad block json names the file', async () => {
