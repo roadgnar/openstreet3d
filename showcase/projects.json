@@ -1,7 +1,7 @@
 [
   {
     "id": "6g-in-the-real-world",
-    "name": "6G in the Real World",
+    "name": "Testing Real 6G Wireless Deployment Sites in a Digital Twin",
     "by": "John Pignato",
     "by_url": "https://github.com/jpig18",
     "summary": "Simulated 6G on a real street twice: with buildings only, and with the trees, storefronts and poles too.",
@@ -203,17 +203,17 @@
   },
   {
     "id": "where-the-rain-goes",
-    "name": "Where the Rain Goes",
+    "name": "Making Flood Detection Maps From 2 cm Accuracy Point Clouds",
     "by": "John Pignato",
     "by_url": "https://github.com/jpig18",
-    "summary": "The same cloudburst on the national elevation map and on a street scan that can see the curbs.",
-    "hook": "I ran the same cloudburst over Davis Square on two maps. The national one misses 83% of the ground that floods on the street scan.",
+    "summary": "The same cloudburst on the national elevation map and on a LiDAR point cloud that can see the curbs.",
+    "hook": "I ran the same cloudburst over Davis Square on two maps. The national one misses 83% of the ground that floods on the LiDAR point cloud.",
     "date": "2026-12",
     "streets": [
       "elm-street",
       "ma/somerville"
     ],
-    "background": "A curb is about 15 cm tall, and it decides which side of it gets wet. The national elevation map has one ground height every 10 metres. It can't see a curb.\n\nA 2026 study that watched real street floods with trail cameras says maps made from planes do \"not resolve fine-scale topographic features such as street curbs or shallow depressions common in urban environments\". https://doi.org/10.5194/hess-30-2183-2026\n\nSo I ran the same storm twice: once on the national map, once on the street scan from OpenStreet3D.",
+    "background": "A curb is about 15 cm tall, and it decides which side of it gets wet. The national elevation map has one ground height every 10 metres. It can't see a curb.\n\nA 2026 study that watched real street floods with trail cameras says maps made from planes do \"not resolve fine-scale topographic features such as street curbs or shallow depressions common in urban environments\". https://doi.org/10.5194/hess-30-2183-2026\n\nSo I ran the same storm twice: once on the national map, once on a LiDAR point cloud of the street from OpenStreet3D.",
     "story": {
       "built": {
         "text": "This is a cloudburst over Davis Square, where Elm Street comes in. It is the kind of storm that comes about once in 10 years: 43 mm of rain in an hour, from NOAA's tables for Somerville.\n\nThe water is simulated in ANUGA (https://github.com/anuga-community/anuga_core), the open source flood engine from Geoscience Australia and the Australian National University. Same rain, same buildings, same everything. Only the ground changes. Play the storm, switch the map, and click the street to see how deep it gets.",
@@ -222,27 +222,27 @@
             "type": "video",
             "src": "https://jpig18.github.io/elm-street-lab/flood/media/walk.mp4",
             "poster": "https://jpig18.github.io/elm-street-lab/flood/media/walk.jpg",
-            "caption": "The same storm on the national map and on the street scan, then the gap between them."
+            "caption": "The same storm on the national map and on the LiDAR point cloud, then the gap between them."
           }
         ]
       },
       "uses": {
-        "text": "OpenStreet3D's scan of Davis Square (https://openstreet3d.org/v1/blocks/davis-square.json) has the real ground, with every curb and gutter. I turned its ground points into a surface, and lined it up with the federal map. Half of the ground is within 2 cm of the best federal map, so the two agree on the street. They differ at the curbs.\n\nThe street you see on the page is the scan itself, with the trees and traffic taken out.",
+        "text": "OpenStreet3D's LiDAR point cloud of Davis Square (https://openstreet3d.org/v1/blocks/davis-square.json) is 2 million laser points of the real street, curbs and gutters included. I turned its ground points into a surface, and lined it up with the federal map. Half of the ground is within 2 cm of the best federal map, so the two agree on the street. They differ at the curbs.\n\nThe street you see on the page is the point cloud itself, with the trees and traffic taken out.",
         "media": [
           {
             "type": "image",
             "src": "https://jpig18.github.io/elm-street-lab/flood/media/share.jpg",
-            "caption": "The live page. Red floods on the street scan but not on the national map. Yellow floods only on the map."
+            "caption": "The live page. Red floods on the LiDAR point cloud but not on the national map. Yellow floods only on the map."
           }
         ]
       },
       "found": {
-        "text": "Same storm. Same street. Different puddles. On the scan 914 square metres flood, mostly along the curbs. The national map floods 375, and more than half of that is in the wrong place. Its deepest pond is the stairwell of the T station, smeared across the plaza.\n\nThe best federal map, with a height every metre, does much better. It misses 31%.\n\nIt's a simulation, and nobody measured the water. Storm drains are left out, because I found no open map of them here. With a drain allowance in, the national map still misses 92%. In a storm that comes about once in 100 years, it misses 58%. It is one square, so it says nothing about any one building.",
+        "text": "Same storm. Same street. Different puddles. On the LiDAR point cloud 914 square metres flood, mostly along the curbs. The national map floods 375, and more than half of that is in the wrong place. Its deepest pond is the stairwell of the T station, smeared across the plaza.\n\nThe best federal map, with a height every metre, does much better. It misses 31%.\n\nIt's a simulation, and nobody measured the water. Storm drains are left out, because I found no open map of them here. With a drain allowance in, the national map still misses 92%. In a storm that comes about once in 100 years, it misses 58%. It is one square, so it says nothing about any one building.",
         "media": [
           {
             "type": "image",
             "src": "https://jpig18.github.io/elm-street-lab/flood/media/chart.png",
-            "caption": "Simulated flooding on the national map, on the street scan, and the gap between them."
+            "caption": "Simulated flooding on the national map, on the LiDAR point cloud, and the gap between them."
           }
         ]
       },
@@ -293,12 +293,97 @@
         "url": "https://www.usgs.gov/3d-elevation-program"
       },
       {
-        "label": "The Davis Square scan on OpenStreet3D",
+        "label": "The Davis Square LiDAR point cloud on OpenStreet3D",
         "url": "https://openstreet3d.org/v1/blocks/davis-square.json"
       },
       {
         "label": "City of Somerville building outlines",
         "url": "https://data.somervillema.gov/d/uzdd-gyjv"
+      }
+    ]
+  },
+  {
+    "id": "where-the-exhaust-goes",
+    "name": "Where the Exhaust Goes",
+    "by": "John Pignato",
+    "by_url": "https://github.com/jpig18",
+    "summary": "Turn the wind, park an idling van on a real street, and see who breathes the exhaust.",
+    "hook": "A van idles at the curb. Who breathes it? I simulated the air on Elm Street, and the side the wind comes from often gets the worst of it.",
+    "date": "2026-12",
+    "streets": [
+      "elm-street",
+      "ma/somerville"
+    ],
+    "background": "You're waiting for a bus, or eating outside, and someone leaves an engine running. You can smell it, but you can't see where it goes or which spot is better.\n\nIt matters most for kids. The EPA says children exposed to elevated levels of these pollutants \"have an increased risk of developing asthma, respiratory problems and other adverse health effects\", and that cutting idling \"can dramatically reduce\" them. https://www.epa.gov/schools/idle-free-schools-toolkit-healthy-school-environment\n\nMassachusetts already limits unnecessary idling to five minutes. There are two \"Do not idle\" signs on this block. I wanted to see the part you can't.",
+    "story": {
+      "built": {
+        "text": "It's a live simulation you can play with. Drag the dial to turn the wind. Park the van. Put yourself on the sidewalk and see how much reaches you. Then turn the engine off and watch the air clear.\n\nThe wind comes from OpenFOAM (https://www.openfoam.com), the open source simulator engineers use for air and water. I solved sixteen wind directions around the real buildings, awnings and trees. The haze rides on that wind in your browser.",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://jpig18.github.io/elm-street-lab/air/media/walk.mp4",
+            "poster": "https://jpig18.github.io/elm-street-lab/air/media/walk.jpg",
+            "caption": "A van idles on Elm Street. The wind turns, and the exhaust goes somewhere else."
+          }
+        ]
+      },
+      "uses": {
+        "text": "OpenStreet3D gave me the street: storefronts, awnings, planters, outdoor tables and every tree, each in its real place. Air has to go around all of it. I turned the 3D model into one solid shape for the wind. The trees let some air through and slow it down.\n\nEven the \"Do not idle\" signs come from the data.",
+        "media": [
+          {
+            "type": "image",
+            "src": "https://jpig18.github.io/elm-street-lab/air/media/share.jpg",
+            "caption": "The live page. Purple is how much exhaust hangs where people breathe."
+          }
+        ]
+      },
+      "found": {
+        "text": "You would think standing upwind of traffic keeps you clear. On this street it's the wrong side. In all 14 winds that blow across the street, the sidewalk the wind comes from gets more of the traffic's exhaust: about 2 to 11 times as much as the other side. The wind goes over the roofs, drops, and rolls back along the ground.\n\nInstruments on a street in Hannover, Germany found the same thing, at about four times: https://www.redalyc.org/articulo.oa?id=56520106\n\nThe direction is solid. The size is not: with a finer simulation the gap got smaller. This is one block and a steady wind, and nobody measured the air here. It shows where exhaust goes, not how harmful it is.",
+        "media": [
+          {
+            "type": "image",
+            "src": "https://jpig18.github.io/elm-street-lab/air/media/chart.png",
+            "caption": "Traffic exhaust at nose height in two opposite winds, and both sidewalks in all sixteen."
+          }
+        ]
+      },
+      "next": "Do you measure street air, or know someone who does? A low-cost sensor on each side of this block for a week would show whether the exhaust really rolls back."
+    },
+    "repo": "https://github.com/jpig18/elm-street-lab",
+    "live": "https://jpig18.github.io/elm-street-lab/air/",
+    "image": "https://jpig18.github.io/elm-street-lab/air/media/card.jpg",
+    "links": [
+      {
+        "label": "Turn the wind and park the van",
+        "url": "https://jpig18.github.io/elm-street-lab/air/"
+      },
+      {
+        "label": "The code, with how to run it",
+        "url": "https://github.com/jpig18/elm-street-lab/tree/main/air"
+      },
+      {
+        "label": "Every setting and assumption",
+        "url": "https://github.com/jpig18/elm-street-lab/blob/main/air/ASSUMPTIONS.md"
+      },
+      {
+        "label": "The numbers for all sixteen winds",
+        "url": "https://github.com/jpig18/elm-street-lab/blob/main/air/results/sides.csv"
+      },
+      {
+        "label": "EPA Idle-Free Schools Toolkit",
+        "url": "https://www.epa.gov/schools/idle-free-schools-toolkit-healthy-school-environment"
+      },
+      {
+        "label": "Massachusetts idling law",
+        "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section16A"
+      },
+      {
+        "label": "Measured on a street in Hannover: Mazzeo et al., 2007",
+        "url": "https://www.redalyc.org/articulo.oa?id=56520106"
+      },
+      {
+        "label": "OpenFOAM, the open source simulator",
+        "url": "https://www.openfoam.com"
       }
     ]
   }
