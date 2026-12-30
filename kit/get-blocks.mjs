@@ -3,12 +3,12 @@ import { readdirSync, readFileSync, lstatSync, writeFileSync, realpathSync, rena
 const rm = p => { try { unlinkSync(p); } catch {} };
 const dir = join(dirname(fileURLToPath(import.meta.url)), '../data/blocks');
 
-// Where a block's scan goes: `<id>.bin` next to `<id>.json`, a plain file, or null if it's already there.
+// Where a block's scan goes: `<id>.bin` next to `<id>.json`, or null if it's already there (a link counts, and is left alone).
 export function target(dir, json, file) {
   const id = json.replace(/\.json$/, ''), path = resolve(dir, String(file));
   if (!/^[a-z0-9-]+\.bin$/.test(file) || file !== `${id}.bin` || dirname(path) !== resolve(dir)) throw Error(`${json}: bad file ${JSON.stringify(file)}, expected "${id}.bin"`);
   let s; try { s = lstatSync(path); } catch (e) { if (e.code === 'ENOENT') return path; throw e; }
-  if (!s.isFile()) throw Error(`${json}: ${file} exists but is not a plain file`);
+  if (!s.isFile() && !s.isSymbolicLink()) throw Error(`${json}: ${file} exists but is not a file`);
   return null;
 }
 

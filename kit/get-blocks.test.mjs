@@ -19,11 +19,11 @@ test('names outside the folder or not matching the json are refused', () => {
     assert.throws(() => target(b, 'a.json', file), /a\.json: bad file/, String(file));
 });
 
-test('a symlinked target is refused, even a dangling one', () => {
+test('a linked scan is left alone, even a dangling one, and a folder is refused', () => {
   const d = fresh(), b = join(d, 'blocks');
-  writeFileSync(join(d, 'real'), ''); symlinkSync(join(d, 'real'), join(b, 'a.bin')); symlinkSync(join(d, 'nowhere'), join(b, 'c.bin'));
-  assert.throws(() => target(b, 'a.json', 'a.bin'), /not a plain file/);
-  assert.throws(() => target(b, 'c.json', 'c.bin'), /not a plain file/);
+  writeFileSync(join(d, 'real'), ''); symlinkSync(join(d, 'real'), join(b, 'a.bin')); symlinkSync(join(d, 'nowhere'), join(b, 'c.bin')); mkdirSync(join(b, 'e.bin'));
+  assert.equal(target(b, 'a.json', 'a.bin'), null); assert.equal(target(b, 'c.json', 'c.bin'), null);
+  assert.throws(() => target(b, 'e.json', 'e.bin'), /not a file/);
   assert.equal(existsSync(join(d, 'nowhere')), false);
 });
 
@@ -57,6 +57,12 @@ test('a leftover .part link is replaced, not followed', async () => {
   const d = fresh(), b = join(d, 'blocks'); block(b, 'a'); symlinkSync(join(d, 'nowhere'), join(b, 'a.bin.part'));
   serve(() => new Response('new')); await get(b);
   assert.equal(existsSync(join(d, 'nowhere')), false); assert.deepEqual(readdirSync(b).sort(), ['a.bin', 'a.json']);
+});
+
+test('get skips a linked scan and writes nothing through it', async () => {
+  const d = fresh(), b = join(d, 'blocks'); block(b, 'a'); symlinkSync(join(d, 'nowhere'), join(b, 'a.bin'));
+  const urls = serve(() => new Response('new')); await get(b);
+  assert.deepEqual(urls, []); assert.equal(existsSync(join(d, 'nowhere')), false);
 });
 
 test('a bad block json names the file', async () => {
