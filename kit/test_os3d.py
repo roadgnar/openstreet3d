@@ -39,5 +39,79 @@ class CheckBlock(unittest.TestCase):
         self.assertEqual(os3d.check_all(), {})
 
 
+PROJECT = json.loads((os3d.ROOT / "showcase/projects.json").read_text())[0]
+SCHEMA = json.loads((os3d.ROOT / "showcase/project.schema.json").read_text())
+
+
+class CheckShowcase(unittest.TestCase):
+    def problems(self, *projects):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "projects.json"
+            path.write_text(json.dumps(list(projects)))
+            return os3d.check_showcase(path)
+
+    def changed(self, drop=(), story=None, **changes):
+        p = copy.deepcopy(PROJECT)
+        p.update(changes)
+        p["story"].update(story or {})
+        for key in drop:
+            if key.startswith("story."):
+                p["story"].pop(key[6:])
+            else:
+                p.pop(key)
+        return p
+
+    def test_example_passes(self):
+        self.assertEqual(self.problems(PROJECT), [])
+
+    def test_optional_parts(self):
+        self.assertEqual(self.problems(self.changed(drop=("live", "by_url", "media", "story.next"))), [])
+
+    def test_catches_missing_parts(self):
+        for key in SCHEMA["required"] + ["story." + k for k in SCHEMA["properties"]["story"]["required"]]:
+            found = self.problems(self.changed(drop=(key,)))
+            self.assertTrue(any(key in m for m in found), (key, found))
+
+    def test_catches_bad_values(self):
+        for change in ({"id": "Has Spaces"}, {"date": "2026-13"}, {"date": "2026-12-01"}, {"streets": []},
+                       {"summary": "x" * 161}, {"name": ""}, {"color": "red"}, {"repo": "http://github.com/a/b"},
+                       {"live": "javascript:alert(1)"}, {"image": "https://example.com/a b.jpg"},
+                       {"by_url": "https://user:pw@example.com/"}, {"repo": 'https://example.com/"onmouseover="x'},
+                       {"story": {"built": "x" * 1501}}, {"story": {"extra": "x"}}):
+            self.assertTrue(self.problems(self.changed(**change)), change)
+
+    def test_catches_bad_media(self):
+        for m in ({"type": "gif", "src": "https://example.com/a.gif", "caption": "A"},
+                  {"type": "image", "src": "http://example.com/a.jpg", "caption": "A"},
+                  {"type": "image", "src": "https://example.com/a.jpg"},
+                  {"type": "image", "src": "https://example.com/a.jpg", "caption": "A", "poster": "https://example.com/p.jpg"},
+                  {"type": "video", "src": "https://example.com/watch?v=abc", "caption": "A"},
+                  {"type": "video", "src": "https://evil.example/embed/dQw4w9WgXcQ", "caption": "A"},
+                  {"type": "video", "src": "https://www.youtube.com/watch?v=short", "caption": "A"},
+                  {"type": "video", "src": "https://vimeo.com/channels/staff", "caption": "A"},
+                  {"type": "video", "src": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "caption": "A", "poster": "https://example.com/p.jpg"}):
+            self.assertTrue(self.problems(self.changed(media=[m])), m)
+
+    def test_video_hosts(self):
+        for src, kind in (("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10", "youtube"), ("https://youtu.be/dQw4w9WgXcQ", "youtube"),
+                          ("https://www.youtube.com/shorts/dQw4w9WgXcQ", "youtube"), ("https://vimeo.com/76979871", "vimeo"),
+                          ("https://player.vimeo.com/video/76979871", "vimeo"), ("https://example.com/clip.WEBM", "file")):
+            self.assertEqual(os3d.video(src)[0], kind, src)
+            self.assertEqual(self.problems(self.changed(media=[{"type": "video", "src": src, "caption": "A"}])), [], src)
+
+    def test_catches_duplicate_ids(self):
+        self.assertTrue(any("used twice" in m for m in self.problems(PROJECT, PROJECT)))
+
+    def test_schema_matches_check(self):
+        props = SCHEMA["properties"]
+        self.assertEqual(set(props), os3d.SHOWCASE_KEYS)
+        for key, most in os3d.SHOWCASE_TEXT.items():
+            self.assertEqual(props[key].get("maxLength") or SCHEMA["$defs"]["long"]["maxLength"], most, key)
+        for key, most in os3d.STORY_TEXT.items():
+            p = props["story"]["properties"][key]
+            self.assertEqual(p.get("maxLength") or SCHEMA["$defs"]["long"]["maxLength"], most, key)
+        self.assertEqual(set(props["story"]["properties"]), set(os3d.STORY_TEXT))
+
+
 if __name__ == "__main__":
     unittest.main()

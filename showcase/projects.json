@@ -1,9 +1,26 @@
 [
   {
+    "id": "6g-in-the-real-world",
     "name": "6G in the Real World",
     "by": "John Pignato",
-    "say": "See how trees, storefronts and poles change a 6G signal on a real street.",
-    "url": "https://jpig18.github.io/6g-in-the-real-world/",
-    "image": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg"
+    "by_url": "https://github.com/jpig18",
+    "summary": "Simulated 6G on a real street twice: with buildings only, and with the trees, storefronts and poles too.",
+    "date": "2026-12",
+    "streets": ["elm-street", "ma/somerville"],
+    "background": "Recent research says most digital twin datasets rely on \"simplified, building-only environments\": each building is its outline raised to one flat height, all concrete, with nothing else on the street.\n\n6G is headed for higher frequencies, where trees, storefronts and poles change the signal more. So how much does leaving them out change the answer?",
+    "story": {
+      "built": "The same 132 m block of Elm Street in Davis Square, Somerville, simulated twice with NVIDIA's open-source Sionna ray tracer: once with buildings only, and once with the trees, storefronts, poles and materials of the real street. Ten setups at 3.5, 12.7 and 28 GHz, from the cell site on the roof of 49 Davis Square, placed and pointed as in the city's permit.\n\nThe live page lets you click around the street, compare the two versions and the gap between them, and see where the antenna points. A 38 second film shows the scan behind the model.",
+      "uses": "It downloads OpenStreet3D's 3D model of Elm Street from openstreet3d.org/v1/models/elm-street/: storefronts, windows, signs, poles and trees, each with its material, which it maps to ITU radio materials. Tree positions and heights come from the model, and crown base and radius from federal 3DEP aerial LiDAR. Further out, both versions use City of Somerville building outlines raised to LiDAR heights.",
+      "found": "At 12.7 GHz the two answers were more than 6 dB apart, a factor of four in power, on 45% of the sidewalk. The gap grows with frequency: 37% at 3.5 GHz and 51% at 28 GHz. Trees do the most: adding the same ten trees to the buildings-only version brings the 12.7 GHz figure down to 21%. Storefronts, poles, signs and roof shapes still move the signal by more than 6 dB on 21% of the sidewalk. Both versions have signal everywhere, so this is about how strong it is, not whether you get any.\n\nNothing was measured. Two simulations disagree, which shows the answer depends on the map, not which map is right. It is one block with one cell site, simple trees in full leaf, and no cars, people or awnings.",
+      "next": "A walk down Elm Street with a receiver would settle which version is right, and John would love help with that."
+    },
+    "repo": "https://github.com/jpig18/6g-in-the-real-world",
+    "live": "https://jpig18.github.io/6g-in-the-real-world/",
+    "image": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg",
+    "media": [
+      {"type": "video", "src": "https://jpig18.github.io/6g-in-the-real-world/media/film.mp4", "poster": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg", "caption": "The 38 second film: the scan behind the model, and an earlier, more detailed build of the same block."},
+      {"type": "image", "src": "https://jpig18.github.io/6g-in-the-real-world/media/chart.png", "caption": "Simulated signal on Elm Street: buildings only, the street in 3D, and the gap between them."},
+      {"type": "image", "src": "https://jpig18.github.io/6g-in-the-real-world/media/share.jpg", "caption": "The live page, showing where the 3D street is weaker or stronger than buildings only at 12.7 GHz."}
+    ]
   }
 ]

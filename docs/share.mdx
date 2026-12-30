@@ -1,15 +1,67 @@
 ---
 title: "Share your project"
 sidebarTitle: "Share your project"
-description: "Built something, even half finished? Show us and we will put the good ones on the showcase."
+description: "Built something, even half finished? Show us and we will put the good ones on the showcase, each with its own page."
 icon: image
 ---
 
 1. [Open the form](https://github.com/roadgnar/openstreet3d/issues/new?template=show-your-project.yml). You need a free GitHub account.
-2. Add a link, a picture and a sentence about what it does.
+2. Tell the story in plain sentences, add a link to the code and a picture.
 3. Tick the box that lets us show it.
 
 The form also asks what data or tool was missing. That is how we choose what to release next.
+
+## What goes on your page
+
+Every project gets a page at `openstreet3d.org/showcase/<id>/`, and they all tell the same kind of story, so people can compare them.
+
+| Part | What to write | Needed |
+| --- | --- | --- |
+| Name, who made it, one line | The one line goes on the card, up to 160 characters | Yes |
+| Background | The problem or question behind it | Yes |
+| What we built | What it is and what it does | Yes |
+| How it uses OpenStreet3D | Which data, streets and tools | Yes |
+| What we found | Results, numbers and what it does not show | Yes |
+| What's next | Where it goes from here, or what help you want | No |
+| Code | A link to a public repo | Yes |
+| Live project | A page people can open and try. Shown as the main button | Strongly preferred |
+| Card picture | 8 by 5, at least 960 by 600 | Yes |
+| Pictures and videos | Up to 12, each with a line saying what it shows. Videos can be .mp4 or .webm files, or YouTube or Vimeo links | No |
+| Streets | Blocks such as `elm-street`, cities such as `ma/somerville`, or addresses | Yes |
+
+All links start with `https://`. No faces or licence plates in pictures or videos.
+
+## A filled example
+
+This is how a project is stored in [`showcase/projects.json`](https://github.com/roadgnar/openstreet3d/blob/main/showcase/projects.json). You only fill in the form; we write this part. The rules are in [`showcase/project.schema.json`](https://github.com/roadgnar/openstreet3d/blob/main/showcase/project.schema.json), and `python3 kit/os3d.py check` tests them.
+
+```json
+{
+  "id": "6g-in-the-real-world",
+  "name": "6G in the Real World",
+  "by": "John Pignato",
+  "by_url": "https://github.com/jpig18",
+  "summary": "Simulated 6G on a real street twice: with buildings only, and with the trees, storefronts and poles too.",
+  "date": "2026-12",
+  "streets": ["elm-street", "ma/somerville"],
+  "background": "Recent research says most digital twin datasets rely on simplified, building-only environments...",
+  "story": {
+    "built": "The same 132 m block of Elm Street, simulated twice with Sionna...",
+    "uses": "It downloads OpenStreet3D's 3D model of Elm Street...",
+    "found": "At 12.7 GHz the two answers were more than 6 dB apart on 45% of the sidewalk...",
+    "next": "A walk down Elm Street with a receiver would settle which version is right."
+  },
+  "repo": "https://github.com/jpig18/6g-in-the-real-world",
+  "live": "https://jpig18.github.io/6g-in-the-real-world/",
+  "image": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg",
+  "media": [
+    { "type": "video", "src": "https://jpig18.github.io/6g-in-the-real-world/media/film.mp4", "poster": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg", "caption": "The 38 second film." },
+    { "type": "image", "src": "https://jpig18.github.io/6g-in-the-real-world/media/chart.png", "caption": "Simulated signal on Elm Street." }
+  ]
+}
+```
+
+Text is plain: no HTML or Markdown. Leave a blank line between paragraphs.
 
 ## Turn it into an example
 

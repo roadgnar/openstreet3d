@@ -1,26 +1,61 @@
 name: Show your project
-description: Built something with OpenStreet3D? Get it in the showcase
+description: Built something with OpenStreet3D? Get it in the showcase, with its own page
 title: "Showcase: "
 labels: ["showcase"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Every project in the showcase gets its own page: the question behind it, what you built, how it uses OpenStreet3D and what you found. Plain sentences are best. See a filled example in [Share your project](https://docs.openstreet3d.org/share).
   - type: input
     id: name
     attributes: { label: "What is it called?" }
     validations: { required: true }
   - type: input
-    id: link
-    attributes: { label: "Link", description: "A site, a repo, a video or a post" }
+    id: by
+    attributes: { label: "Who made it?", description: "Your name as it should appear, and a link about you if you like" }
+    validations: { required: true }
+  - type: input
+    id: summary
+    attributes: { label: "One line about it", description: "Goes on the card. Up to 160 characters" }
     validations: { required: true }
   - type: textarea
-    id: what
-    attributes: { label: "What does it do, and who is it for?" }
+    id: background
+    attributes: { label: "Background", description: "The problem or question behind it. Why did you build it?" }
+    validations: { required: true }
+  - type: textarea
+    id: built
+    attributes: { label: "What did you build?" }
+    validations: { required: true }
+  - type: textarea
+    id: uses
+    attributes: { label: "How does it use OpenStreet3D?", description: "Which data, streets and tools: the 3D model, LiDAR, city layers, the API, an example you started from" }
+    validations: { required: true }
+  - type: textarea
+    id: found
+    attributes: { label: "What did you find or learn?", description: "Results, numbers, surprises, and what it does not show" }
+    validations: { required: true }
+  - type: textarea
+    id: next
+    attributes: { label: "What comes next?", description: "Optional. Where you would take it, or what help you want" }
+  - type: input
+    id: repo
+    attributes: { label: "Link to the code", description: "A public repo, such as on GitHub. Every project needs one", placeholder: "https://github.com/you/your-project" }
+    validations: { required: true }
+  - type: input
+    id: live
+    attributes: { label: "Link to a live version", description: "A page people can open and try. Strongly preferred", placeholder: "https://you.github.io/your-project/" }
+  - type: input
+    id: streets
+    attributes: { label: "Which streets did you use?", description: "Blocks such as elm-street, cities, or addresses" }
     validations: { required: true }
   - type: textarea
     id: picture
-    attributes: { label: "A picture or short clip", description: "Drag it in here" }
-  - type: input
-    id: street
-    attributes: { label: "Which street or city did you use?" }
+    attributes: { label: "Card picture", description: "Drag in one picture for the card, 8 by 5 and at least 960 by 600. No faces or licence plates" }
+    validations: { required: true }
+  - type: textarea
+    id: media
+    attributes: { label: "More pictures and videos", description: "Optional. Drag in pictures or short clips, or paste .mp4 links or YouTube or Vimeo links. Add one line under each saying what it shows" }
   - type: textarea
     id: missing
     attributes: { label: "What data or tool was missing?", description: "This is how we choose what to release next" }
@@ -29,5 +64,5 @@ body:
     attributes:
       label: Permission
       options:
-        - label: You can show this on openstreet3d.org with my name
+        - label: You can show this, its pictures and videos on openstreet3d.org with my name
           required: true
