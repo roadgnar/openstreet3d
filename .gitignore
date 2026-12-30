@@ -8,5 +8,6 @@ private/
 .vercel/
 .claude/settings.local.json
 data/blocks/*.bin
+data/blocks/*.part
 *.egg-info/
 .pytest_cache/
