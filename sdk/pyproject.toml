@@ -1,12 +1,27 @@
 [project]
 name = "openstreet3d"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Open any US street in 3D: LiDAR, road conditions, signs and street photos"
 readme = "README.md"
 authors = [{ name = "Cyvl and contributors" }]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
+keywords = ["lidar", "point cloud", "3d", "streets", "gis", "mapping", "openstreet3d"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
 dependencies = ["laspy[lazrs]>=2.5", "numpy>=1.24", "pillow>=10", "requests>=2.31"]
 
 [project.optional-dependencies]
@@ -19,14 +34,26 @@ openstreet3d = "openstreet3d.cli:main"
 
 [project.urls]
 Homepage = "https://openstreet3d.org"
-Source = "https://github.com/roadgnar/openstreet3d"
+Documentation = "https://docs.openstreet3d.org/python"
+Source = "https://github.com/roadgnar/openstreet3d/tree/main/sdk"
+Issues = "https://github.com/roadgnar/openstreet3d/issues"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
+# The version lives in one place: __version__ in src/openstreet3d/__init__.py.
+[tool.hatch.version]
+path = "src/openstreet3d/__init__.py"
+
+# The wheel holds the package, with its data files such as photos/viewer/index.html.
 [tool.hatch.build.targets.wheel]
 packages = ["src/openstreet3d"]
+
+# The source package holds what is needed to build and test it.
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "NOTICE", "pyproject.toml"]
+exclude = ["**/__pycache__", "**/*.pyc"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
