@@ -41,7 +41,7 @@ export function plant({ scene, U, mute, shape, place, leaves, bush, bark }) {
   const made = [], mtx = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0), quat = new THREE.Quaternion();
   const put = (m, i, x, y, z, w, h, r) => m.setMatrixAt(i, mtx.compose(new THREE.Vector3(x, y, z), quat.setFromAxisAngle(UP, r), new THREE.Vector3(w, h, w)));
   const many = (g, m, n) => { const o = new THREE.InstancedMesh(g, m, n); o.receiveShadow = true; o.frustumCulled = false; made.push(o); return o; };
-  const trees = place.trees.map((t, i) => [...t.slice(0, 6), place.ground[i]]), skin = new Map();
+  const trees = place.trees.map((t, i) => [...t.slice(0, 6), place.ground?.[i] ?? 0]), skin = new Map();
   KINDS.forEach((kind, k) => {
     const list = trees.filter(t => t[3] === k); if (!list.length || !leaves[k]) return;
     if (!skin.has(leaves[k])) skin.set(leaves[k], leafMaterial(U, mute, leaves[k], k > 3 ? 'locust' : 'tree'));

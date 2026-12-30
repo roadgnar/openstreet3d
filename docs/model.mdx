@@ -20,6 +20,15 @@ This is what the [examples](https://openstreet3d.org/examples/) run on: storefro
 
 The first load is about 12 MB. Drag to turn, scroll to zoom and use the arrow keys to move.
 
+## Open another street
+
+`openModel` opens Elm Street unless you say otherwise. Use `name` for a street in [the list](https://openstreet3d.org/v1/models.json), or `url` for the model folder of a street you host yourself.
+
+```js
+await openModel(canvas, { name: 'elm-street' })
+await openModel(canvas, { url: 'https://example.org/my-street/model/' })
+```
+
 ## Ask the street
 
 `x` runs along the street, `z` across it and `y` is up. Everything is in metres.
@@ -31,6 +40,8 @@ The first load is about 12 MB. Drag to turn, scroll to zoom and use the arrow ke
 | `road(x, z)` | `true` on the road, `false` on the sidewalk |
 | `curb(x, side)` | Where the curb is. `-1` is left, `1` is right |
 | `wall(x, side)` | Where the building front is, or `null` at a gap |
+| `grade(x, z)` | Height of the street's own slope. `height` includes it |
+| `box` | How far the street goes: `[x from, x to, z from, z to]` |
 | `records` | Cracks, damage, signs, ramps and trees, with condition |
 
 ```js

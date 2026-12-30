@@ -38,12 +38,12 @@ function surroundings(renderer, img, gain) {
   const p = new THREE.PMREMGenerator(renderer), e = p.fromEquirectangular(t); t.dispose(); p.dispose(); return e.texture;
 }
 
-// url is the address of a street's model/ folder. Without it you get Elm Street.
+// name opens a street that is on this site. url opens one from anywhere: the address of its model/ folder. With neither you get Elm Street.
 export async function openModel(canvas, { name = ELM.name, url, eye, look, fov = 56, progress = () => {} } = {}) {
   const base = url ? new URL(String(url).replace(/\/?$/, '/'), document.baseURI) : new URL(`../v1/models/${name}/`, import.meta.url), mobile = matchMedia('(pointer: coarse)').matches, old = !url && name === ELM.name && ELM;
   let got = 0, total = 0, waiting = 0;
-  const open = async file => { const r = await fetch(new URL(file, base)); if (!r.ok) throw Error(`${file} did not load. Check your connection and try again.`); return r; };
-  const about = await (await open(old ? 'model.json' : 'block.json')).json(), block = old ? old.block : about, info = old ? about : { place: block.sub, length_m: Math.round(block.edge[1] - block.edge[0]), units: 'metres', axes: 'x along the street, y up, z across it', ...block };
+  const open = async file => { const r = await fetch(new URL(file, base)); if (!r.ok) throw Error(r.status === 404 && file === first ? `There is no street at ${base}` : `${file} did not load. Check your connection and try again.`); return r; }, first = old ? 'model.json' : 'block.json';
+  const about = await (await open(first)).json(), block = old ? old.block : about, info = old ? about : { place: block.sub, length_m: Math.round(block.edge[1] - block.edge[0]), units: 'metres', axes: 'x along the street, y up, z across it', ...block };
   const get = async file => {
     waiting++; const r = await open(file); waiting--; total += +r.headers.get('content-length');
     const parts = [], reader = r.body.getReader(); for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; const all = info.bytes || (!waiting && total); if (all) progress(Math.min(1, got / all)); }
