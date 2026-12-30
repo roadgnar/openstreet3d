@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/roadgnar/openstreet3d/blob/main/showcase/project.schema.json",
+  "title": "Showcase project",
+  "description": "One project in showcase/projects.json. Every project gets its own page on openstreet3d.org/showcase/<id>/, told like a short thread: a hook, then short parts in your own voice, each with its pictures or videos. All text is plain text: no HTML or Markdown. Leave a blank line between paragraphs; https links in text become links. Up to 12 pictures and videos in all. python3 kit/os3d.py check enforces this, plus a unique id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "by",
+    "summary",
+    "hook",
+    "date",
+    "streets",
+    "background",
+    "story",
+    "repo",
+    "image"
+  ],
+  "properties": {
+    "id": {
+      "description": "The page address, lower case with hyphens",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "by": {
+      "description": "Who made it",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "by_url": {
+      "description": "A page about the maker",
+      "$ref": "#/$defs/url"
+    },
+    "summary": {
+      "description": "One line for the card",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "hook": {
+      "description": "One or two short sentences in the first person with the main result, shown large under the title",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "date": {
+      "description": "When it was made, YYYY-MM",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "streets": {
+      "description": "Streets used: a block or model id from OpenStreet3D such as elm-street, a city id such as ma/somerville, or an address",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    },
+    "background": {
+      "description": "The problem or question behind it",
+      "$ref": "#/$defs/long"
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "built",
+        "uses",
+        "found"
+      ],
+      "properties": {
+        "built": {
+          "description": "What you built",
+          "$ref": "#/$defs/part"
+        },
+        "uses": {
+          "description": "How it uses OpenStreet3D: which data, streets and tools",
+          "$ref": "#/$defs/part"
+        },
+        "found": {
+          "description": "What you found or learned, and what it does not show",
+          "$ref": "#/$defs/part"
+        },
+        "next": {
+          "description": "What comes next, or what help you want. Shown as Help wanted",
+          "$ref": "#/$defs/short_part"
+        }
+      }
+    },
+    "repo": {
+      "description": "The code. Always required",
+      "$ref": "#/$defs/url"
+    },
+    "live": {
+      "description": "A live version people can open. Preferred",
+      "$ref": "#/$defs/url"
+    },
+    "image": {
+      "description": "Card picture, 8 by 5, at least 960 by 600",
+      "$ref": "#/$defs/url"
+    },
+    "media": {
+      "description": "Pictures and videos that open the page, before the background. Pictures and videos for one part go in that part's media",
+      "$ref": "#/$defs/media"
+    },
+    "links": {
+      "description": "More links: papers, data, tools and write-ups. Shown as a Links section",
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "url"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "url": {
+            "$ref": "#/$defs/url"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 500
+    },
+    "long": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1500
+    },
+    "media": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/medium"
+      }
+    },
+    "medium": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "src",
+        "caption"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "image",
+            "video"
+          ]
+        },
+        "src": {
+          "description": "A picture, an .mp4 or .webm file, or a YouTube or Vimeo link",
+          "$ref": "#/$defs/url"
+        },
+        "caption": {
+          "description": "Says what is in it. Also used as its alt text and title",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "poster": {
+          "description": "A frame from this video, shown before it plays. Only for an .mp4 or .webm video, and never the card picture",
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "part": {
+      "description": "Plain text, or text with its own pictures and videos",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/long"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "$ref": "#/$defs/long"
+            },
+            "media": {
+              "$ref": "#/$defs/media"
+            }
+          }
+        }
+      ]
+    },
+    "short_part": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 800
+            },
+            "media": {
+              "$ref": "#/$defs/media"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

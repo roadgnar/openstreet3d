@@ -1,15 +1,81 @@
 ---
 title: "Share your project"
 sidebarTitle: "Share your project"
-description: "Built something, even half finished? Show us and we will put the good ones on the showcase."
+description: "Built something, even half finished? Show us and we will put the good ones on the showcase, each with its own page."
 icon: image
 ---
 
 1. [Open the form](https://github.com/roadgnar/openstreet3d/issues/new?template=show-your-project.yml). You need a free GitHub account.
-2. Add a link, a picture and a sentence about what it does.
+2. Tell the story in plain sentences, add a link to the code and a picture.
 3. Tick the box that lets us show it.
 
 The form also asks what data or tool was missing. That is how we choose what to release next.
+
+## What goes on your page
+
+Every project gets a page at `openstreet3d.org/showcase/<id>/`, told like a short thread: a hook with the main result, then short parts, each followed by its own pictures or video. Write it in your own voice, with "I" or "we", and keep paragraphs short.
+
+| Part | What to write | Needed |
+| --- | --- | --- |
+| Name, who made it, one line | The one line goes on the card, up to 160 characters | Yes |
+| Hook | One or two sentences with your main result, shown large under the title. Up to 240 characters | Yes |
+| Background | The problem or question behind it | Yes |
+| What I built | What it is and what it does | Yes |
+| How it uses OpenStreet3D | Which data, streets and tools | Yes |
+| What I found | Results, numbers and what it does not show | Yes |
+| Help wanted | What comes next, and what help you would like | No |
+| Code | A link to a public repo | Yes |
+| Live project | A page people can open and try. Shown as the main button, and again under Try it yourself | Strongly preferred |
+| Card picture | 8 by 5, at least 960 by 600 | Yes |
+| Pictures and videos | Up to 12 in all, each with a line saying what it shows. Put each next to the part it goes with. Videos can be .mp4 or .webm files, or YouTube or Vimeo links. A video file's poster must be a frame from that video, not the card picture | No |
+| Links | Up to 20 more links, each with a label: papers, data, tools, write-ups | No |
+| Streets | Blocks such as `elm-street`, cities such as `ma/somerville`, or addresses | Yes |
+
+All links start with `https://`. No faces or licence plates in pictures or videos.
+
+## A filled example
+
+This is how a project is stored in [`showcase/projects.json`](https://github.com/roadgnar/openstreet3d/blob/main/showcase/projects.json). You only fill in the form; we write this part. The rules are in [`showcase/project.schema.json`](https://github.com/roadgnar/openstreet3d/blob/main/showcase/project.schema.json), and `python3 kit/os3d.py check` tests them.
+
+A story part is either plain text, or `{ "text": ..., "media": [...] }` when it has its own pictures or videos. Pictures and videos in the top-level `media` open the page.
+
+```json
+{
+  "id": "6g-in-the-real-world",
+  "name": "6G in the Real World",
+  "by": "John Pignato",
+  "by_url": "https://github.com/jpig18",
+  "summary": "Simulated 6G on a real street twice: with buildings only, and with the trees, storefronts and poles too.",
+  "hook": "I spent my holiday break simulating 6G on a real street in Somerville. 45% of the sidewalk came out over 6 dB different.",
+  "date": "2026-12",
+  "streets": ["elm-street", "ma/somerville"],
+  "background": "A new study says most digital twin datasets are \"simplified, building-only\"... https://arxiv.org/abs/2612.09180",
+  "story": {
+    "built": {
+      "text": "This is 6G at street level...",
+      "media": [{ "type": "image", "src": "https://jpig18.github.io/6g-in-the-real-world/media/share.jpg", "caption": "The live page." }]
+    },
+    "uses": "OpenStreet3D did most of the scene preparation for me...",
+    "found": {
+      "text": "Same street. Same antennas. Different answer...",
+      "media": [{ "type": "image", "src": "https://jpig18.github.io/6g-in-the-real-world/media/chart.png", "caption": "Simulated signal on Elm Street." }]
+    },
+    "next": "Who wants to come measure this in the field and hack on it with me?"
+  },
+  "repo": "https://github.com/jpig18/6g-in-the-real-world",
+  "live": "https://jpig18.github.io/6g-in-the-real-world/",
+  "image": "https://jpig18.github.io/6g-in-the-real-world/media/card.jpg",
+  "media": [
+    { "type": "video", "src": "https://jpig18.github.io/6g-in-the-real-world/media/film.mp4", "poster": "https://jpig18.github.io/6g-in-the-real-world/media/film.jpg", "caption": "The 38 second film." }
+  ],
+  "links": [
+    { "label": "The study: Yildirim et al., 2026", "url": "https://arxiv.org/abs/2612.09180" },
+    { "label": "Sionna, NVIDIA's open-source ray tracer", "url": "https://nvlabs.github.io/sionna/" }
+  ]
+}
+```
+
+Text is plain: no HTML or Markdown. Leave a blank line between paragraphs. Links that start with `https://` become links.
 
 ## Turn it into an example
 

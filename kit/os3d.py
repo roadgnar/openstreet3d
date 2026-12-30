@@ -15,6 +15,7 @@ import math
 import re
 import sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 CITIES = ROOT / "cities"
@@ -24,6 +25,12 @@ BLOCK_STATUS = ("draft", "review", "live")
 KINDS = ("building", "road", "sidewalk", "marking", "sign", "signal", "light", "tree", "furniture", "utility", "other")
 BASIS = ("measured", "traced", "inferred")
 MAX_FILE = 5_000_000
+# Showcase projects: limits match showcase/project.schema.json.
+SHOWCASE_TEXT = {"name": 80, "by": 80, "summary": 160, "hook": 240, "background": 1500}
+STORY_TEXT = {"built": 1500, "uses": 1500, "found": 1500, "next": 800}
+SHOWCASE_KEYS = {"id", "name", "by", "by_url", "summary", "hook", "date", "streets", "background", "story", "repo", "live", "image", "media", "links"}
+MONTH = re.compile(r"^[0-9]{4}-(0[1-9]|1[0-2])$")
+VIDEO_ID = {"youtube": re.compile(r"^[A-Za-z0-9_-]{11}$"), "vimeo": re.compile(r"^[0-9]{1,12}$")}
 HEAVY = {".las", ".laz", ".pcd", ".ply", ".e57", ".mp4", ".mov", ".zip", ".tif", ".tiff", ".bag", ".mcap"}
 
 
@@ -59,6 +66,152 @@ def date(v):
         return isinstance(v, str) and len(v) == 10 and bool(datetime.date.fromisoformat(v))
     except ValueError:
         return False
+
+
+def https(v):
+    """A plain https link: no other scheme, no login in it, no spaces or quotes."""
+    if not isinstance(v, str) or len(v) > 500 or re.search(r"[\s\"'<>\\]", v):
+        return False
+    try:
+        u = urlsplit(v)
+        return u.scheme == "https" and bool(u.hostname) and "@" not in u.netloc and u.port in (None, 443)
+    except ValueError:
+        return False
+
+
+def video(src):
+    """("file", src), ("youtube", id) or ("vimeo", id) for a video link, or None if it can't be shown."""
+    if not https(src):
+        return None
+    u = urlsplit(src)
+    host, path = u.hostname.lower(), u.path
+    if host in ("youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com", "youtu.be"):
+        if host == "youtu.be":
+            vid = path.strip("/")
+        elif path == "/watch":
+            vid = (parse_qs(u.query).get("v") or [""])[0]
+        else:
+            parts = path.strip("/").split("/")
+            vid = parts[1] if len(parts) == 2 and parts[0] in ("embed", "shorts", "live") else ""
+        return ("youtube", vid) if VIDEO_ID["youtube"].match(vid) else None
+    if host in ("vimeo.com", "www.vimeo.com", "player.vimeo.com"):
+        parts = path.strip("/").split("/")
+        if host == "player.vimeo.com":
+            vid = parts[1] if len(parts) == 2 and parts[0] == "video" else ""
+        else:
+            vid = parts[0] if len(parts) == 1 else ""
+        return ("vimeo", vid) if VIDEO_ID["vimeo"].match(vid) else None
+    return ("file", src) if path.lower().endswith((".mp4", ".webm")) else None
+
+
+def check_project(p):
+    """Return a list of plain English problems with one showcase project."""
+    if not isinstance(p, dict):
+        return ["must be an object"]
+    out = [f"{k} is not part of the template" for k in sorted(set(p) - SHOWCASE_KEYS)]
+    if not (isinstance(p.get("id"), str) and SLUG.match(p["id"]) and len(p["id"]) <= 60):
+        out.append("id is missing: lower case letters, numbers and hyphens, up to 60")
+    for key, most in SHOWCASE_TEXT.items():
+        if not text(p.get(key)):
+            out.append(f"{key} is missing")
+        elif len(p[key]) > most:
+            out.append(f"{key} is longer than {most} characters")
+    if not (isinstance(p.get("date"), str) and MONTH.match(p["date"])):
+        out.append("date must be YYYY-MM")
+    streets = p.get("streets")
+    if not (isinstance(streets, list) and 1 <= len(streets) <= 10 and all(text(s) and len(s) <= 120 for s in streets)):
+        out.append("streets must list 1 to 10 streets, block ids, cities or addresses, each up to 120 characters")
+    media = []                          # (name, item) for every picture and video, wherever it sits
+    story = p.get("story")
+    if not isinstance(story, dict):
+        out.append("story is missing: it needs built, uses and found")
+    else:
+        out += [f"story.{k} is not part of the template" for k in sorted(set(story) - set(STORY_TEXT))]
+        for key, most in STORY_TEXT.items():
+            if key == "next" and key not in story:
+                continue
+            part, name = story.get(key), f"story.{key}"
+            if isinstance(part, dict):      # {"text": ..., "media": [...]}
+                out += [f"{name}.{k} is not part of the template" for k in sorted(set(part) - {"text", "media"})]
+                media += listed(part.get("media", []), f"{name}.media", out)
+                part, name = part.get("text"), f"{name}.text"
+            if not text(part):
+                out.append(f"{name} is missing")
+            elif len(part) > most:
+                out.append(f"{name} is longer than {most} characters")
+    for key in ("repo", "image", "by_url", "live"):
+        if key not in p:
+            if key in ("repo", "image"):
+                out.append(f"{key} is missing: it needs an https link")
+        elif not https(p[key]):
+            out.append(f"{key} must be an https link")
+    links = p.get("links", [])
+    if not (isinstance(links, list) and len(links) <= 20):
+        out.append("links must be a list of up to 20 links")
+        links = []
+    for i, link in enumerate(links):
+        if not isinstance(link, dict) or set(link) != {"label", "url"}:
+            out.append(f"links[{i}] needs a label and a url, and nothing else")
+        elif not (text(link["label"]) and len(link["label"]) <= 100):
+            out.append(f"links[{i}].label is missing: up to 100 characters")
+        elif not https(link["url"]):
+            out.append(f"links[{i}].url must be an https link")
+    media = listed(p.get("media", []), "media", out) + media
+    if len(media) > 12:
+        out.append(f"{len(media)} pictures and videos is too many: keep it to 12 in all")
+    for name, m in media:
+        out += check_medium(m, name)
+        if isinstance(m, dict) and "poster" in m and m["poster"] == p.get("image"):
+            out.append(f"{name}.poster is the card picture: use a frame from the video")
+    return out
+
+
+def listed(media, name, out):
+    """[(name, item)] for a media list, noting in out if it is not a list."""
+    if not isinstance(media, list):
+        out.append(f"{name} must be a list of pictures and videos")
+        return []
+    return [(f"{name}[{i}]", m) for i, m in enumerate(media)]
+
+
+def check_medium(m, name):
+    """Return a list of plain English problems with one picture or video."""
+    if not isinstance(m, dict):
+        return [f"{name} must be an object"]
+    out = [f"{name}.{k} is not part of the template" for k in sorted(set(m) - {"type", "src", "caption", "poster"})]
+    if m.get("type") not in ("image", "video"):
+        out.append(f'{name}.type must be "image" or "video"')
+    if not (text(m.get("caption")) and len(m["caption"]) <= 200):
+        out.append(f"{name}.caption is missing: say what is in it, up to 200 characters")
+    if not https(m.get("src")):
+        out.append(f"{name}.src must be an https link")
+    elif m.get("type") == "video" and not video(m["src"]):
+        out.append(f"{name}.src must be an .mp4 or .webm file, or a YouTube or Vimeo link")
+    if "poster" in m:
+        if m.get("type") != "video" or not video(m.get("src")) or video(m["src"])[0] != "file":
+            out.append(f"{name}.poster only goes with an .mp4 or .webm video")
+        elif not https(m["poster"]):
+            out.append(f"{name}.poster must be an https link")
+    return out
+
+
+def check_showcase(path=None):
+    """Return a list of plain English problems with showcase/projects.json."""
+    path = path or ROOT / "showcase" / "projects.json"
+    try:
+        projects = load(path)
+    except (OSError, ValueError) as e:
+        return [f"cannot be read: {e}"]
+    if not isinstance(projects, list):
+        return ["must be a list of projects"]
+    out, seen = [], set()
+    for i, p in enumerate(projects):
+        name = p.get("id") if isinstance(p, dict) and isinstance(p.get("id"), str) and p["id"] else f"[{i}]"
+        out += [f"{name}: {m}" for m in check_project(p)]
+        if name in seen:
+            out.append(f'id "{name}" is used twice')
+        seen.add(name)
+    return out
 
 
 def check_block(folder, city_id=None):
@@ -194,6 +347,8 @@ def check_all():
     for folder in sorted(p for p in (ROOT / "examples").iterdir() if (p / "block.json").is_file()):
         for m in check_block(folder):
             add(folder, m)
+    for m in check_showcase():
+        add(ROOT / "showcase" / "projects.json", m)
     for base in (CITIES, ROOT / "examples"):
         for f in base.rglob("*"):
             if f.is_file() and (f.suffix.lower() in HEAVY or f.stat().st_size > MAX_FILE):

@@ -55,7 +55,7 @@ Create `cities/<state>/<city>/city.json` by copying a neighbour, set `status` to
 
 ## Adding a project to the showcase
 
-Take it from a "Show your project" issue where the person gave permission. Add `{name, by, say, url, image}` to `showcase/projects.json`.
+Take it from a "Show your project" issue where the person gave permission. Add an entry to `showcase/projects.json` in the shape of `showcase/project.schema.json`: a first-person hook with the main result, background, the story (built, uses, found, next), each part with its own pictures or videos, a repo link, a live link if there is one, a card picture, and any pictures or videos with captions. Use only what the person wrote or what their repo and page say. Then run `python3 kit/os3d.py check`. The fields are explained in [docs/share.mdx](docs/share.mdx).
 
 ## Changing the tools
 
