@@ -13,6 +13,7 @@ SITE = os.environ.get("OPENSTREET3D_SITE", "https://openstreet3d.org").rstrip("/
 CACHE = Path(os.environ.get("OPENSTREET3D_CACHE", Path.home() / ".cache" / "openstreet3d"))
 PLAIN = re.compile(r"[a-z0-9-]+")            # block ids and other names from the site
 FILE = re.compile(r"[a-z0-9-]+(\.[a-z0-9]+)?")  # one part of a cache path, like usgs-1.json
+SCAN = re.compile(r"[A-Za-z0-9_-]+(\.[A-Za-z0-9]+)?")  # one part of a scan file path; frame ids and layer names use capitals and _
 web = requests.Session()
 web.headers["User-Agent"] = "openstreet3d-python/0.1.0"
 
@@ -29,9 +30,10 @@ def get(url, **kw):
     return r
 
 
-def plain(value, what="name"):
-    """A name the site sent back, checked so it is safe to put in a file name: only a-z, 0-9 and dashes."""
-    if not isinstance(value, str) or not PLAIN.fullmatch(value):
+def plain(value, what="name", pattern=PLAIN):
+    """A name the site sent back, checked so it is safe to put in a file name: only a-z, 0-9 and dashes,
+    or whatever one-part pattern is given, such as SCAN."""
+    if not isinstance(value, str) or not pattern.fullmatch(value):
         raise ValueError(f"The site sent a {what} that is not a plain name: {value!r}")
     return value
 
@@ -42,14 +44,37 @@ def inside(path, root):
         raise ValueError(f"{path} would land outside the cache folder {root}")
 
 
+def plain_parts(name, pattern=FILE):
+    """Split a path like "blocks/a-1.bin" into its parts, refusing it unless every part fits the pattern."""
+    parts = name.split("/") if isinstance(name, str) else []
+    if not parts or not all(pattern.fullmatch(p) for p in parts):
+        raise ValueError(f"Not a plain cache file name: {name!r}")
+    return parts
+
+
+def write_new(path, data):
+    """Write bytes, or a list of byte chunks, to path through a new temporary file, then swap it in.
+
+    A half finished file is never left at path, and a link already at path is replaced, never followed."""
+    part = path.with_name(f".{secrets.token_hex(8)}.part")   # short, so a long file name still fits
+    fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o666)   # a new file, never a link
+    try:
+        with os.fdopen(fd, "wb") as out:
+            for chunk in [data] if isinstance(data, (bytes, bytearray, memoryview)) else data:
+                out.write(chunk)
+        os.replace(part, path)
+    except BaseException:
+        part.unlink(missing_ok=True)
+        raise
+    return path
+
+
 def saved(url, name):
     """Download once, then read from disk. A half finished download is never kept.
 
     name is a plain path inside the cache folder, like "blocks/davis-square-123.bin". Anything else is refused,
     and so is a cache entry that is a link, so files stay inside the cache folder."""
-    parts = name.split("/") if isinstance(name, str) else []
-    if not parts or not all(FILE.fullmatch(p) for p in parts):
-        raise ValueError(f"Not a plain cache file name: {name!r}")
+    parts = plain_parts(name)
     root = CACHE.resolve()
     path = root.joinpath(*parts)
     inside(path, root)
@@ -60,16 +85,7 @@ def saved(url, name):
     path.parent.mkdir(parents=True, exist_ok=True)
     data = get(url).content
     inside(path, root)   # look again just before writing, since the download can take a while
-    part = path.with_name(f".{path.name}.{secrets.token_hex(4)}.part")
-    fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o666)   # a new file, never a link
-    try:
-        with os.fdopen(fd, "wb") as out:
-            out.write(data)
-        os.replace(part, path)
-    except BaseException:
-        part.unlink(missing_ok=True)
-        raise
-    return path
+    return write_new(path, data)
 
 
 @lru_cache
