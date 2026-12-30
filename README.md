@@ -53,6 +53,8 @@ Try them on Elm Street in Davis Square, Somerville. Each one is a short file.
 | [Test a robot](https://openstreet3d.org/examples/delivery/) ([code](examples/delivery/index.js)) | Plans a delivery route around obstacles |
 | [Plan road repairs](https://openstreet3d.org/examples/road-repairs/) ([code](examples/road-repairs/index.js)) | Sizes every crack and writes the work order |
 
+**Run one on your own computer:** clone the repo, run `python3 -m http.server 8000` and open one of the [starters](starters/): a walk across the crosswalk, a falling box, sun and shadows, LiDAR colored by height, or a street tree count checked against OpenStreetMap.
+
 More starter code for any US street: [flooding](examples/flood/index.js), [6G antennas](examples/antenna/index.js), [a driving game](examples/drive/index.js), [cross sections](examples/section/index.js), [distances](examples/measure/index.js) and [the shortest one](examples/look/index.js).
 
 ## What is open today
@@ -66,6 +68,7 @@ More starter code for any US street: [flooding](examples/flood/index.js), [6G an
 ```
 data/         the open data, as plain files
 examples/     programs to copy
+starters/     small apps to run on your own computer
 lib/          the browser library, built from model/
 sdk/          the Python package
 docs/         the pages at docs.openstreet3d.org

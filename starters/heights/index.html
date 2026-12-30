@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color LiDAR by height · OpenStreet3D starter</title>
+<style>
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; }
+  main { position: relative; height: 100vh; }
+  canvas { width: 100%; height: 100%; display: block; }
+  .hud { position: absolute; left: 16px; top: 16px; max-width: 340px; padding: 14px; background: #fff; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  output { display: block; margin-bottom: 8px; }
+  .actions:empty { display: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  footer { position: absolute; right: 8px; bottom: 6px; font-size: 12px; background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 6px; }
+</style>
+<main>
+  <canvas tabindex="0"></canvas>
+  <div class="hud"><output>Loading</output><div class="actions"></div></div>
+  <footer>Data: <a href="https://github.com/roadgnar/openstreet3d">OpenStreet3D, built by Cyvl and contributors</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</footer>
+</main>
+<script type="module">
+  // Show any error on the page, so a blank screen never hides a problem.
+  import('./index.js').then(() => { document.body.dataset.ready = 1; }, e => { console.error(e); document.querySelector('output').textContent = e.message; });
+</script>
+</html>

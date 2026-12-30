@@ -2,6 +2,8 @@
 
 **Building an app, game or study on a street?** Read [llms.txt](https://openstreet3d.org/llms.txt) instead. It is shorter and starts from a working example.
 
+**Running a starter app on this computer?** Read [starters/AGENTS.md](starters/AGENTS.md).
+
 This page is for changing the repo itself: adding a block by hand, an example, a city or a fix.
 
 ## Add a block by hand
