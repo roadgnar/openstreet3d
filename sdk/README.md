@@ -50,4 +50,4 @@ The first use downloads LiDAR tiles of about 300 MB each and keeps them in `~/.c
 
 - Streets opened by address come from US Geological Survey flights. Roofs and ground are good. Storefronts, signs and curbs need a street scan.
 - Block names such as `davis-square` are listed by `openstreet3d blocks`.
-- This package is Apache 2.0. The photo tools began as Cyvl's `cyvl-spatial-sdk`. See [NOTICE](NOTICE).
+- This package is Apache 2.0. The photo tools began as Cyvl's `cyvl-spatial-sdk`. See [NOTICE](https://github.com/roadgnar/openstreet3d/blob/main/sdk/NOTICE).
