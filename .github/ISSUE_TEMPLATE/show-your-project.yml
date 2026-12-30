@@ -55,7 +55,7 @@ body:
     validations: { required: true }
   - type: textarea
     id: media
-    attributes: { label: "More pictures and videos", description: "Optional. Drag in pictures or short clips, or paste .mp4 links or YouTube or Vimeo links. Add one line under each saying what it shows" }
+    attributes: { label: "More pictures and videos", description: "Optional. Drag in pictures. For a video, paste a YouTube or Vimeo link, or a link to an .mp4 or .webm file you host. Videos dragged in here cannot be shown. Add one line under each saying what it shows" }
   - type: textarea
     id: missing
     attributes: { label: "What data or tool was missing?", description: "This is how we choose what to release next" }
