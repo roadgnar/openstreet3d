@@ -25,7 +25,7 @@ class DataBackend(Protocol):
         ...
 
     def layer(self, name: str) -> gpd.GeoDataFrame:
-        """A named product layer (signs, pavements, distresses, ...)."""
+        """A named product layer (signs, pavements, rollup, ...)."""
         ...
 
     def layer_names(self) -> list[str]:

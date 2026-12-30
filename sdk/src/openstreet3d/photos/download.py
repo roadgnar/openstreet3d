@@ -16,8 +16,6 @@ SOMERVILLE_PREFIX = "0e9ad4538ce0a1b7876a5bcfd6275a942b2f92472dfa4b85e93f424eb4a
 LAYER_NAMES = [
     "rollup",
     "pavements",
-    "distresses",
-    "distressInspectionCells",
     "signs",
     "sam",
     "aboveGroundAssets",
