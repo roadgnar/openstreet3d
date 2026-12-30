@@ -2,7 +2,7 @@
 
 [![A real street in Somerville as a 3D model](https://openstreet3d.org/assets/share.jpg)](https://openstreet3d.org)
 
-**Open 3D data for real city streets.** LiDAR, street photos, and road conditions found by computer vision. Free to build on, ready for your coding agent. Built by [Cyvl](https://cyvl.com) and contributors.
+**Open 3D data for real city streets.** LiDAR, street photos, and road conditions found by computer vision. Free for research, teaching and personal projects, and ready for your coding agent. Built by [Cyvl](https://cyvl.com) and contributors.
 
 [See the examples](https://openstreet3d.org/examples/) and [read the docs](https://docs.openstreet3d.org/)
 
@@ -74,6 +74,6 @@ showcase/     what people made
 
 ## License
 
-Code is [MIT](LICENSE), and the Python package in `sdk/` is [Apache 2.0](sdk/LICENSE). Our data is [CC BY 4.0](LICENSE-DATA.md): use it for anything, and credit "OpenStreet3D, built by Cyvl and contributors". Federal data is public domain.
+Code is [MIT](LICENSE), and the Python package in `sdk/` is [Apache 2.0](sdk/LICENSE). Our data is [CC BY-NC 4.0](LICENSE-DATA.md): use it for research, teaching and personal projects, and credit "OpenStreet3D, built by Cyvl and contributors". For commercial use, [contact us](https://openstreet3d.org/contact/). Federal data is public domain.
 
 This is an independent project. Listing a city or school here does not mean it takes part in or endorses the project.

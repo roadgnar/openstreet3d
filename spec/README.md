@@ -32,7 +32,7 @@ Everything is in **metres from `origin`**: `[east, north]`, or `[east, north, up
 | `title` | yes | What it is |
 | `url` | yes | Where to get it |
 | `date` | yes | When it was captured or published, `YYYY-MM-DD` |
-| `license` | yes | Its terms, like `CC-BY-4.0`, `ODbL-1.0` or `public-domain` |
+| `license` | yes | Its terms, like `CC-BY-NC-4.0`, `ODbL-1.0` or `public-domain` |
 
 ## Elements
 

@@ -1,6 +1,9 @@
 # Data license
 
-Data in `cities/`, `data/`, `examples/` and `index.json` is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
+Data in `cities/`, `data/`, `examples/` and `index.json` is licensed under the [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0). The [full legal text](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en) is what counts.
+
+- **You can:** use, change and share it for research, teaching and personal projects, with credit.
+- **Ask first:** commercial use needs a separate license from Cyvl. [Contact us](https://openstreet3d.org/contact/).
 
 Credit it as: **OpenStreet3D, built by Cyvl and contributors**, with a link to https://github.com/roadgnar/openstreet3d.
 
