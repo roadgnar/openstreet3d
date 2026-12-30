@@ -15,7 +15,7 @@ Opens a street and draws it. Returns a promise.
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| `at` | `davis-square` | Block name or `"lat,lon"`. Also read from `#at=` or `?at=` in the page address, or `data-at` on the canvas. `#at=` is not sent to the page's server. The address is read once, when the street opens: to follow a new `#at=`, reload on `hashchange`. For a `"lat,lon"`, the points and colors still come from USGS, on Amazon S3 and imagery.nationalmap.gov, which see the spot |
+| `at` | `davis-square` | Block name or `"lat,lon"`. Also read from `#at=` or `?at=` in the page address, or `data-at` on the canvas. The address can only name a block or `lat,lon`: anything else in it is skipped, and a full link works only when your code passes it as `at`. `#at=` is not sent to the page's server. The address is read once, when the street opens: to follow a new `#at=`, reload on `hashchange`. For a `"lat,lon"`, the points and colors still come from USGS, on Amazon S3 and imagery.nationalmap.gov, which see the spot |
 | `radius` | `80` | Metres to load around coordinates |
 | `max` | 1.5 million | Most points to draw. 600,000 on phones |
 | `spin` | `false` | Turn slowly |
