@@ -13,6 +13,8 @@ SITE = os.environ.get("OPENSTREET3D_SITE", "https://openstreet3d.org").rstrip("/
 CACHE = Path(os.environ.get("OPENSTREET3D_CACHE", Path.home() / ".cache" / "openstreet3d"))
 PLAIN = re.compile(r"[a-z0-9-]+")            # block ids and other names from the site
 FILE = re.compile(r"[a-z0-9-]+(\.[a-z0-9]+)?")  # one part of a cache path, like usgs-1.json
+UMASK = os.umask(0o22)
+os.umask(UMASK)
 web = requests.Session()
 web.headers["User-Agent"] = "openstreet3d-python/0.1.0"
 
@@ -59,12 +61,11 @@ def saved(url, name):
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
     data = get(url).content
-    inside(path, root)   # again, in case a folder changed during the download
     fd, part = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".part")
     try:
         with os.fdopen(fd, "wb") as out:
             out.write(data)
-        os.chmod(part, 0o644)   # readable by others, like a normal download
+        os.chmod(part, 0o666 & ~UMASK)   # the same permissions a normal download gets
         os.replace(part, path)
     except BaseException:
         Path(part).unlink(missing_ok=True)
