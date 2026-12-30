@@ -27,6 +27,6 @@ curl "https://openstreet3d.org/v1/find.json?q=416+Broadway+Nashville+TN"
 
 Pass `at` straight to `openStreet`, or to `os3d.open` in Python. Python also takes the address itself.
 
-Use a street number, street, city and state. Place names like "Times Square" do not work. `supported` says if the city is on the [map](https://openstreet3d.org/#cities).
+Use a street number, street, city and state. Place names like "Times Square" do not work. Coordinates work too, latitude first: `?q=36.16079,-86.77789`. `supported` says if the city is on the [map](https://openstreet3d.org/#cities).
 
 The address goes to the US Census Bureau. OpenStreet3D keeps the street, city, state and a location rounded to about 1 km, to learn which places to add next. It does not keep the house number or who asked.

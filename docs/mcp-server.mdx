@@ -40,6 +40,13 @@ Other agents ask for a server address. Use `https://openstreet3d.org/mcp` and pi
 
 Every tool only reads. `get_layer` returns up to 200 items at a time. For a whole layer, download the file from the [API](/api-cities).
 
+With a location, `get_layer` looks within `radius` metres of it. Leave the radius out or send 0 for 200 metres. The most is 100,000.
+
+## Limits
+
+- Send at most 20 requests in one batch, and at most 5 tool calls. A bigger batch gets HTTP 400 and none of it runs.
+- A request id must be text, a number or null.
+
 ## Things to ask
 
 - "Which cities in Texas are supported?"

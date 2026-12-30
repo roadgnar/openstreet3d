@@ -1,21 +1,31 @@
 ---
 title: "Errors and limits"
 sidebarTitle: "Errors and limits"
-description: "Address search errors come back as JSON and say what to do next."
+description: "API errors come back as JSON and say what to do next."
 icon: triangle-alert
 ---
 
 ```json
-{ "error": { "code": "not_found", "message": "No match. Use a street number, a street, a city and a state." } }
+{ "error": { "code": "not_found", "message": "No match. Use a street number, a street, a city and a state, or coordinates like 36.16079,-86.77789" } }
 ```
 
 | Status | Code | What to do |
 | --- | --- | --- |
-| 400 | `missing_address` | Add `?q=` and an address |
+| 400 | `missing_address` | Add `?q=` and an address of at least 5 characters |
+| 400 | `address_too_long` | Use 100 characters or fewer |
+| 400 | `bad_coordinates` | Put latitude first and keep any minus sign. Coordinates must be in the US. If they look swapped, the message gives them the right way round |
 | 404 | `not_found` | Check the spelling, or use coordinates |
 | 502 | `search_down` | The Census search is not answering. Wait a minute |
 
-Data files that do not exist return a normal 404 page. Check `blocks.json` or a city's file for the right address.
+City files answer the same way when there is no file at that address:
+
+| Status | Code | What to do |
+| --- | --- | --- |
+| 404 | `no_file` | That layer is not a file yet, or the city has nothing by that name. Get its items from the [MCP server](/mcp-server) with `get_layer`, or check the city's `.json` file for its layers |
+| 404 | `no_layers` | The city has no layer by that name, or no data layers at all. Cities with layers have a `layers` link in `cities.json`. Streets in any US city still open in 3D |
+| 503 | `try_again` | The data is not answering. Wait a minute |
+
+Other data files that do not exist return a normal 404 page. Check `blocks.json` or a city's file for the right address.
 
 ## Limits
 
