@@ -83,3 +83,12 @@ def test_open_street_reads_a_plain_block(cache, monkeypatch):
     monkeypatch.setattr(api, "get", lambda url, **kw: Answer(bytes(range(22))))
     s = street.open_street("elm-street")
     assert len(s) == 2 and (cache / "blocks" / "elm-street-2.bin").is_file()
+
+
+def test_write_new_replaces_a_link_without_writing_through_it(tmp_path):
+    outside = tmp_path / "outside.bin"
+    outside.write_bytes(b"keep")
+    (tmp_path / "a.bin").symlink_to(outside)
+    api.write_new(tmp_path / "a.bin", [b"da", b"ta"])
+    assert not (tmp_path / "a.bin").is_symlink() and (tmp_path / "a.bin").read_bytes() == b"data"
+    assert outside.read_bytes() == b"keep" and sorted(p.name for p in tmp_path.iterdir()) == ["a.bin", "outside.bin"]

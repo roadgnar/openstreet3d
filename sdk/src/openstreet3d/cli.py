@@ -2,6 +2,7 @@
 
 import argparse
 import functools
+import html
 import http.server
 import json
 import sys
@@ -53,12 +54,13 @@ def main(argv=None):
 
 
 def do_start(a):
+    api.plain(a.example, "example name")
     all_examples = {e["id"]: e for e in api.get(f"{api.SITE}/examples/examples.json").json()}
     if a.example not in all_examples:
         raise LookupError(f"No example is called {a.example}. Try one of: {', '.join(all_examples)}")
     e = all_examples[a.example]
     block, lat, lon = api.place(a.at)
-    at = block["id"] if block else f"{lat:.6f},{lon:.6f}"
+    at = api.plain(block["id"], "block id") if block else f"{lat:.6f},{lon:.6f}"
     if not e["any"] and at != "davis-square":
         raise LookupError(f'"{e["name"]}" needs data from a street scan. Only davis-square has it today.')
     to = Path(a.to or a.example)
@@ -67,7 +69,7 @@ def do_start(a):
     code = api.get(f"{api.SITE}/examples/{a.example}/index.js").text
     to.mkdir(parents=True, exist_ok=True)
     (to / "index.js").write_text(code)
-    (to / "index.html").write_text(PAGE.format(name=e["name"], at=at))
+    (to / "index.html").write_text(PAGE.format(name=html.escape(str(e["name"])), at=html.escape(at)))
     print(f"Made {to}/index.html and {to}/index.js")
     if a.no_open:
         return 0
