@@ -2,6 +2,8 @@
 
 Opens the LiDAR scan of Davis Square, Somerville, and colors every point by how high it is above the ground: blue on the ground, then green, yellow, and red at 15 metres and up. Click two points to measure between them.
 
+![Davis Square LiDAR colored by height, with a measurement between two points](../pictures/heights.jpg)
+
 ## Run it
 
 From the top of the repo:

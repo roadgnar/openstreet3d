@@ -2,6 +2,8 @@
 
 A person walks down the sidewalk of Elm Street in Somerville, waits at the curb, crosses at the painted crosswalk and walks on. It uses the full 3D model of the street.
 
+![A person crossing Elm Street at the crosswalk](../pictures/walk.jpg)
+
 ## Run it
 
 From the top of the repo:

@@ -8,7 +8,7 @@ const { THREE, scene, block } = street, ground = street.grid(), { xyz, kind } = 
 // 1. From OpenStreetMap: buildings, mapped trees and roads around the block. One request, no key.
 say.textContent = 'Asking OpenStreetMap for trees, buildings and roads';
 const [w, s] = block.toLonLat(-R, -R), [e, n] = block.toLonLat(R, R), box = `${s},${w},${n},${e}`;
-const osm = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: new URLSearchParams({ data: `[out:json][timeout:25];(way[building](${box});node[natural=tree](${box});way[highway~"^(primary|secondary|tertiary|residential|unclassified|service|busway)$"](${box}););out geom;` }) })
+const osm = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', signal: AbortSignal.timeout(30000), body: new URLSearchParams({ data: `[out:json][timeout:25];(way[building](${box});node[natural=tree](${box});way[highway~"^(primary|secondary|tertiary|residential|unclassified|service|busway)$"](${box}););out geom;` }) })
   .then(r => r.ok ? r.json() : null).then(j => j?.remark ? null : j).catch(() => null);   // a remark means it ran out of time
 const local = p => block.toLocal(p.lon, p.lat), els = osm?.elements ?? [];
 const buildings = els.filter(x => x.tags?.building).map(x => x.geometry.map(local)), roads = els.filter(x => x.tags?.highway).map(x => x.geometry.map(local));
@@ -31,8 +31,8 @@ const crown = Uint8Array.from(high, (v, c) => v >= 8 && low[c] < v * .25 && !nea
 // Smooth the crown heights a little, then each tree is the highest spot of a crown at least 8 square metres big.
 const count = (c, r, test) => { let k = 0; const i = c % N, j = Math.floor(c / N); for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (i + a >= 0 && i + a < N && j + b >= 0 && j + b < N && test((j + b) * N + i + a)) k++; return k; };
 const smooth = Float32Array.from(top, (v, c) => crown[c] ? (v * 2 + [1, -1, N, -N].reduce((t, d) => t + (crown[c + d] ? top[c + d] : 0), 0)) / 6 : 0);
-const trees = [];
-for (let c = 0; c < N * N; c++) if (crown[c] && smooth[c] > 4 && count(c, 2, q => crown[q]) >= 8 && !near(c, 2, q => q !== c && (smooth[q] > smooth[c] || smooth[q] === smooth[c] && q < c))) trees.push([...centre(c), top[c]]);
+const PEAK = 2, trees = [];                                                     // metres: no higher crown spot this close
+for (let c = 0; c < N * N; c++) if (crown[c] && smooth[c] > 4 && count(c, 2, q => crown[q]) >= 8 && !near(c, PEAK, q => q !== c && (smooth[q] > smooth[c] || smooth[q] === smooth[c] && q < c))) trees.push([...centre(c), top[c]]);
 
 // 3. Street trees are near a road. Then see which of them are on the map.
 const toLine = ([x, y], [a, b], [c, d]) => { const l = (c - a) ** 2 + (d - b) ** 2, t = l ? Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / l)) : 0; return Math.hypot(x - a - t * (c - a), y - b - t * (d - b)); };

@@ -2,6 +2,8 @@
 
 Click Elm Street to drop a cardboard box from 5 metres. It falls, tumbles, bounces and settles on the real ground. Drop one on the edge of a curb and it lands tilted.
 
+![Three boxes dropped on Elm Street, two tilted on the curb](../pictures/drop-box.jpg)
+
 ## Run it
 
 From the top of the repo:

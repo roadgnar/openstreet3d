@@ -2,6 +2,8 @@
 
 Pick a day and drag the time slider. It works out where the sun is over Somerville, casts shadows from the buildings and trees onto the street, and says how much of the sidewalk is in the sun.
 
+![Building shadows across Elm Street at 5:30 pm in June](../pictures/shadows.jpg)
+
 ## Run it
 
 From the top of the repo:
