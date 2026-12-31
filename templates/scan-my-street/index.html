@@ -1,34 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scan my street: OpenStreet3D</title>
-<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'><g fill='none' stroke-width='4.5' stroke-linecap='square'><path d='M16 18.5V5.5' stroke='%231f6bff'/><path d='M16 18.5 5.2 25' stroke='%230aa37f'/><path d='M16 18.5 26.8 25' stroke='%23f0392b'/></g></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg style=%22color-scheme:light dark%22 xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 role=%22img%22 aria-label=%22OpenStreet3D%22%3E%3Cdefs%3E%3ClinearGradient id=%22m5z%22 gradientUnits=%22userSpaceOnUse%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-32%22%3E%3Cstop offset=%220%22 style=%22stop-color:light-dark(%2305060a,%23ffffff)%22/%3E%3Cstop offset=%220.24%22 style=%22stop-color:light-dark(%230b1fa8,%23c9f6ff)%22/%3E%3Cstop offset=%220.56%22 style=%22stop-color:light-dark(%231557ff,%232cc4ff)%22/%3E%3Cstop offset=%221%22 style=%22stop-color:light-dark(%232cc4ff,%231557ff)%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22m5x%22 gradientUnits=%22userSpaceOnUse%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-32%22%3E%3Cstop offset=%220%22 style=%22stop-color:light-dark(%2305060a,%23ffffff)%22/%3E%3Cstop offset=%220.24%22 style=%22stop-color:light-dark(%237a0a14,%23fff0a6)%22/%3E%3Cstop offset=%220.56%22 style=%22stop-color:light-dark(%23ea2c1a,%23ffa321)%22/%3E%3Cstop offset=%221%22 style=%22stop-color:light-dark(%23ffa321,%23ea2c1a)%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22m5y%22 gradientUnits=%22userSpaceOnUse%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-32%22%3E%3Cstop offset=%220%22 style=%22stop-color:light-dark(%2305060a,%23ffffff)%22/%3E%3Cstop offset=%220.24%22 style=%22stop-color:light-dark(%2304492f,%23e9ffc4)%22/%3E%3Cstop offset=%220.56%22 style=%22stop-color:light-dark(%2306985a,%237fe65c)%22/%3E%3Cstop offset=%221%22 style=%22stop-color:light-dark(%237fe65c,%2306985a)%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath transform=%22translate(32 37) rotate(0)%22 d=%22M0 .4L7 -4.04V-32H-7V-4.04Z%22 fill=%22url(%23m5z)%22/%3E%3Cpath transform=%22translate(32 37) rotate(120)%22 d=%22M0 .4L7 -4.04V-32H-7V-4.04Z%22 fill=%22url(%23m5x)%22/%3E%3Cpath transform=%22translate(32 37) rotate(240)%22 d=%22M0 .4L7 -4.04V-32H-7V-4.04Z%22 fill=%22url(%23m5y)%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{ "imports": { "three": "https://openstreet3d.org/lib/vendor/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }</script>
-<body class="dark">
+<body>
 <canvas tabindex="0" aria-label="Your street, scanned in 3D"></canvas>
-<header class="top"><a class="logo" href="https://openstreet3d.org"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="4.5" stroke-linecap="square"><path d="M16 18.5V5.5" stroke="#1f6bff"/><path d="M16 18.5 5.2 25" stroke="#0aa37f"/><path d="M16 18.5 26.8 25" stroke="#f0392b"/></g></svg>OpenStreet3D</a><span class="name">Scan my street</span></header>
+<header class="top"><a class="logo" href="https://openstreet3d.org"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" data-lit="" aria-hidden="true"><defs><linearGradient id="m1z" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-30"><stop offset="0" style="stop-color:#ffffff"/><stop offset="0.24" style="stop-color:#c9f6ff"/><stop offset="0.56" style="stop-color:#2cc4ff"/><stop offset="1" style="stop-color:#1557ff"/></linearGradient><linearGradient id="m1x" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-30"><stop offset="0" style="stop-color:#ffffff"/><stop offset="0.24" style="stop-color:#fff0a6"/><stop offset="0.56" style="stop-color:#ffa321"/><stop offset="1" style="stop-color:#ea2c1a"/></linearGradient><linearGradient id="m1y" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-30"><stop offset="0" style="stop-color:#ffffff"/><stop offset="0.24" style="stop-color:#e9ffc4"/><stop offset="0.56" style="stop-color:#7fe65c"/><stop offset="1" style="stop-color:#06985a"/></linearGradient><clipPath id="m1c"><path d="M26 33.54L26 7L38 7L38 33.54L60.98 46.8L54.98 57.2L32 43.93L9.02 57.2L3.02 46.8Z"/></clipPath><radialGradient id="m1i" data-lamp="in" gradientUnits="userSpaceOnUse" cx="12" cy="14" r="36"><stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.35" stop-color="#fff1dc" stop-opacity="0.6"/><stop offset="0.7" stop-color="#ffd3a6" stop-opacity="0.24"/><stop offset="1" stop-color="#ffd3a6" stop-opacity="0"/></radialGradient><radialGradient id="m1o" data-lamp="out" gradientUnits="userSpaceOnUse" cx="52" cy="54" r="36"><stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/><stop offset="0.4" stop-color="#cbeeff" stop-opacity="0.42"/><stop offset="0.75" stop-color="#8fc0ff" stop-opacity="0.2"/><stop offset="1" stop-color="#8fc0ff" stop-opacity="0"/></radialGradient><filter id="m1s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.65"/></filter><filter id="m1w" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.7"/></filter></defs><path transform="translate(32 37) rotate(0)" d="M0 .4L6 -3.46V-30H-6V-3.46Z" fill="url(#m1z)"/><path transform="translate(32 37) rotate(120)" d="M0 .4L6 -3.46V-30H-6V-3.46Z" fill="url(#m1x)"/><path transform="translate(32 37) rotate(240)" d="M0 .4L6 -3.46V-30H-6V-3.46Z" fill="url(#m1y)"/><g clip-path="url(#m1c)" fill="none" stroke-linejoin="round"><path d="M26 33.54L26 7L38 7L38 33.54L60.98 46.8L54.98 57.2L32 43.93L9.02 57.2L3.02 46.8Z" stroke="#fff" stroke-opacity=".2" stroke-width="4" filter="url(#m1w)"/><g filter="url(#m1s)" stroke-width="2"><path d="M26 33.54L26 7L38 7L38 33.54L60.98 46.8L54.98 57.2L32 43.93L9.02 57.2L3.02 46.8Z" stroke="url(#m1o)"/><path d="M26 33.54L26 7L38 7L38 33.54L60.98 46.8L54.98 57.2L32 43.93L9.02 57.2L3.02 46.8Z" stroke="url(#m1i)"/></g></g></svg>OpenStreet3D</a><span class="name">Scan my street</span></header>
 <div class="title"><small>Scanning</small><h1></h1><p></p></div>
-<div class="hud">
-  <h2>Watch a real street get laser-scanned, then step inside it.</h2>
-  <ol class="steps"><li class="on"><button type="button" class="how">How it's captured</button></li><li>Watch the scan</li><li>Step inside</li></ol>
+<div class="hud lit">
+  <h2>Watch a real street get laser-scanned, then step inside its 360 photo.</h2>
+  <ol class="steps"><li class="on">Watch the scan</li><li>Step inside</li></ol>
   <div class="spots" aria-label="Spots with real street photos"></div>
-  <output>Loading the places with street photos</output>
-  <div class="go"><button class="replay" type="button">Replay the scan</button><button class="link" type="button">Copy link</button></div>
+  <output>Loading</output>
+  <div class="go"><button class="btn small replay" type="button">Replay the scan</button><button class="btn clear small link" type="button">Copy link</button></div>
 </div>
-<div class="credit">LiDAR: US Geological Survey 3DEP. Photos: <a href="https://openstreet3d.org">OpenStreet3D</a>, built by Cyvl and contributors. CC BY-NC 4.0</div>
-<section class="film" hidden aria-label="How a street becomes 3D: a short film">
-  <canvas aria-hidden="true"></canvas>
-  <div class="film-load"><small>How a street becomes 3D</small><i></i></div>
-  <div class="film-cap" aria-live="polite"><small></small><h2></h2><p></p></div>
-  <div class="film-end"><small>Elm Street, Somerville, Massachusetts</small><h1>Every street, in&nbsp;3D.</h1><p>Laser points and 360° photos, made into streets you can open in your browser.</p>
-    <div><button class="film-pick" type="button">Pick a spot</button><button class="film-again" type="button">Watch again</button></div></div>
-  <button class="film-skip" type="button">Skip<kbd>Esc</kbd></button>
-  <div class="film-line"><i></i></div>
-  <div class="film-credit">Street LiDAR and the 3D model of Elm Street: <a href="https://openstreet3d.org">OpenStreet3D</a>. CC BY-NC 4.0</div>
-</section>
+<div class="credit">LiDAR and photos: <a href="https://openstreet3d.org">OpenStreet3D</a>, built by Cyvl and contributors, CC BY-NC 4.0</div>
 <script>const oops = m => { document.querySelector('output').textContent = m; }; addEventListener('error', e => oops(e.message)); addEventListener('unhandledrejection', e => oops(e.reason?.message ?? String(e.reason)));</script>
+<script src="ramps.js"></script>
 <script type="module" src="main.js"></script>
 </body>
 </html>

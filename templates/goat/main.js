@@ -44,7 +44,7 @@ function livery() {
       g.fillStyle = color; g.beginPath(); for (let x = X0; x <= X1 + .01; x += .1) g.lineTo(X(x), Y(rise(x) + hi)); for (let x = X1; x >= X0 - .01; x -= .1) g.lineTo(X(x), Y(rise(x) + lo)); g.fill(); };
     sweep(-.13, -.08, PAINT.accent); sweep(-.06, -.035, PAINT.pin); sweep(-.035, .12, PAINT.swoosh); sweep(.12, .145, PAINT.pin);
     // Lettering and a roundel, squeezed to the canvas's own scale so they come out round and upright on the boat.
-    const text = (str, x, y, size, fill, stroke, lw = 0) => { g.save(); g.translate(X(x), Y(y)); g.scale(PX / PY, 1); g.font = `900 ${size * PY}px Inter, "Arial Black", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const text = (str, x, y, size, fill, stroke, lw = 0) => { g.save(); g.translate(X(x), Y(y)); g.scale(PX / PY, 1); g.font = `700 ${size * PY}px "Instrument Sans", "Arial Black", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
       if ('letterSpacing' in g) g.letterSpacing = `${size * PY * .06}px`; if (lw) { g.lineJoin = 'round'; g.lineWidth = lw * PY; g.strokeStyle = stroke; g.strokeText(str, 0, 0); } g.fillStyle = fill; g.fillText(str, 0, 0); g.restore(); };
     text('PARADE', -.9, 1.3, .34, PAINT.letters, PAINT.outline, .07);
     const round = (x, y, r, color) => { g.fillStyle = color; g.beginPath(); g.ellipse(X(x), Y(y), r * PX, r * PY, 0, 0, 7); g.fill(); };
@@ -156,7 +156,7 @@ function duckBoat() {
   const awning = picture(1024, 256, (g, w, h) => { g.fillStyle = '#fbfaf5'; g.fillRect(0, 0, w, h); g.fillStyle = PAINT.swoosh; for (let i = 1; i < 11; i += 2) g.fillRect(0, i * h / 11, w, h / 11); g.fillStyle = PAINT.accent; g.fillRect(0, 0, w, 7); g.fillRect(0, h - 7, w, 7); for (let i = 0; i < 24; i++) { g.fillStyle = `rgba(90,80,60,${rand() * .05})`; g.fillRect(rand() * w, rand() * h, 20 + rand() * 120, 2 + rand() * 6); } });
   add(new THREE.BoxGeometry(lenRoof, .07, 2.76), [white, white, new THREE.MeshStandardMaterial({ map: awning, roughness: .55 }), white, white, white], midRoof, ROOF - .03, 0); add(new THREE.PlaneGeometry(lenRoof, 2.74).rotateX(Math.PI / 2), mat(0xffffff, { map: awning, emissive: 0xffffff, emissiveMap: awning, emissiveIntensity: .32, roughness: .9 }), midRoof, ROOF - .067, 0);   // the sun glowing through the striped canopy for (let x = -5.2; x < front; x += .9) add(new THREE.BoxGeometry(.04, .03, 2.76), mat(0xe4e6e4), x, ROOF + .02, 0);
   for (const s of [-1, 1]) add(new THREE.PlaneGeometry(lenRoof, .24).rotateY(s > 0 ? 0 : Math.PI), fasc, midRoof, ROOF - .14, s * 1.385);
-  const sign = new THREE.MeshStandardMaterial({ map: picture(1024, 96, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = PAINT.accent; g.fillRect(0, 0, w, 10); g.fillRect(0, h - 10, w, 10); g.font = '900 64px Inter, "Arial Black", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = PAINT.outline; g.fillText('★  PARADE  ★', w / 2, h / 2 + 3); }), roughness: .5 });
+  const sign = new THREE.MeshStandardMaterial({ map: picture(1024, 96, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = PAINT.accent; g.fillRect(0, 0, w, 10); g.fillRect(0, h - 10, w, 10); g.font = '700 64px "Instrument Sans", "Arial Black", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = PAINT.outline; g.fillText('★  PARADE  ★', w / 2, h / 2 + 3); }), roughness: .5 });
   add(new THREE.PlaneGeometry(2.76, .26).rotateY(Math.PI / 2), sign, front + .3, ROOF - .14, 0); add(new THREE.PlaneGeometry(2.76, .26).rotateY(-Math.PI / 2), white, front + .29, ROOF - .14, 0); add(new THREE.PlaneGeometry(2.76, .26).rotateY(-Math.PI / 2), fasc, -5.35, ROOF - .14, 0);
   const posts = [-5.2, -3.95, -2.4, -.85, .7], curtain = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .3, transparent: true, opacity: .55 });
   for (const s of [-1, 1]) {
@@ -325,11 +325,11 @@ function dress(kind, { tone, shirt, trim = 0xffffff, style = 0, number = 0, slee
 // whatever they hold up (a phone, a foam finger, a sign). Colors are per point, and the words on signs come from one small picture.
 const SIGNS = ['GOAT!', 'G.O.A.T.', '#1 FAN', 'LEGEND', 'THANK YOU!', 'WOW!!', 'MVP', 'HONK!'];
 const SIGN_COLORS = [['#ffffff', '#0c2340'], ['#c8102e', '#ffffff'], ['#0c2340', '#ffffff'], ['#ffd23f', '#0c2340']];
-await document.fonts.load('900 64px Inter').catch(() => {});   // the lettering on the boat and the signs uses the page's font
+await document.fonts.load('700 64px "Instrument Sans"').catch(() => {});   // the lettering on the boat and the signs uses the page's font
 const atlas = picture(1024, 1024, (g, w, h) => {
   g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
   [...SIGNS, '#1'].forEach((text, i) => { const x = (i % 4) * 256, y = (i / 4 | 0) * 128, [bg, fg] = SIGN_COLORS[i % SIGN_COLORS.length]; g.fillStyle = bg; g.fillRect(x + 4, y + 4, 248, 120);
-    g.strokeStyle = fg; g.lineWidth = 5; g.strokeRect(x + 12, y + 12, 232, 104); g.fillStyle = fg; g.font = `900 ${text.length > 7 ? 40 : 58}px Inter, "Arial Black", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x + 128, y + 68); });
+    g.strokeStyle = fg; g.lineWidth = 5; g.strokeRect(x + 12, y + 12, 232, 104); g.fillStyle = fg; g.font = `700 ${text.length > 7 ? 40 : 58}px "Instrument Sans", "Arial Black", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x + 128, y + 68); });
 });
 const tile = i => [(i % 4) / 4 + .004, 1 - ((i / 4 | 0) + 1) / 8 + .004, (i % 4 + 1) / 4 - .004, 1 - (i / 4 | 0) / 8 - .004];   // [u0, v0, u1, v1]
 const kitMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: atlas, roughness: .68, side: THREE.DoubleSide });
@@ -536,27 +536,30 @@ const bubbles = Array.from({ length: 3 }, () => { const b = document.createEleme
 const spot = new THREE.Vector3(), lookAt = camera.lookAt.bind(camera), eye = new THREE.Vector3(), aim = new THREE.Vector3();
 camera.lookAt = () => { camera.position.copy(eye); lookAt(aim); };   // the viewer keeps its own camera between the buildings: take it over, as the site's showcases do
 
-// Fly above the parade with the arrow keys (or W A S D), E and Q or Page Up and Page Down for height, drag to look.
-// RIDE THE BOAT puts you on the deck: W A S D or the arrows walk, drag looks around, and on a phone a stick in the corner walks.
-const keys = new Set(), EYE = 1.65, FOV = [camera.fov, 66];   // eye height above the deck, in metres; a wider view on deck, like your own eyes
-let onBoat = false, yaw = 0, pitch = -.85, drag = null, shown = 0, touched = false, stroll = 0;   // until someone flies, the camera glides above the boat
-const GO = { arrowup: 1, w: 1, arrowdown: -1, s: -1 }, TURN = { arrowleft: -1, a: -1, arrowright: 1, d: 1 }, RISE = { e: 1, pageup: 1, q: -1, pagedown: -1 };
+// Two ways to watch. WALK THE STREET: you're a fan at the curb, at eye height. W A S D or the arrows walk, drag looks around,
+// and you can't walk through buildings, other fans or the boat. RIDE THE BOAT puts you on the deck: the same keys walk the deck as it rolls.
+// On a phone, a stick in the corner walks and a drag looks.
+const keys = new Set(), EYE = 1.65;   // eye height, in metres
+let onBoat = false, yaw = Math.PI - .25, pitch = -.02, drag = null, shown = 0, stroll = 0;   // you start at the curb, looking back up the street at the boat coming
+const GO = { arrowup: 1, w: 1, arrowdown: -1, s: -1 }, TURN = { arrowleft: -1, a: -1, arrowright: 1, d: 1 };
 const on = { x: 0, z: 0 }, joy = [0, 0];   // where you stand on the deck (the boat's own x and z), and the phone stick
-eye.set(FROM - 2, 30, 0); aim.set(FROM + 24, 0, 0);   // start high over the start of the route, looking down at about 50 degrees
+const me = { x: FROM + 36, z: 0 }; me.z = (street.curb(me.x, -1) ?? -6) + .6;   // where you stand on the street: just off the curb, in front of the crowd
+camera.fov = 66; camera.updateProjectionMatrix();   // a wide view, like your own eyes
 const ride = document.querySelector('.ride'), count = document.querySelector('.bug b'), hint = document.querySelector('.hint'), stick = document.querySelector('.stick');
 const coarse = matchMedia('(pointer: coarse)').matches; let hintTimer;
 const tell = text => { hint.textContent = text; hint.classList.remove('gone'); clearTimeout(hintTimer); hintTimer = setTimeout(() => hint.classList.add('gone'), 6000); };
+const walkHint = () => tell(coarse ? 'Stick to walk · drag to look' : 'WASD to walk · drag to look');
 function board(now) {
-  onBoat = now; ride.setAttribute('aria-pressed', now); ride.textContent = now ? 'Fly above' : 'Ride the boat'; document.body.classList.toggle('deck', now); camera.fov = FOV[now ? 1 : 0]; camera.updateProjectionMatrix();
-  if (now) { on.x = walk.x0 + .4; on.z = 0; yaw = 0; pitch = -.08; tell(coarse ? 'Stick to walk · drag to look' : 'WASD to walk · drag to look'); }   // at the back of the deck, looking forward over the riders
-  else { eye.set(boat.position.x - 16, 24, boat.position.z); yaw = 0; pitch = -.85; tell(coarse ? 'Drag to look' : '↑↓←→ to fly'); }
+  onBoat = now; ride.setAttribute('aria-pressed', now); ride.textContent = now ? 'Walk the street' : 'Ride the boat'; walkHint();
+  if (now) { on.x = walk.x0 + .4; on.z = 0; yaw = 0; pitch = -.08; }   // at the back of the deck, looking forward over the riders
+  else { me.x = boat.position.x + 7; me.z = (street.curb(me.x, -1) ?? -6) + .6; yaw = Math.PI - .25; pitch = -.02; }   // off the boat, to the curb just ahead of it
 }
 ride.onclick = () => board(!onBoat);
-addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (GO[k] || TURN[k] || RISE[k] || k === 'shift') { keys.add(k); touched = true; e.preventDefault(); } });
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (GO[k] || TURN[k] || k === 'shift') { keys.add(k); e.preventDefault(); } });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
 const canvas = document.querySelector('canvas');
-canvas.addEventListener('pointerdown', e => { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; touched = true; }); addEventListener('pointerup', e => { if (drag?.id === e.pointerId) drag = null; });
-addEventListener('pointermove', e => { if (drag?.id !== e.pointerId) return; yaw += (e.clientX - drag.x) * .004; pitch = THREE.MathUtils.clamp(pitch - (e.clientY - drag.y) * .004, -1.5, 1.2); drag.x = e.clientX; drag.y = e.clientY; });
+canvas.addEventListener('pointerdown', e => { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; }); addEventListener('pointerup', e => { if (drag?.id === e.pointerId) drag = null; });
+addEventListener('pointermove', e => { if (drag?.id !== e.pointerId) return; yaw += (e.clientX - drag.x) * .004; pitch = THREE.MathUtils.clamp(pitch - (e.clientY - drag.y) * .004, -1.3, 1.2); drag.x = e.clientX; drag.y = e.clientY; });
 // The stick: push the knob and you walk that way, relative to where you look.
 const knob = stick.querySelector('i'), move = e => { const r = stick.getBoundingClientRect(), R = r.width / 2, dx = e.clientX - r.left - R, dy = e.clientY - r.top - R, l = Math.min(1, Math.hypot(dx, dy) / R) / (Math.hypot(dx, dy) / R || 1);
   joy[0] = dx / R * l; joy[1] = dy / R * l; knob.style.transform = `translate(${joy[0] * R * .6}px, ${joy[1] * R * .6}px)`; };
@@ -571,6 +574,16 @@ function step(dx, dz) {
     on.x = THREE.MathUtils.clamp(on.x, walk.x0, walk.x1); on.z = THREE.MathUtils.clamp(on.z, -walk.half, walk.half);
     for (const [a, b, c, d] of walk.blocks) { const R = .22; if (on.x > a - R && on.x < b + R && on.z > c - R && on.z < d + R) { const out = [a - R - on.x, b + R - on.x, c - R - on.z, d + R - on.z], i = out.reduce((best, v, j) => Math.abs(v) < Math.abs(out[best]) ? j : best, 0); if (i < 2) on.x += out[i]; else on.z += out[i]; } }
     for (const { p, r } of around) { const ox = on.x - p.position.x, oz = on.z - p.position.z, l = Math.hypot(ox, oz); if (l < r) { const f = l ? r / l : 1; on.x = p.position.x + (l ? ox * f : -r); on.z = p.position.z + oz * f; } }
+  }
+}
+// Walking the street: stay between the buildings and inside the model, step round the other fans, and get out of the boat's way.
+function walkStreet(dx, dz) {
+  me.x = THREE.MathUtils.clamp(me.x + dx, FROM - 20, TO + 10); me.z += dz;
+  for (let k = 0; k < 3; k++) {
+    const lo = street.wall(me.x, -1), hi = street.wall(me.x, 1); me.z = THREE.MathUtils.clamp(me.z, (lo ?? -9) + .35, (hi ?? 9) - .35);
+    for (const f of fans) { const ox = me.x - f.position.x; if (Math.abs(ox) > .6) continue; const oz = me.z - f.position.z, l = Math.hypot(ox, oz), r = .4; if (l < r) { const g = l ? r / l : 1; me.x = f.position.x + (l ? ox * g : r); me.z = f.position.z + oz * g; } }
+    const bx = me.x - boat.position.x, bz = me.z - boat.position.z;   // the boat's footprint, plus a little room: it nudges you aside as it passes
+    if (bx > walk.x0 - .6 && bx < 4.6 && Math.abs(bz) < 1.75) me.z = boat.position.z + (bz < 0 ? -1.75 : 1.75);
   }
 }
 const deckEye = new THREE.Vector3(), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -604,23 +617,19 @@ street.onFrame(dt => {
     if (!q.fan) continue; spot.copy(q.fan.position).setY(q.fan.position.y + 2.1).project(camera);
     q.b.style.opacity = q.until > t && spot.z < 1 ? 1 : 0; q.b.style.transform = `translate(-50%, -100%) translate(${Math.min(innerWidth - 130, Math.max(130, (spot.x + 1) / 2 * innerWidth))}px, ${(1 - spot.y) / 2 * innerHeight}px)`;
   }
-  // The camera: walking on the deck as the boat rolls along, or flying where the keys take it.
+  // The camera: your eyes, walking the street or the deck as the boat rolls along.
   const look = new THREE.Vector3(Math.cos(yaw) * Math.cos(pitch), Math.sin(pitch), Math.sin(yaw) * Math.cos(pitch));
+  let ahead = -joy[1], side = joy[0]; for (const k of keys) { ahead += GO[k] ?? 0; side += TURN[k] ?? 0; }
+  const l = Math.hypot(ahead, side), pace = (keys.has('shift') ? 2.6 : 1.4) * dt / Math.max(1, l), fx = Math.cos(yaw), fz = Math.sin(yaw);   // right is (-sin, cos) of where you look
+  const sx = (ahead * fx - side * fz) * pace, sz = (ahead * fz + side * fx) * pace; if (l > .05) stroll += dt * 9;
   if (onBoat) {
-    let ahead = -joy[1], side = joy[0]; for (const k of keys) { ahead += GO[k] ?? 0; side += TURN[k] ?? 0; }
-    const l = Math.hypot(ahead, side), pace = (keys.has('shift') ? 2.6 : 1.4) * dt / Math.max(1, l), fx = Math.cos(yaw), fz = Math.sin(yaw);   // right is (-sin, cos) of where you look
-    if (l > .05) { step((ahead * fx - side * fz) * pace, (ahead * fz + side * fx) * pace); stroll += dt * 9; }
-    eye.copy(boat.localToWorld(deckEye.set(on.x, FLOOR + EYE + Math.sin(stroll) * .025, on.z))); aim.copy(eye).add(look);
+    if (l > .05) step(sx, sz);
+    eye.copy(boat.localToWorld(deckEye.set(on.x, FLOOR + EYE + Math.sin(stroll) * .025, on.z)));
+  } else {
+    walkStreet(sx, sz);
+    eye.set(me.x, street.height(me.x, me.z) + EYE + Math.sin(stroll) * .03, me.z);
   }
-  else if (!touched) { eye.lerp(new THREE.Vector3(x - 20, boat.position.y + 24, z), Math.min(1, dt * 1.5)); aim.copy(eye).add(look); }
-  else {
-    const fast = keys.has('shift') ? 3 : 1, flat = new THREE.Vector3(look.x, 0, look.z).normalize(); let go = 0, rise = 0;
-    for (const k of keys) { go += GO[k] ?? 0; yaw += (TURN[k] ?? 0) * 1.4 * dt; rise += RISE[k] ?? 0; }
-    eye.addScaledVector(flat, go * 14 * fast * dt).y += rise * 8 * fast * dt;
-    eye.x = THREE.MathUtils.clamp(eye.x, -86, 44); eye.y = THREE.MathUtils.clamp(eye.y, street.height(eye.x, eye.z) + 1.2, 80);           // inside the model, above the ground
-    eye.z = THREE.MathUtils.clamp(eye.z, eye.y < 12 ? -6.5 : -40, eye.y < 12 ? 6.5 : 40);                                                  // low down, stay between the buildings
-    aim.copy(eye).add(look);
-  }
+  aim.copy(eye).add(look);
   street.follow(x, boat.position.y, z);   // keeps the moving shadows under the boat
   const cheering = fans.filter(f => f.position.x < x + 9).length; shown += (cheering - shown) * Math.min(1, dt * 4); count.textContent = Math.round(shown);   // fans the boat has reached
 });

@@ -22,15 +22,15 @@
    "id": "scan-my-street",
    "name": "Scan my street",
    "type": "fused",
-   "say": "Opens with a 40-second film of how a street becomes 3D: a car with a roof sensor lasers Elm Street in Somerville into points, its 360 photos color them, and the points mold into the finished 3D street. Then watch any spot with street photos get laser-scanned and step inside its real 360 photo.",
-   "change": "main.js: SPOTS, LIDAR, RADIUS, REVEAL, FILM and TRUE_COLOR. film.js: BEATS and CAPTIONS",
-   "extra": ["film.js"]
+   "say": "Watch a real street get laser-scanned point by point, then the camera drops to the street and its real 360 photo dissolves in. Six spots around Cambridge, Massachusetts, each on a real photo.",
+   "change": "main.js: SPOTS, LIDAR, RADIUS, REVEAL and TRUE_COLOR",
+   "extra": ["ramps.js"]
   },
   {
    "id": "drone",
    "name": "Drone",
    "type": "pointcloud",
-   "say": "Fly a detailed quadcopter over a real street, or any US address. Press C for the gimbal camera; come down low in Cambridge and the real 360 street photo fades in.",
+   "say": "Fly a detailed quadcopter over a real street, or any US address. Our street-scan LiDAR where there is a scan, federal aerial LiDAR everywhere else.",
    "change": "main.js: START, SPOTS, SPEED, CLIMB and START_HEIGHT"
   },
   {

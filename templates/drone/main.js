@@ -1,23 +1,17 @@
-// Fly a drone over any US address, on real LiDAR in real color. Press C to see through its camera.
+// Fly a drone over a real street, on real LiDAR in real color.
 import * as THREE from 'three';   // the same three.js the library runs on, through the import map in index.html
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { openStreet, atFromAddress } from 'https://openstreet3d.org/lib/openstreet3d.js';
 
-// CHANGE THIS: where to start, and how the drone handles. Or type any US address in the box.
-// SPOTS are quick jumps. Cambridge has 360 street photos: fly low and slow there with C on and the real photo appears.
+// CHANGE THIS: where to start, and how the drone handles. A link with ?at=lat,lon starts anywhere in the US.
+// SPOTS are quick jumps: Harvard Square is part of Cyvl's Cambridge street scan.
 // START is a block from https://openstreet3d.org/v1/blocks.json: Davis Square is Cyvl's own street scan, in true color.
 const START = 'davis-square', SPOTS = [['Davis Square', 'davis-square'], ['Harvard Square', '42.37335,-71.11895']], SPEED = 12, CLIMB = 4, START_HEIGHT = 14, SUN = [-.55, -.45, .7];   // metres, metres a second; SUN points at the sun
 
-const say = document.querySelector('output'), cam = document.querySelector('.cam');
-document.querySelector('.how').insertAdjacentHTML('afterend', `<nav class="spots">${SPOTS.map(([n, at]) => `<button data-at="${at}">${n}</button>`).join('')}</nav><form><input name="q" placeholder="Fly somewhere else: type a US address" aria-label="Address"></form>`);
+const say = document.querySelector('output');
+document.querySelector('.how').insertAdjacentHTML('afterend', `<nav class="spots">${SPOTS.map(([n, at]) => `<button class="btn clear small" type="button" data-at="${at}">${n}</button>`).join('')}</nav>`);
 document.querySelectorAll('.spots button').forEach(b => b.onclick = () => { location.hash = `at=${b.dataset.at}`; location.reload(); });
-document.querySelector('form').onsubmit = async e => {
-  e.preventDefault(); say.textContent = `Finding ${e.target.q.value}`;
-  const found = await fetch(`https://openstreet3d.org/v1/find.json?q=${encodeURIComponent(e.target.q.value)}`).then(r => r.json());
-  if (!found.results?.length) return say.textContent = 'Could not find that. Try a street address with the city and state.';
-  location.hash = `at=${found.results[0].at}`; location.reload();   // an address opens federal aerial LiDAR there
-};
 
 const street = await openStreet(document.querySelector('canvas'), { at: atFromAddress(location) ?? START, lidar: 'scan', controls: false, fov: 55, size: .55, onProgress: p => { say.textContent = `Loading the LiDAR, ${Math.round(p * 100)}%`; } });
 const { scene, camera, renderer, points, sky } = street, grid = street.grid(), sun = new THREE.Vector3(...SUN).normalize();
@@ -74,30 +68,8 @@ const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasic
   alphaMap: new THREE.CanvasTexture((() => { const c = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }), g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#fff'); r.addColorStop(1, '#000'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c; })()) }));
 scene.add(shadow);
 
-// The real street photo. In the camera view, low and slow, it asks for the nearest 360 photo and fades it in around the camera.
-const API = 'https://openstreet3d.org/v1', PHOTO_HEIGHT = 8, PHOTO_RANGE = 25;   // metres above the ground, and how far away a photo may be
-const sphere = new THREE.Mesh(new THREE.SphereGeometry(60, 96, 48), new THREE.MeshBasicMaterial({ side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false }));
-sphere.scale.x = -1; sphere.rotation.order = 'ZXY'; sphere.renderOrder = 999; sphere.visible = false; scene.add(sphere);
-const tag = cam.querySelector('.photo'), photo = { asked: 0, at: new THREE.Vector3(1e9, 0, 0), id: null, loading: false, near: false, look: 0, tilt: 0 };
-async function nearestPhoto(x, y) {
-  const [lon, lat] = street.block.toLonLat(x, y); photo.asked = performance.now(); photo.at.set(x, y, 0);
-  const hit = (await fetch(`${API}/photos?at=${lat.toFixed(6)},${lon.toFixed(6)}&camera=360&limit=1`).then(r => r.json()).catch(() => ({}))).photos?.[0];
-  if (!hit || hit.meters_away > PHOTO_RANGE) { photo.near = false; tag.textContent = 'No street photo here'; tag.className = 'photo none'; return; }
-  photo.near = true; if (hit.id === photo.id || photo.loading) return; photo.loading = true;
-  const res = await fetch(hit.files.full), size = +res.headers.get('content-length') || 6e6, parts = []; let got = 0;   // about 6 MB: show how far along it is
-  for (const reader = res.body.getReader(); ;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; tag.textContent = `Loading street photo, ${Math.min(99, Math.round(got / size * 100))}%`; tag.className = 'photo'; }
-  const img = await createImageBitmap(new Blob(parts), { resizeWidth: Math.min(8192, renderer.capabilities.maxTextureSize), imageOrientation: 'flipY' }), t = new THREE.Texture(img); t.flipY = false; t.needsUpdate = true;
-  sphere.material.map?.dispose(); sphere.material.map = t; sphere.material.needsUpdate = true; sphere.rotation.set(Math.PI / 2, 0, Math.PI / 2 - hit.heading * Math.PI / 180 + Math.PI);   // the photo's middle faces its heading
-  photo.id = hit.id; photo.loading = false; photo.look = 0; photo.tilt = 0;
-  tag.textContent = `REAL PHOTO · ${new Date(hit.taken).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} · ${Math.round(hit.meters_away)} m`;
-}
-// Drag to look around inside the photo.
-let drag = null; addEventListener('pointerdown', e => { if (e.target.tagName === 'CANVAS') drag = [e.clientX, e.clientY]; }); addEventListener('pointerup', () => { drag = null; });
-addEventListener('pointermove', e => { if (!drag) return; photo.look += (e.clientX - drag[0]) * .004; photo.tilt = THREE.MathUtils.clamp(photo.tilt - (e.clientY - drag[1]) * .004, -1.2, 1.2); drag = [e.clientX, e.clientY]; });
-
-const keys = new Set(); let idle = 0, view = 'chase', rec = 0;
-addEventListener('keydown', e => { if (e.target.matches?.('input')) return; keys.add(e.key.toLowerCase()); if (e.key.toLowerCase() !== 'c') idle = 0; if (e.key.startsWith('Arrow') || e.key === ' ') e.preventDefault();
-  if (e.key.toLowerCase() === 'c') { view = view === 'chase' ? 'gimbal' : 'chase'; cam.hidden = view !== 'gimbal'; document.body.classList.toggle('gimbal', view === 'gimbal'); drone.visible = view === 'chase'; rec = 0; if (view === 'chase') sphere.material.opacity = 0, sphere.visible = false; } });
+const keys = new Set(); let idle = 0;
+addEventListener('keydown', e => { keys.add(e.key.toLowerCase()); idle = 0; if (e.key.startsWith('Arrow') || e.key === ' ') e.preventDefault(); });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
 const held = (...k) => k.some(n => keys.has(n)) ? 1 : 0;
 
@@ -106,7 +78,7 @@ const pos = new THREE.Vector3(0, 0, grid.height(0, 0) + START_HEIGHT), vel = new
 let heading = Math.PI / 2, turn = 0, pitch = 0, roll = 0;
 street.onFrame((dt, t) => {
   if (!dt) return;
-  idle += dt; const auto = idle > 4 && view === 'chase';   // nobody flying: it circles the block by itself
+  idle += dt; const auto = idle > 4;   // nobody flying: it circles the block by itself
   const go = auto ? .45 : held('w', 'arrowup') - held('s', 'arrowdown'), steer = auto ? .35 : held('a', 'arrowleft') - held('d', 'arrowright'), lift = auto ? (START_HEIGHT + 6 - (pos.z - grid.height(0, 0))) * .3 : held('e', ' ') - held('q', 'shift');
   turn += (steer * 1.1 - turn) * Math.min(1, dt * 3); heading += turn * dt;
   const ahead = new THREE.Vector3(Math.cos(heading), Math.sin(heading), 0), want = ahead.clone().multiplyScalar(go * SPEED).setZ(THREE.MathUtils.clamp(lift, -1, 1) * CLIMB);
@@ -118,18 +90,8 @@ street.onFrame((dt, t) => {
   drone.position.copy(pos).setZ(pos.z + Math.sin(t * 1.9) * .03); drone.rotation.set(roll, pitch, heading, 'ZYX');
   rotors.forEach(r => { r.spin.rotation.z += dt * r.dir * (70 + vel.length() * 3); });
   const ground = grid.height(pos.x, pos.y), up = pos.z - ground; shadow.position.set(pos.x, pos.y, ground + .08); shadow.scale.setScalar(1.6 + up * .04); shadow.material.opacity = THREE.MathUtils.clamp(.55 - up * .012, .12, .55);
-  if (view === 'chase') {   // trail behind and a little above, swinging wide in turns
-    eye.lerp(pos.clone().addScaledVector(ahead, -3.6).addScaledVector(side, -turn * 1.5).setZ(pos.z + 2), Math.min(1, dt * 5)); look.lerp(pos.clone().addScaledVector(ahead, 8).setZ(pos.z - 2.5), Math.min(1, dt * 4));
-    camera.position.copy(eye); camera.up.set(0, 0, 1); camera.lookAt(look); camera.fov = 55;
-  } else {                  // through the gimbal camera: steady and level, tipped 12 degrees down
-    const low = up <= PHOTO_HEIGHT && vel.length() < 1.5, k = sphere.material.opacity, a = heading + photo.look * k;
-    if (low && !photo.loading && performance.now() - photo.asked > 1500 && photo.at.distanceTo(pos.clone().setZ(0)) > 5) nearestPhoto(pos.x, pos.y);   // at most one look-up per 1.5 s or 5 m
-    sphere.material.opacity = THREE.MathUtils.clamp(k + (low && photo.near && photo.id && !photo.loading ? dt : -dt * 2), 0, 1); sphere.visible = sphere.material.opacity > 0; sphere.position.copy(camera.position);
-    if (!low) { tag.textContent = up > PHOTO_HEIGHT ? `Fly below ${Math.round(PHOTO_HEIGHT * 3.28)} ft and stop to see the real street photo` : ''; tag.className = 'photo hint'; photo.at.set(1e9, 0, 0); }
-    head.getWorldPosition(camera.position); camera.up.set(0, 0, 1); camera.lookAt(camera.position.clone().add(new THREE.Vector3(Math.cos(a), Math.sin(a), Math.tan(-.21 + photo.tilt * k)))); camera.fov = 72;
-    rec += dt; cam.querySelector('b').textContent = `${String(rec / 60 | 0).padStart(2, '0')}:${String(rec % 60 | 0).padStart(2, '0')}`;
-    cam.querySelector('.read').textContent = `ALT ${(up * 3.28).toFixed(0)} ft   SPD ${(vel.length() * 2.237).toFixed(0)} mph   HDG ${String(Math.round(((450 - heading * 180 / Math.PI) % 360 + 360) % 360)).padStart(3, '0')}°`;
-  }
-  camera.updateProjectionMatrix();
+  // The camera trails behind and a little above, swinging wide in turns.
+  eye.lerp(pos.clone().addScaledVector(ahead, -3.6).addScaledVector(side, -turn * 1.5).setZ(pos.z + 2), Math.min(1, dt * 5)); look.lerp(pos.clone().addScaledVector(ahead, 8).setZ(pos.z - 2.5), Math.min(1, dt * 4));
+  camera.position.copy(eye); camera.up.set(0, 0, 1); camera.lookAt(look);
   say.textContent = `${(up * 3.28).toFixed(0)} ft up, ${(vel.length() * 2.237).toFixed(0)} mph${up * 3.28 > 400 ? ': over the 400 ft limit for real drones' : ''}${auto ? '. Autopilot: press a key to fly' : ''}.`;
 });
