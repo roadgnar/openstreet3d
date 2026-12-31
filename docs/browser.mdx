@@ -16,14 +16,23 @@ Opens a street and draws it. Returns a promise.
 | Option | Default | What it does |
 | --- | --- | --- |
 | `at` | `davis-square` | Block name or `"lat,lon"`. Also read from `#at=` or `?at=` in the page address, or `data-at` on the canvas. The address can only name a block or `lat,lon`: anything else in it is skipped, and a full link works only when your code passes it as `at`. `#at=` is not sent to the page's server. The address is read once, when the street opens: to follow a new `#at=`, reload on `hashchange`. For a `"lat,lon"`, the points and colors still come from USGS, on Amazon S3 and imagery.nationalmap.gov, which see the spot |
-| `radius` | `80` | Metres to load around coordinates |
+| `radius` | `80` | Metres to load around coordinates. Bigger takes longer: try up to about 200 |
 | `lidar` | `aerial` | For a `"lat,lon"`: `scan` streams street LiDAR from our own scans where a tile there is ready (storefronts, curbs and signs seen from the street), and shows aerial LiDAR elsewhere, with a note in the console. Only the parts of each tile inside `radius` are downloaded, finer near the spot. Tiles with no color are shaded by laser intensity, and `block.info.source` says so |
 | `potree` | | A Potree 2.0 folder of your own to read instead (`metadata.json`, `hierarchy.bin` and `octree.bin`, BROTLI encoding, in UTM). Implies `lidar: 'scan'` |
 | `max` | 1.5 million | Most points to draw. 2.5 million with `lidar: 'scan'`, and 600,000 on phones |
+| `block` | | A block you already loaded with `loadBlock`, so it is not downloaded twice |
+| `distance` | 1.75 times the radius | How far the camera starts from the middle, in metres |
+| `pitch` | `0.42` | How far the camera looks down, in radians. 0 is level, 1.54 is straight down |
+| `yaw` | `-0.9` | Which way the camera faces, in radians. 0 looks north, and a larger number turns it to the west (counter-clockwise from above). Aerial views raise `pitch` and `distance` until no roof blocks the street |
+| `target` | `2` | Height in metres of the spot the camera looks at |
+| `fov` | `42` | Camera field of view, in degrees, top to bottom |
+| `shift` | | `[x, y]`, a fraction of the canvas, to move the street off centre, say to leave room for a panel |
 | `spin` | `false` | Turn slowly |
-| `distance` `pitch` `yaw` | | Where the camera starts |
+| `controls` | `true` | Drag and zoom. `"turn"` allows turning only, with no zoom or pan. `false` turns them off |
 | `ceiling` | none | Hide anything above this height, in metres. Handy for seeing under trees |
-| `controls` | `true` | Drag and zoom |
+| `size` | `1` | Point size, as a multiple |
+| `solid` | `true` | Draw a surface under the points so streets read as streets |
+| `reveal` | `false` | Rise the street up from the ground as it opens |
 | `onProgress` | | Called with 0 to 1 while loading |
 
 What you get back:
@@ -31,6 +40,11 @@ What you get back:
 | Name | What it does |
 | --- | --- |
 | `scene` `camera` `renderer` `THREE` | The three.js parts. Add anything you like |
+| `controls` | The three.js OrbitControls |
+| `points` `surface` `sky` | The points, the surface under them and the sky, as three.js objects |
+| `pick(event)` | The spot on the street under a pointer event, or `null` |
+| `place(distance, pitch, yaw)` | Moves the camera, with the same meaning as the options |
+| `original` | The points' first colors, which `paint` goes back to |
 | `block` | The points. See below |
 | `grid(cell)` | The ground as a grid. See below |
 | `onClick(f)` | Runs `f(spot)` with the clicked spot, in metres |

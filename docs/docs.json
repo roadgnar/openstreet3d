@@ -97,6 +97,7 @@
               "api-blocks",
               "api-cities",
               "api-find",
+              "api-photos",
               "api-errors"
             ]
           },

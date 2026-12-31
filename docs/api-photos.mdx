@@ -1,0 +1,56 @@
+---
+title: "Photos and LiDAR"
+sidebarTitle: "Photos and LiDAR"
+description: "Street photos and LiDAR tiles from our own scans, near any place they cover."
+icon: camera
+---
+
+```sh
+curl "https://openstreet3d.org/v1/scans.json"
+curl "https://openstreet3d.org/v1/photos?at=42.3625,-71.0862&limit=5"
+curl "https://openstreet3d.org/v1/lidar?at=42.3625,-71.0862"
+```
+
+Start from [find.json](/api-find): a result with `scans` is covered, and its `at` goes straight into `?at=`. [`/v1/index.json`](https://openstreet3d.org/v1/index.json) lists every parameter and field too.
+
+## /v1/scans.json
+
+Every scan that is live: `id`, `city`, `state`, `captured` (first and last day), `photos` and `lidar_tiles` (how many), `epsg`, `bounds` (`[west, south, east, north]`), `license`, `credit` and `files`.
+
+## /v1/photos
+
+| Parameter | Default | What it does |
+| --- | --- | --- |
+| `at` | required | `latitude,longitude` |
+| `radius` | `50` | Metres around `at`, up to 500 |
+| `limit` | `20` | Photos to return, nearest first, 1 to 200 |
+| `camera` | all | `front`, `rear` or `360` |
+| `along` | | The way the street runs, in degrees clockwise from north (90 is east-west). Keeps photos taken driving along it either way, within 30 degrees, out of the nearest 200. On a main street, this leaves out the side streets |
+
+The answer has `found` (within the radius), `returned`, a `note` when there are none, `photos` and `lenses`. `/v1/photos/{id}` gives one photo.
+
+| Field | What it is |
+| --- | --- |
+| `id` | Scan, drive, camera and frame, like `ma/cambridge/2026-10/3/360-8449` |
+| `scan` `camera` `taken` | Which scan, which camera, and when, in UTC |
+| `lat` `lon` `meters_away` | Where it was taken, and how far from `at` |
+| `heading` | The way the car drove, in degrees clockwise from true north. Front photos face it, rear photos face the other way, and the middle column of a 360 photo faces it |
+| `position` `rotation` | The exact camera pose, in the scan's own metres (`epsg`). `null` when only the heading is known |
+| `lens` | A key into `lenses`, or `null` when we do not have the lens |
+| `files` | Links by size: `4k`, `1080`, `small` or `full`. Each scan has some of these |
+| `lidar` | The LiDAR tiles the photo is in |
+
+360 photos are equirectangular: the full circle left to right, straight up to straight down top to bottom. Cambridge's are 7680 by 3840, about 6 MB each.
+
+To pick photos of one street yourself, take a larger `radius` and `limit`, then keep those whose `heading` is within about 30 degrees of the street's direction, or of the opposite one.
+
+## /v1/lidar
+
+| Parameter | Default | What it does |
+| --- | --- | --- |
+| `at` | required | `latitude,longitude` |
+| `radius` | `0` | Metres around `at`, up to 500. 0 gives only the tiles that cover it |
+
+Each of up to 50 `tiles` has `scan`, `id`, `epsg`, `points`, `bytes`, `sha256`, `file`, `meters_away` and `bounds`. Files are LAZ, often over 200 MB, so check `bytes` first. A file that ends in `.copc.laz` can also be read in pieces over the web. The browser library does not load these tiles yet.
+
+The data is CC BY-NC 4.0. Credit "OpenStreet3D, built by Cyvl and contributors".
