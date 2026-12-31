@@ -55,3 +55,16 @@ body.dark { background: #02050b; color: #fff; }
 .title p { margin: 0; font-size: 16px; color: rgba(223, 233, 245, .75); font-variant-numeric: tabular-nums; }
 canvas.rec { left: 50%; width: auto; aspect-ratio: 9 / 16; transform: translateX(-50%); }
 @media (max-width: 640px) { .title { left: 16px; top: 74px; } }
+.hud h2 { font-size: 19px; line-height: 1.25; margin-bottom: 10px; }
+.steps { display: flex; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; counter-reset: s; }
+.steps li { flex: 1; counter-increment: s; padding: 7px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: rgba(223, 233, 245, .5); background: rgba(120, 200, 255, .06); transition: .4s; }
+.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; font-size: 11px; background: rgba(255, 255, 255, .12); }
+.steps li.on { color: #fff; background: rgba(0, 170, 255, .28); box-shadow: inset 0 0 0 1px rgba(127, 227, 255, .6); } .steps li.on::before { background: #00c2ff; color: #031220; }
+.steps li.done { color: #9fdcff; } .steps li.done::before { content: "✓"; background: rgba(0, 194, 255, .35); }
+.spots { display: block; max-height: 150px; overflow-y: auto; margin-top: 0; }
+.spots .city { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; } .spots .city b { width: 100%; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(223, 233, 245, .55); }
+.spots button { height: 32px; font-size: 13px; padding: 0 12px; } .spots button.on { background: rgba(0, 170, 255, .4); color: #fff; }
+[data-step="1"] .spots, [data-step="3"] .spots { animation: pick 1.6s ease-in-out infinite; border-radius: 12px; }
+@keyframes pick { 50% { box-shadow: 0 0 0 3px rgba(0, 194, 255, .35); } }
+.go { align-items: center; } .go .hint { display: none; flex-basis: 100%; order: 1; margin: -2px 0 2px 4px; color: #9fdcff; font-size: 13px; }
+[data-step="3"] .go .record { flex-basis: 100%; height: 50px; font-size: 17px; order: 0; } [data-step="3"] .go .hint { display: block; } .go .replay, .go .link { order: 2; }

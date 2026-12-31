@@ -22,15 +22,15 @@
    "id": "scan-my-street",
    "name": "Scan my street",
    "type": "fused",
-   "say": "Pick a street and watch it get scanned: LiDAR falls into place, the camera dives to the street and the real 360 photo dissolves in. Record it as a 9:16 video to post.",
+   "say": "Pick a spot with real street photos and watch it get laser-scanned: the points fall into place, the camera dives to the street and the 360 photo dissolves in. Record it as a 9:16 video to post.",
    "change": "main.js: SPOTS, LIDAR, RADIUS, REVEAL and TRUE_COLOR"
   },
   {
    "id": "drone",
    "name": "Drone",
    "type": "pointcloud",
-   "say": "Fly a detailed quadcopter over a real street in true color, under a hazy sky, or type any US address and fly there. Press C for the gimbal camera view.",
-   "change": "main.js: START, SPEED, CLIMB and START_HEIGHT"
+   "say": "Fly a detailed quadcopter over a real street, or any US address. Press C for the gimbal camera; come down low in Cambridge and the real 360 street photo fades in.",
+   "change": "main.js: START, SPOTS, SPEED, CLIMB and START_HEIGHT"
   },
   {
    "id": "goat",

@@ -18,12 +18,10 @@ Open http://localhost:8000. No build step. `npx serve` works too, and so does `n
 
 ## What it does
 
-1. **Pick a spot.** Tap Harvard, Kendall or Central Square, or type any US address. The address goes through `https://openstreet3d.org/v1/find.json`, which says whether Cyvl has street photos there.
-2. **Watch the reveal** (about 8 seconds). It starts high over a dark scene, a scan line sweeps across and the points drop into place, glowing in a color for their height. The camera dives to the street and the nearest 360 photo dissolves in, then slowly pans. A readout shows the place, the point count and the scan date.
+1. **Pick a spot.** Only places with real street photos are offered. The list comes from the live scans at `https://openstreet3d.org/v1/scans.json`, grouped by city: Cambridge today (Harvard, Kendall, Central, Inman and Porter Squares, and MIT on Mass Ave). A new city shows up on its own when its scan goes live, with one spot at its middle until you add named ones to `SPOTS`.
+2. **Watch the reveal** (about 8 seconds). It starts high over a dark scene, a scan line sweeps across and the points drop into place, glowing in a color for their height. The camera dives to the street and the nearest 360 photo dissolves in, then slowly pans. Captions say what's happening: "Laser scan: 565,608 points", "Diving to street level", "Real street photo, Oct 2026". A strip of three steps (pick a spot, watch the scan, share the video) lights up as it goes.
 3. **Record it.** "Record 9:16 video" replays the reveal and saves it as a vertical video (MP4 where the browser can, WebM otherwise) with the place name and "openstreet3d.org" on it. On a phone it opens the share sheet.
-4. **Share the link.** "Copy link" copies the page address with `?at=lat,lon`, so the link opens on the same street. Nothing is uploaded.
-
-Where there are no street photos yet, it plays the LiDAR reveal and ends in a slow orbit.
+4. **Share the link.** "Copy link" copies the page address with `?at=lat,lon`, so the link opens on the same spot. A link to anywhere else opens the nearest spot in the list and says so. Nothing is uploaded.
 
 `LIDAR` picks where the points come from. Today that is federal aerial LiDAR (USGS 3DEP), which has roofs and trees but not storefronts. When Cyvl's street LiDAR streams to pages, point `LIDAR` at it and nothing else changes. The points are colored by height, not by their measured color, so LiDAR without color looks just as good. Set `TRUE_COLOR = true` to let them settle into their measured color where the LiDAR has one.
 

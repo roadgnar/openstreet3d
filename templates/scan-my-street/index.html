@@ -11,11 +11,11 @@
 <header class="top"><a class="logo" href="https://openstreet3d.org"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="4.5" stroke-linecap="square"><path d="M16 18.5V5.5" stroke="#1f6bff"/><path d="M16 18.5 5.2 25" stroke="#0aa37f"/><path d="M16 18.5 26.8 25" stroke="#f0392b"/></g></svg>OpenStreet3D</a><span class="name">Scan my street</span></header>
 <div class="title"><small>Scanning</small><h1></h1><p></p></div>
 <div class="hud">
-  <h2>Scan my street</h2>
-  <form><input name="q" placeholder="Type a US address" aria-label="Address" autocomplete="street-address"></form>
-  <div class="spots"></div>
-  <output>Loading</output>
-  <div class="go"><button class="replay" type="button">Replay</button><button class="record" type="button">Record 9:16 video</button><button class="link" type="button">Copy link</button></div>
+  <h2>Watch a real street get laser-scanned, then step inside it.</h2>
+  <ol class="steps"><li class="on">Pick a spot</li><li>Watch the scan</li><li>Share the video</li></ol>
+  <div class="spots" aria-label="Spots with real street photos"></div>
+  <output>Loading the places with street photos</output>
+  <div class="go"><button class="record" type="button">Record a 9:16 video</button><small class="hint">Saves an MP4 you can post.</small><button class="replay" type="button">Replay</button><button class="link" type="button">Copy link</button></div>
 </div>
 <div class="credit">LiDAR: US Geological Survey 3DEP. Photos: <a href="https://openstreet3d.org">OpenStreet3D</a>, built by Cyvl and contributors. CC BY-NC 4.0</div>
 <script>const oops = m => { document.querySelector('output').textContent = m; }; addEventListener('error', e => oops(e.message)); addEventListener('unhandledrejection', e => oops(e.reason?.message ?? String(e.reason)));</script>

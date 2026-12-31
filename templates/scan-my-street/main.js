@@ -6,8 +6,10 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { loadBlock } from 'https://openstreet3d.org/lib/openstreet3d.js';
 
-// CHANGE THIS: the spots to offer, where the LiDAR comes from, how wide a circle to scan (metres) and how long the reveal takes (seconds).
-const SPOTS = [['Harvard Square', 42.37335, -71.11895], ['Kendall Square', 42.36255, -71.0864], ['Central Square', 42.3653, -71.1037]];
+// CHANGE THIS: named spots, where the LiDAR comes from, how wide a circle to scan (metres) and how long the reveal takes (seconds).
+// Only places with real street photos are offered: the list comes from the live scans at /v1/scans.json. A spot here shows up under
+// its city when it falls inside a live scan; a city with no named spot gets one at the middle of its scan.
+const SPOTS = [['Harvard Square', 42.37335, -71.11895], ['Kendall Square', 42.36255, -71.0864], ['Central Square', 42.3653, -71.1037], ['Inman Square', 42.3736, -71.1003], ['MIT on Mass Ave', 42.35935, -71.09379], ['Porter Square', 42.38852, -71.11891]];
 const LIDAR = (lat, lon) => `${lat},${lon}`;   // federal aerial LiDAR, colored from aerial photos. When Cyvl's scan LiDAR streams to pages, point this at it
 const TRUE_COLOR = false;                      // true: points settle into their measured color, when the LiDAR has one. Cyvl's scan LiDAR has none yet
 const RADIUS = 120, REVEAL = 8, LAND = 12;     // LAND: how high above the street the dive ends, in metres. The photo is drawn around the camera, so it looks right from there
@@ -51,10 +53,10 @@ let spot = null, t0 = 0, recording = null, ticket = 0;
 const ease = x => (x = Math.min(1, Math.max(0, x)), x * x * (3 - 2 * x)), orbit = (yaw, dist, pitch, at = new THREE.Vector3()) => new THREE.Vector3(Math.cos(yaw), Math.sin(yaw), 0).multiplyScalar(dist * Math.cos(pitch)).add(at).setZ(at.z + dist * Math.sin(pitch));
 
 async function go(name, lat, lon) {
-  const me = ++ticket; history.replaceState(null, '', `?at=${lat.toFixed(5)},${lon.toFixed(5)}&name=${encodeURIComponent(name)}`); spot = null;
+  const me = ++ticket; document.querySelectorAll('.spots button').forEach(b => b.classList.toggle('on', b.textContent === name)); step(2); history.replaceState(null, '', `?at=${lat.toFixed(5)},${lon.toFixed(5)}&name=${encodeURIComponent(name)}`); spot = null;
   $('.title h1').textContent = name; $('.title p').textContent = `${lat.toFixed(5)}° N, ${Math.abs(lon).toFixed(5)}° W`; $('.title small').textContent = 'Downloading LiDAR'; t0 = performance.now() / 1000; u.sweep.value = 0;
   const shots = fetch(`${API}/photos?at=${lat},${lon}&radius=${RADIUS}&limit=200&camera=360`).then(r => r.json()).catch(() => ({}));
-  const block = await loadBlock(LIDAR(lat, lon), { radius: RADIUS, onProgress: p => { say.textContent = `Downloading the LiDAR, ${Math.round(p * 100)}%`; } });
+  const block = await loadBlock(LIDAR(lat, lon), { radius: RADIUS, onProgress: p => { say.textContent = `${note}Downloading the LiDAR, ${Math.round(p * 100)}%`; } });
   if (me !== ticket) return;
   const g = points.geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(block.xyz, 3)).setAttribute('tint', new THREE.BufferAttribute(block.rgb, 3, true));
   if (TRUE_COLOR) block.color.then(() => { g.attributes.tint.needsUpdate = true; });
@@ -70,7 +72,10 @@ async function go(name, lat, lon) {
   }
   if (me === ticket) start();
 }
-function start() { t0 = performance.now() / 1000; say.textContent = spot.hero ? 'Scanning. Then down to the street, into the real photo.' : 'Scanning. No street photos here yet, so this is the LiDAR alone.'; }
+let note = '';   // said once, before the next reveal
+function start() { t0 = performance.now() / 1000; step(2); say.textContent = note + (spot.hero ? 'A laser scan from the air builds the block point by point. Then the camera drops to the street, into a real 360 photo.' : 'No street photo right here, so this is the laser scan alone.'); note = ''; }
+// The three steps along the top of the panel: the one you're on lights up.
+function step(n) { document.querySelectorAll('.steps li').forEach((li, i) => { li.className = i + 1 < n ? 'done' : i + 1 === n ? 'on' : ''; }); document.body.dataset.step = n; }
 
 // The shot, second by second: a high orbit while the scan sweeps, a dive to the street, then the photo dissolves in and the camera pans.
 function shoot(t) {
@@ -101,7 +106,11 @@ renderer.setAnimationLoop(ms => {
   photo.position.copy(camera.position); photo.material.uniforms.dissolve.value = s.dissolve;   // the photo is a sky around the camera, so it looks right from anywhere
   photo.visible = s.dissolve > 0; u.fade.value = 1 - ease((s.dissolve - .6) / .4); bloom.strength = (.8 - .4 * u.settle.value) * (1 - s.dissolve);
   trail.material.opacity = (.55 + .45 * Math.sin(t * 4)) * u.settle.value * (1 - s.dissolve); sheet.position.set(.8, .6, 0).multiplyScalar((u.sweep.value * 2.8 - 1.4) * RADIUS).setZ(40);
-  if (spot) { $('.title small').textContent = u.settle.value < 1 ? `Scanning ${Math.round(spot.count * Math.min(1, u.sweep.value)).toLocaleString()} points` : `${(spot.count / 1e6).toFixed(1)}M points, ${isNaN(new Date(spot.when)) ? 'aerial LiDAR' : 'scanned ' + new Date(spot.when).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`; }
+  if (spot) {   // a caption for each part of the reveal
+    const when = isNaN(new Date(spot.when)) ? '' : new Date(spot.when).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    $('.title small').textContent = s.dissolve > .5 ? `Real street photo${when ? ', ' + when : ''}` : spot.hero && t > REVEAL * .42 ? 'Diving to street level' : `Laser scan: ${Math.round(spot.count * Math.min(1, u.sweep.value)).toLocaleString()} points`;
+    if (t > REVEAL + 1.5 && document.body.dataset.step === '2' && !recording) { step(3); say.textContent = 'Pick another spot, or save this one as a video.'; }
+  }
   composer.render();
   if (recording) recording(t);
 });
@@ -126,14 +135,23 @@ async function record() {
   say.textContent = `Saved ${file.name}. Post it!`;
 }
 
-for (const [name, lat, lon] of SPOTS) $('.spots').append(Object.assign(document.createElement('button'), { type: 'button', textContent: name, onclick: () => go(name, lat, lon) }));
+// The picker: live scans grouped by city, with the named spots inside them.
+const scans = (await fetch(`${API}/scans.json`).then(r => r.json()).catch(() => ({}))).scans ?? [{ city: 'Cambridge', state: 'Massachusetts', bounds: [-71.17, 42.34, -71.06, 42.41] }];
+const inside = (b, lat, lon) => lon >= b[0] && lon <= b[2] && lat >= b[1] && lat <= b[3], cities = new Map(), places = [];
+for (const c of scans) cities.set(`${c.city}, ${c.state}`, [...(cities.get(`${c.city}, ${c.state}`) ?? []), c]);
+for (const [city, list] of cities) {
+  let here = SPOTS.filter(([name, lat, lon]) => list.some(c => inside(c.bounds, lat, lon)) && !places.some(p => p[0] === name));
+  if (!here.length) { const b = list.reduce((a, c) => (c.photos ?? 0) > (a.photos ?? 0) ? c : a).bounds; here = [[list[0].city, (b[1] + b[3]) / 2, (b[0] + b[2]) / 2]]; }   // a new city: its middle
+  places.push(...here); const group = Object.assign(document.createElement('div'), { className: 'city' }); group.append(Object.assign(document.createElement('b'), { textContent: city }));
+  for (const [name, lat, lon] of here) group.append(Object.assign(document.createElement('button'), { type: 'button', textContent: name, onclick: () => go(name, lat, lon) }));
+  $('.spots').append(group);
+}
+if (!['video/mp4;codecs=avc1', 'video/mp4'].some(m => window.MediaRecorder?.isTypeSupported(m))) $('.hint').textContent = 'Saves a video you can post.';
 $('.replay').onclick = () => spot && start(); $('.record').onclick = record;
 $('.link').onclick = () => navigator.clipboard.writeText(location.href).then(() => { say.textContent = 'Link copied. It opens this spot.'; });
-$('form').onsubmit = async e => {
-  e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; say.textContent = `Finding ${q}`;
-  const r = (await fetch(`${API}/find.json?q=${encodeURIComponent(q)}`).then(r => r.json())).results?.[0];
-  if (!r) return say.textContent = `Couldn't find ${q}. Try a street address with the city and state.`;
-  say.textContent = r.scans?.length ? 'Cyvl has street photos here.' : 'No street photos here yet: LiDAR only.'; go(q, r.lat, r.lon);
-};
-const asked = new URLSearchParams(location.search), at = asked.get('at')?.split(',').map(Number);
-at?.length === 2 && at.every(Number.isFinite) ? go(asked.get('name') || 'My street', ...at) : go(...SPOTS[0]);
+// A link with ?at= opens that spot. Anywhere else opens the nearest spot in the list, and says so.
+const asked = new URLSearchParams(location.search).get('at')?.split(',').map(Number), far = ([, a, b]) => Math.hypot(a - asked[0], (b - asked[1]) * .74) * 111e3;
+if (asked?.length === 2 && asked.every(Number.isFinite)) {
+  const near = places.reduce((a, p) => far(p) < far(a) ? p : a); go(...near);
+  if (far(near) > 150) note = `No street photos at that link yet, so this is the nearest spot that has them. `;
+} else go(...places[0]);
