@@ -7,7 +7,7 @@ icon: satellite
 
 | | Street scan | Aerial |
 | --- | --- | --- |
-| Where | Davis Square today, more to come | Most US streets |
+| Where | Davis Square and Cambridge, MA, more to come | Most US streets |
 | Who made it | Cyvl, driving with LiDAR and cameras | US Geological Survey flights, with USDA aerial photos for color |
 | Good for | Storefronts, trees, curbs, signs, paint | Roofs, ground, tree cover, building heights |
 | Weak spots | Backs of buildings, behind parked cars | Fronts of buildings, anything under trees or roofs |
@@ -21,6 +21,10 @@ icon: satellite
 The `source` field on every block says which is which.
 
 - Only some points in Davis Square were seen by a camera. The rest take their color from points next to them. The last byte of each [point](/points) tells you which.
+
+## Street scan LiDAR at any spot
+
+Where we have scanned, `/v1/lidar?at=LAT,LON` lists the LiDAR tiles. Each has a `laz` link to the whole tile, often over 1 GB, and, once the tile is ready, a `copc` link to the same points as a Cloud Optimized Point Cloud, which can be read one area at a time. In the browser library, `openStreet(canvas, { at: 'LAT,LON', lidar: 'scan' })` streams the `copc` tiles around the spot and shows aerial LiDAR where there are none. Some tiles have no color, so the library shades them by laser intensity.
 
 ## Where aerial does not work
 

@@ -50,6 +50,7 @@ Serve the folder over http. Browser modules do not load from a file:// address.
 ## Be honest about the data
 
 - Streets opened by address come from aerial flights. They have no storefronts, signs or curbs, and walls are filled in. Say so if it matters to the person.
+- Where we have scanned (see /v1/scans.json), add `lidar: 'scan'`: `openStreet(canvas, { at: 'LAT,LON', lidar: 'scan' })` streams street LiDAR from the tiles that have a `copc` link in /v1/lidar, and falls back to aerial, with a console note, where none is ready. Some tiles have no color and are shaded by laser intensity.
 - Some US places have no open flight yet. The error says so.
 - Units are metres. x is east, y is north, z is up.
 - The data is CC BY-NC 4.0: research, teaching and personal projects. Training a model for those is welcome. Credit "OpenStreet3D, built by Cyvl and contributors". If the person wants commercial use, including training a model for a commercial product, tell them to contact Cyvl first: https://openstreet3d.org/contact/. Federal data is public domain.
