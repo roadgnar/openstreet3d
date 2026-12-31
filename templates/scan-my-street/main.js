@@ -7,7 +7,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { loadBlock } from 'https://openstreet3d.org/lib/openstreet3d.js';
 
 // CHANGE THIS: the spots, where the LiDAR comes from, how wide a circle to scan (metres) and how long the reveal takes (seconds).
-// Each spot is [group, name, lat, lon], and each one sits on a real 360 street photo with street-scan LiDAR around it.
+// Each spot is [group, name, lat, lon], and each one sits on a real 360 street photo. Cambridge and the street scan cities have our own
+// street-scan LiDAR around it. The last group has the photos but no street scan yet, so the points there are federal aerial LiDAR.
 // The first one opens when there is no ?at= link.
 const SPOTS = [
   ['Cambridge, Massachusetts', 'Harvard Square', 42.37335, -71.11895],
@@ -16,6 +17,45 @@ const SPOTS = [
   ['Cambridge, Massachusetts', 'Inman Square', 42.3736, -71.1003],
   ['Cambridge, Massachusetts', 'MIT on Mass Ave', 42.35935, -71.09379],
   ['Cambridge, Massachusetts', 'Porter Square', 42.38852, -71.11891],
+  ['Street scans in more cities', 'Tucson, Arizona', 32.22905, -110.96774],
+  ['Street scans in more cities', 'Fresno, California', 36.73743, -119.78861],
+  ['Street scans in more cities', 'Irvine, California', 33.65007, -117.7449],
+  ['Street scans in more cities', 'Long Beach, California', 33.77172, -118.18961],
+  ['Street scans in more cities', 'Los Angeles, California', 34.10002, -118.33248],
+  ['Street scans in more cities', 'San Diego, California', 32.71373, -117.15746],
+  ['Street scans in more cities', 'San Jose, California', 37.33582, -121.89143],
+  ['Street scans in more cities', 'Fort Collins, Colorado', 40.58665, -105.07899],
+  ['Street scans in more cities', 'Gainesville, Florida', 29.6503, -82.3238],
+  ['Street scans in more cities', 'Orlando, Florida', 28.5429, -81.376],
+  ['Street scans in more cities', 'Baltimore, Maryland', 39.29842, -76.57941],
+  ['Street scans in more cities', 'Newark, New Jersey', 40.72362, -74.16618],
+  ['Street scans in more cities', 'Albany, New York', 42.65924, -73.78428],
+  ['Street scans in more cities', 'Rochester, New York', 43.14701, -77.58],
+  ['Street scans in more cities', 'Oklahoma City, Oklahoma', 35.47197, -97.5189],
+  ['Street scans in more cities', 'Memphis, Tennessee', 35.13955, -90.05367],
+  ['Street scans in more cities', 'Fort Worth, Texas', 32.74368, -97.25369],
+  ['Street scans in more cities', 'Seattle, Washington', 47.68471, -122.67019],
+  ['Street photos, with aerial LiDAR', 'Oakland, California', 37.80598, -122.26801],
+  ['Street photos, with aerial LiDAR', 'San Francisco, California', 37.78908, -122.40987],
+  ['Street photos, with aerial LiDAR', 'Bridgeport, Connecticut', 41.17555, -73.19231],
+  ['Street photos, with aerial LiDAR', 'Hartford, Connecticut', 41.75799, -72.68505],
+  ['Street photos, with aerial LiDAR', 'New Haven, Connecticut', 41.31261, -72.94063],
+  ['Street photos, with aerial LiDAR', 'Washington, DC', 38.90768, -77.05986],
+  ['Street photos, with aerial LiDAR', 'Jacksonville, Florida', 30.32874, -81.65848],
+  ['Street photos, with aerial LiDAR', 'Athens, Georgia', 33.95879, -83.3784],
+  ['Street photos, with aerial LiDAR', 'Indianapolis, Indiana', 39.77267, -86.15546],
+  ['Street photos, with aerial LiDAR', 'New Orleans, Louisiana', 29.95516, -90.068],
+  ['Street photos, with aerial LiDAR', 'Worcester, Massachusetts', 42.22751, -71.78076],
+  ['Street photos, with aerial LiDAR', 'Lansing, Michigan', 42.73262, -84.55573],
+  ['Street photos, with aerial LiDAR', 'Hoboken, New Jersey', 40.73829, -74.03063],
+  ['Street photos, with aerial LiDAR', 'Reno, Nevada', 39.5299, -119.81447],
+  ['Street photos, with aerial LiDAR', 'Syracuse, New York', 43.04414, -76.16489],
+  ['Street photos, with aerial LiDAR', 'Cleveland, Ohio', 41.48349, -81.72127],
+  ['Street photos, with aerial LiDAR', 'Norman, Oklahoma', 35.21951, -97.44955],
+  ['Street photos, with aerial LiDAR', 'Pittsburgh, Pennsylvania', 40.45679, -80.01242],
+  ['Street photos, with aerial LiDAR', 'Knoxville, Tennessee', 35.95803, -83.93832],
+  ['Street photos, with aerial LiDAR', 'Nashville, Tennessee', 36.05984, -86.92154],
+  ['Street photos, with aerial LiDAR', 'Alexandria, Virginia', 38.80196, -77.04313],
 ];
 const LIDAR = (lat, lon) => `${lat},${lon}`;   // where to load LiDAR. With lidar: 'scan' below, our own street scans stream in where there are any; elsewhere it falls back to federal aerial LiDAR
 const TRUE_COLOR = false;                      // true: points settle into their measured color, when the LiDAR has one. street scan LiDAR has none yet
@@ -76,7 +116,7 @@ async function go(group, name, lat, lon) {
   if (TRUE_COLOR) block.color.then(() => { for (let i = 0; i < n * 3; i++) rgb[i] = block.rgb[(i / 3 * every | 0) * 3 + i % 3]; g.attributes.tint.needsUpdate = true; });
   const ground = block.grid(), list = (await shots).photos ?? [], hero = list[0];
   trail.geometry = new THREE.BufferGeometry().setFromPoints(list.map(p => { const [x, y] = block.toLocal(p.lon, p.lat); return new THREE.Vector3(x, y, ground.height(x, y) + .6); }));
-  spot = { name, lat, lon, ground, xyz: block.xyz, count: block.count, when: hero?.taken ?? block.info.captured, hero, ready: false };
+  spot = { name, lat, lon, ground, xyz: block.xyz, count: block.count, when: hero?.taken ?? block.info.captured, hero, ready: false, aerial: /Geological Survey/.test(block.info.source ?? '') };   // aerial: no street scan here, so the points came from the air
   if (hero) {
     const [x, y] = block.toLocal(hero.lon, hero.lat); spot.face = (90 - hero.heading) * Math.PI / 180;
     spot.at = new THREE.Vector3(x, y, ground.height(x, y) + LAND);
@@ -122,7 +162,7 @@ const draw = ms => {
   trail.material.opacity = (.55 + .45 * Math.sin(t * 4)) * u.settle.value * (1 - s.dissolve); sheet.position.set(.8, .6, 0).multiplyScalar((u.sweep.value * 2.8 - 1.4) * RADIUS).setZ(40);
   if (spot && live) {   // a caption for each part of the reveal
     const when = isNaN(new Date(spot.when)) ? '' : new Date(spot.when).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-    $('.title small').textContent = s.dissolve > .5 ? `Real street photo${when ? ', ' + when : ''}` : spot.hero && t > REVEAL * .42 ? 'Diving to street level' : `Laser scan: ${Math.round(spot.count * Math.min(1, u.sweep.value)).toLocaleString()} points`;
+    $('.title small').textContent = s.dissolve > .5 ? `Real street photo${when ? ', ' + when : ''}` : spot.hero && t > REVEAL * .42 ? 'Diving to street level' : `${spot.aerial ? 'Aerial laser scan' : 'Laser scan'}: ${Math.round(spot.count * Math.min(1, u.sweep.value)).toLocaleString()} points`;
     if (s.dissolve > .5 && document.body.dataset.step === '1') { step(2); say.textContent = 'You are inside the real 360 photo of this street. Pick another spot to scan.'; }
   }
   composer.render();
