@@ -7,7 +7,7 @@ import { openStreet, atFromAddress } from 'https://openstreet3d.org/lib/openstre
 // CHANGE THIS: where to start, and how the drone handles. Or type any US address in the box.
 // SPOTS are quick jumps. Cambridge has 360 street photos: fly low and slow there with C on and the real photo appears.
 // START is a block from https://openstreet3d.org/v1/blocks.json: Davis Square is Cyvl's own street scan, in true color.
-const START = 'davis-square', SPOTS = [['Davis Square', 'davis-square'], ['Harvard Square', '42.37335,-71.11895'], ['Kendall Square', '42.36255,-71.0864']], SPEED = 12, CLIMB = 4, START_HEIGHT = 14, SUN = [-.55, -.45, .7];   // metres, metres a second; SUN points at the sun
+const START = 'davis-square', SPOTS = [['Davis Square', 'davis-square'], ['Harvard Square', '42.37335,-71.11895']], SPEED = 12, CLIMB = 4, START_HEIGHT = 14, SUN = [-.55, -.45, .7];   // metres, metres a second; SUN points at the sun
 
 const say = document.querySelector('output'), cam = document.querySelector('.cam');
 document.querySelector('.how').insertAdjacentHTML('afterend', `<nav class="spots">${SPOTS.map(([n, at]) => `<button data-at="${at}">${n}</button>`).join('')}</nav><form><input name="q" placeholder="Fly somewhere else: type a US address" aria-label="Address"></form>`);
