@@ -207,112 +207,322 @@ function duckBoat() {
   return { boat, wheels, tick, walk: { x0: -4.75, x1: 2, half: 1.02, blocks } };
 }
 
-// ---- People. Two bodies, five hairstyles and a few moves, all shared: each move plays once on its own skeleton and many fans use it.
+// ---- People. Two bodies, five hairstyles and a dozen moves, all shared: each move plays once on its own skeleton and many fans use it.
+// The models carry no texture coordinates, so everything on them is painted in code from where each point sits on the body at rest:
+// skin, a T-shirt or jersey with a block number, jeans or shorts, sneakers. At rest a body stands with its arms straight out (a T), facing +z.
 const part = name => gltf.scenes.find(s => s.name === name), clip = name => gltf.animations.find(a => a.name === name);
 const names = new Set(); part('man').traverse(o => names.add(o.name));   // the loader numbers repeated bone names (pelvis_3): undo that, so moves fit every body
 const plain = n => names.has(n) ? n : names.has(n.replace(/_\d+$/, '')) ? n.replace(/_\d+$/, '') : n;
 gltf.scenes.forEach(s => s.traverse(o => { o.name = plain(o.name); })); gltf.animations.forEach(a => a.tracks.forEach(k => { const [node, ...rest] = k.name.split('.'); k.name = [plain(node), ...rest].join('.'); }));
-const tex = (f, color = true) => { const t = new THREE.TextureLoader().load(ASSETS + f); t.flipY = false; if (color) t.colorSpace = THREE.SRGBColorSpace; return t; };
-const BODY = { man: { skin: tex('man_light.jpg'), normal: tex('man_normal.jpg', false), hair: ['hair_simpleparted', 'hair_buzzed', 'hair_beard'] },
-  woman: { skin: tex('woman_light.jpg'), normal: tex('woman_normal.jpg', false), hair: ['hair_long', 'hair_buns', 'hair_simpleparted'] } };
-// Skin tones, light to deep. The body texture keeps only its shading; the tone sets the color. Everyone gets one of these, evenly.
-const TONES = [0xf6d8c4, 0xeec1a0, 0xdba680, 0xc48a62, 0xa06a46, 0x7c4c2f, 0x5a3420, 0x3e2416];
-// Jerseys in a home crowd's colors, with big block numbers. Plain on purpose: no names, logos or stripes. JERSEY_SHARE of fans wear one.
-const JERSEYS = [[0x0c2340, 0xffffff], [0x0c2340, 0xc0c5cc], [0xc8102e, 0xffffff], [0xf4f4f2, 0x0c2340], [0xb8bec6, 0x0c2340]], JERSEY_SHARE = .8;   // [shirt, number]
-const SHIRTS = [0x1b4fd1, 0x101418, 0x2a9d58, 0xf2b705, 0x8d99ae, 0xff7b00, 0x264653], PANTS = [0x22304a, 0x2b2b2b, 0x56657a, 0x7a6a55, 0x1d1f22, 0x3c4f6b];
-const HAIR = [0x1a1410, 0x2e1f15, 0x4a3020, 0x8a6a3a, 0xc9a86b, 0x6d6d6d, 0x5a2a17];
-// Clothes are painted onto the body by height: shoes, trousers or shorts, a shirt with short or long sleeves. Change the colors above.
-const outfits = new Map();
-function dress(kind, tone, shirt, pants, sleeve, shorts, number = 0, ink = 0xffffff) {
-  const key = [kind, tone, shirt, pants, sleeve, shorts, number, ink].join(); if (outfits.has(key)) return outfits.get(key);
-  const m = new THREE.MeshStandardMaterial({ map: BODY[kind].skin, normalMap: BODY[kind].normal, color: new THREE.Color(TONES[tone]).multiply(new THREE.Color(2.62, 5.43, 10.2)), roughness: .62 });   // divides out the texture's own tan
-  const u = { shirt: { value: new THREE.Color(shirt) }, pants: { value: new THREE.Color(pants) }, cut: { value: new THREE.Vector3(sleeve, shorts, kind === 'man' ? 1.81 : 1.7) }, num: { value: number }, ink: { value: new THREE.Color(ink) } };
-  m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, u); s.vertexShader = 'varying vec3 vBind;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind = position;');
-    s.fragmentShader = 'varying vec3 vBind;uniform vec3 shirt,pants,cut,ink;uniform float num;float cloth;\n' + DIGITS + s.fragmentShader
-      .replace('#include <map_fragment>', `#include <map_fragment>
-        float y = vBind.y / cut.z, ax = abs(vBind.x); vec3 wear = vec3(.06); cloth = 0.;
-        if (y < .045) cloth = 1.; else if (y < .545 && y > cut.y) { cloth = 1.; wear = pants; } else if ((y >= .545 && y < .805 && ax < .19) || (y > .7 && y < .9 && ax >= .19 && ax < cut.x)) { cloth = 1.; wear = shirt; }
-        if (num > 0. && wear == shirt && ax < .14 && y > .62 && y < .76) { float n = floor(num), one = n < 10. ? 1. : 0., X = (vBind.x + (one > 0. ? .045 : .1)) / .09, Y = (y - .62) / .14;   // the number, front and back
-          if (one > 0. ? digit(int(n), vec2(X, Y)) > 0. : digit(int(n / 10.), vec2(X, Y)) + digit(int(mod(n, 10.)), vec2(X - 1.25, Y)) > 0.) wear = ink; }
-        diffuseColor.rgb = mix(diffuseColor.rgb, wear, cloth);`)
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(mix(normal, nonPerturbedNormal, cloth * .8));')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .88, cloth);');
-  };
-  m.customProgramCacheKey = () => 'dressed'; outfits.set(key, m); return m;
+const HAIRDO = { man: ['hair_simpleparted', 'hair_buzzed', 'hair_buzzed', null], woman: ['hair_long', 'hair_buns', 'hair_simpleparted', 'hair_long'] };
+// Skin tones, light to deep. Everyone gets one of these, and they go round evenly.
+const TONES = [0xf8dcc8, 0xf0c6a6, 0xe2ae88, 0xcf9a72, 0xb57d55, 0x96603f, 0x7a4a2e, 0x5e3621, 0x4a2a1a, 0x372015];
+// Jerseys in a home crowd's colors, with big block numbers and a trim at the collar and cuffs. Plain on purpose: no names or logos.
+const JERSEYS = [[0x0c2340, 0xffffff], [0x0c2340, 0xc0c5cc], [0xc8102e, 0xffffff], [0xf4f4f2, 0x0c2340], [0xb8bec6, 0x0c2340]], JERSEY_SHARE = .65;   // [shirt, number]
+const SHIRTS = [0x1b4fd1, 0x101418, 0x2a9d58, 0xf2b705, 0x8d99ae, 0xff7b00, 0x264653, 0x7b2d42, 0xe9e4d8, 0x3a3f47], PANTS = [0x2c3e5c, 0x3a5478, 0x22304a, 0x2b2b2b, 0x56657a, 0x7a6a55, 0x1d1f22, 0x6b7a8f];
+const SHOES = [[0xf2f2f0, 0xffffff], [0x1a1b1e, 0xf0f0f0], [0x4a3122, 0x2a1d14], [0x0c2340, 0xffffff], [0xc8102e, 0xffffff], [0x9aa3ad, 0xf4f4f4]];   // [upper, sole]
+const HAIR = [0x1a1410, 0x2e1f15, 0x4a3020, 0x6e4a2a, 0x8a6a3a, 0xc9a86b, 0xb9b4ad, 0x5a2a17];
+const KNITS = [0x0c2340, 0xc8102e, 0xb8bec6, 0xffffff, 0x1d1f22, 0x2a9d58, 0xf2b705];   // hats and scarves: mostly the home colors
+const RIM = { value: new THREE.Color(1, .93, .82).multiplyScalar(.45) };   // a soft warm light round everyone's edges, so they stand out from the street
+
+// The rest pose of each body: where its bones sit, and a smoothed copy of its surface. Clothes use the smoothed one, so they hang
+// loose over the muscles instead of looking painted on.
+const REST = {}, BODY_GEO = {};
+for (const kind of ['man', 'woman']) {
+  let body; part(kind).traverse(o => { if (o.isSkinnedMesh && (!body || o.geometry.attributes.position.count > body.geometry.attributes.position.count)) body = o; });
+  const sk = body.skeleton, idx = n => sk.bones.findIndex(b => b.name === n), at = n => new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().copy(sk.boneInverses[idx(n)]).invert());
+  const pos = body.geometry.attributes.position, near = (y, w) => { const s = []; for (let i = 0; i < pos.count; i++) if (Math.abs(pos.getY(i) - y) < w && Math.abs(pos.getX(i)) < .14) s.push([pos.getX(i), pos.getZ(i)]); return s; };
+  let top = 0; for (let i = 0; i < pos.count; i++) top = Math.max(top, pos.getY(i));
+  const neck = at('neck_01'), head = at('Head'), ring = near(neck.y + .04, .015), eyes = part(kind).getObjectByName('Eyes').geometry.attributes.position;
+  let ey = 0, ez = -1; for (let i = 0; i < eyes.count; i++) { ey += eyes.getY(i) / eyes.count; ez = Math.max(ez, eyes.getZ(i)); }
+  relax(body.geometry); BODY_GEO[kind] = body.geometry;
+  REST[kind] = { sk, idx, top, neck, head, eyeY: ey, eyeZ: ez, shoulder: at('upperarm_l').x, elbow: at('lowerarm_l').x, wrist: at('hand_l').x, hand: at('hand_r'),
+    hip: at('pelvis').y, knee: at('calf_l').y, ankle: at('foot_l').y, neckR: [Math.max(...ring.map(p => Math.abs(p[0]))), Math.min(...ring.map(p => p[1])), Math.max(...ring.map(p => p[1]))] };
 }
+// Taubin smoothing (shrink, then grow back) over the whole body at rest, with matching normals, shared across the model's seams.
+function relax(geo) {
+  const pos = geo.attributes.position, n = pos.count, key = new Map(), id = new Int32Array(n);
+  for (let i = 0; i < n; i++) { const k = [pos.getX(i), pos.getY(i), pos.getZ(i)].map(v => Math.round(v * 1e4)).join(); if (!key.has(k)) key.set(k, key.size); id[i] = key.get(k); }
+  const m = key.size, P = new Float32Array(m * 3), Q = new Float32Array(m * 3), N = new Float32Array(m * 3), nb = Array.from({ length: m }, () => new Set()), tri = geo.index.array;
+  for (let i = 0; i < n; i++) P.set([pos.getX(i), pos.getY(i), pos.getZ(i)], id[i] * 3);
+  for (let t = 0; t < tri.length; t += 3) for (let e = 0; e < 3; e++) { const a = id[tri[t + e]], b = id[tri[t + (e + 1) % 3]]; if (a !== b) { nb[a].add(b); nb[b].add(a); } }
+  const L = nb.map(s => [...s]);
+  for (let it = 0; it < 24; it++) { const f = it % 2 ? -.53 : .5; for (let v = 0; v < m; v++) { const l = L[v]; if (!l.length) { Q.set(P.subarray(v * 3, v * 3 + 3), v * 3); continue; } for (let c = 0; c < 3; c++) { let s = 0; for (const u of l) s += P[u * 3 + c]; Q[v * 3 + c] = P[v * 3 + c] + f * (s / l.length - P[v * 3 + c]); } } P.set(Q); }
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
+  for (let t = 0; t < tri.length; t += 3) { const [a, b, c] = [0, 1, 2].map(e => id[tri[t + e]]); A.fromArray(P, a * 3); B.fromArray(P, b * 3).sub(A); C.fromArray(P, c * 3).sub(A); B.cross(C); for (const v of [a, b, c]) { N[v * 3] += B.x; N[v * 3 + 1] += B.y; N[v * 3 + 2] += B.z; } }
+  const sp = new Float32Array(n * 3), sn = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const v = id[i]; sp.set(P.subarray(v * 3, v * 3 + 3), i * 3); A.fromArray(N, v * 3).normalize(); sn.set([A.x, A.y, A.z], i * 3); }
+  geo.setAttribute('relaxed', new THREE.Float32BufferAttribute(sp, 3)); geo.setAttribute('relaxedNormal', new THREE.Float32BufferAttribute(sn, 3));
+}
+
+// What someone wears, painted on by where each point sits at rest. Regions: 0 skin, 1 shoes, 2 trousers, 3 top.
+const WEAR = `uniform vec3 shirt, pants, shoe, sole, trim; uniform vec4 cut, fit, bones;
+  // cut: x where the sleeves end (|x|), y where the trousers end (y), z the neckline, w the hem; fit: x top of the shoes, y the shoulder (|x|), z style (0 tee, 1 jersey, 2 jacket, 3 stripes), w number
+  float region(vec3 p) {
+    float ax = abs(p.x), y = p.y;
+    if (y < fit.x) return 1.;
+    if (ax > fit.y && y > cut.w + .25) return ax < cut.x ? 3. : 0.;
+    float neck = cut.z - (p.z > 0. ? .05 * max(0., 1. - ax / .085) : 0.);
+    if (y >= cut.w && y < neck) return 3.;
+    if (y < cut.w + .08 && y > cut.y) return 2.;
+    return 0.;
+  }
+  // How far the cloth stands off the body at rest, in metres: changes smoothly, so the hems don't tear.
+  float loose(vec3 p) {
+    float ax = abs(p.x), y = p.y, ss = smoothstep(cut.w - .08, cut.w, y), torso = .024 * ss * (1. - smoothstep(cut.z - .08, cut.z - .01, y));
+    float legs = .026 * (1. - ss) * smoothstep(cut.y - .05, cut.y + .02, y), shoe = .02 * (1. - smoothstep(fit.x - .04, fit.x + .01, y));
+    float body = max(torso, max(legs, shoe));
+    if (y > cut.w + .25) body = mix(body, .013 * (1. - smoothstep(cut.x - .05, cut.x + .03, ax)), smoothstep(fit.y - .02, fit.y + .08, ax));
+    return body;
+  }
+  float hash(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float noise(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+    return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + 1.), f.x), f.y), f.z); }
+`;
 // Block numbers, drawn like a seven-segment display: each digit lights some of seven bars.
 const DIGITS = `float digit(int n, vec2 p) { if (p.x < 0. || p.x > 1. || p.y < 0. || p.y > 1.) return 0.; int m = int[10](63, 6, 91, 79, 102, 109, 125, 7, 127, 111)[n]; float t = .24, on = 0.;
   if (p.y > 1. - t) on += float(m & 1); if (p.x > 1. - t && p.y > .5) on += float(m >> 1 & 1); if (p.x > 1. - t && p.y < .5) on += float(m >> 2 & 1); if (p.y < t) on += float(m >> 3 & 1);
   if (p.x < t && p.y < .5) on += float(m >> 4 & 1); if (p.x < t && p.y > .5) on += float(m >> 5 & 1); if (abs(p.y - .5) < t / 2.) on += float(m >> 6 & 1); return on; }\n`;
-const hairMats = HAIR.map(c => mat(c, { roughness: .55, side: THREE.DoubleSide }));
+const rim = s => s.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uRim * pow(1. - abs(dot(normal, normalize(vViewPosition))), 3.) * .6;');
+const outfits = new Map();
+// One look: a skin tone, a top (style 0 a tee, 1 a jersey, 2 a jacket, 3 stripes), sleeves (0 to 1, shoulder to wrist), trousers or shorts, shoes.
+function dress(kind, { tone, shirt, trim = 0xffffff, style = 0, number = 0, sleeve = .35, pants, shorts = false, shoes = SHOES[0] }) {
+  const key = [kind, tone, shirt, trim, style, number, sleeve, pants, shorts, shoes].join(); if (outfits.has(key)) return outfits.get(key);
+  const R = REST[kind], m = new THREE.MeshStandardMaterial({ color: TONES[tone], roughness: .5 });
+  const u = { shirt: { value: new THREE.Color(shirt) }, pants: { value: new THREE.Color(pants) }, shoe: { value: new THREE.Color(shoes[0]) }, sole: { value: new THREE.Color(shoes[1]) }, trim: { value: new THREE.Color(trim) }, uRim: RIM,
+    cut: { value: new THREE.Vector4(sleeve > .9 ? R.wrist + .01 : R.shoulder + (R.wrist - R.shoulder) * sleeve, shorts ? R.knee + .1 : R.ankle - .02, R.neck.y + .035, R.hip + .02) },
+    fit: { value: new THREE.Vector4(R.ankle + .04, R.shoulder - .02, style, number) }, bones: { value: new THREE.Vector4(R.top, R.hip, R.neck.y, 0) } };
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = 'varying vec3 vBind;attribute vec3 relaxed, relaxedNormal;\n' + WEAR + s.vertexShader
+      .replace('#include <beginnormal_vertex>', `float off = loose(position), cl = clamp(off / .012, 0., 1.); vec3 objectNormal = normalize(mix(normal, relaxedNormal, cl));`)
+      .replace('#include <begin_vertex>', `vec3 transformed = mix(position, relaxed, cl) + objectNormal * off; vBind = position;`);
+    s.fragmentShader = 'varying vec3 vBind;uniform vec3 uRim;\n' + WEAR + DIGITS + rim(s.fragmentShader)
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        float r = region(vBind), ax = abs(vBind.x), y = vBind.y, cloth = r > 0. ? 1. : 0., grain = noise(vBind * vec3(90., 90., 90.)), big = noise(vBind * 9.);
+        vec3 wear = diffuseColor.rgb;
+        if (r == 1.) wear = y < .03 ? sole : shoe * (.9 + .15 * grain);
+        if (r == 2.) { wear = pants * (.84 + .1 * noise(vBind * vec3(160., 14., 160.)) + .14 * big * step(cut.y, bones.y - .3)); if (y < cut.y + .035) wear *= 1.18; if (ax < .05 && y > cut.w - .2) wear *= .8; }   // jeans: a weave, some fading, a turned-up cuff
+        if (r == 3.) {
+          wear = shirt * (.95 + .07 * grain);
+          if (fit.z == 3. && mod(y, .09) < .045 && ax < cut.x) wear = trim;
+          if (fit.z == 2. && ax < .008 && vBind.z > 0.) wear = trim * .5;
+          if (fit.z == 1.) {
+            float neck = cut.z - (vBind.z > 0. ? .05 * max(0., 1. - ax / .085) : 0.);
+            if (y > neck - .018 || (ax > fit.y && ax > cut.x - .025)) wear = trim;
+            float lo = cut.w + .32 * (bones.z - cut.w), hi = lo + .2, n = floor(fit.w);
+            if (n > 0. && ax < .14 && y > lo && y < hi) { float one = n < 10. ? 1. : 0., X = (vBind.x + (one > 0. ? .045 : .1)) / .09, Y = (y - lo) / (hi - lo);
+              if (one > 0. ? digit(int(n), vec2(X, Y)) > 0. : digit(int(n / 10.), vec2(X, Y)) + digit(int(mod(n, 10.)), vec2(X - 1.25, Y)) > 0.) wear = trim; }
+          }
+        }
+        diffuseColor.rgb = mix(diffuseColor.rgb, wear, cloth) * mix(.62, 1., smoothstep(0., .6, y));   // a little darker toward the ground`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, fit.z == 2. && r == 3. ? .45 : r == 1. ? .6 : .92, cloth);');
+  };
+  m.customProgramCacheKey = () => 'dressed'; outfits.set(key, m); return m;
+}
+
+// Everything else on a person goes in one mesh with the body's own skeleton: hair, eyes, brows, a beard, a hat, a scarf, sunglasses and
+// whatever they hold up (a phone, a foam finger, a sign). Colors are per point, and the words on signs come from one small picture.
+const SIGNS = ['GOAT!', 'G.O.A.T.', '#1 FAN', 'LEGEND', 'THANK YOU!', 'WOW!!', 'MVP', 'HONK!'];
+const SIGN_COLORS = [['#ffffff', '#0c2340'], ['#c8102e', '#ffffff'], ['#0c2340', '#ffffff'], ['#ffd23f', '#0c2340']];
+await document.fonts.load('900 64px Inter').catch(() => {});   // the lettering on the boat and the signs uses the page's font
+const atlas = picture(1024, 1024, (g, w, h) => {
+  g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+  [...SIGNS, '#1'].forEach((text, i) => { const x = (i % 4) * 256, y = (i / 4 | 0) * 128, [bg, fg] = SIGN_COLORS[i % SIGN_COLORS.length]; g.fillStyle = bg; g.fillRect(x + 4, y + 4, 248, 120);
+    g.strokeStyle = fg; g.lineWidth = 5; g.strokeRect(x + 12, y + 12, 232, 104); g.fillStyle = fg; g.font = `900 ${text.length > 7 ? 40 : 58}px Inter, "Arial Black", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x + 128, y + 68); });
+});
+const tile = i => [(i % 4) / 4 + .004, 1 - ((i / 4 | 0) + 1) / 8 + .004, (i % 4 + 1) / 4 - .004, 1 - (i / 4 | 0) / 8 - .004];   // [u0, v0, u1, v1]
+const kitMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: atlas, roughness: .68, side: THREE.DoubleSide });
+kitMat.onBeforeCompile = s => { s.uniforms.uRim = RIM; s.fragmentShader = 'uniform vec3 uRim;\n' + rim(s.fragmentShader); };
+// A part from the model (hair, eyes), moved onto the body's skeleton.
+function borrowed(kind, src, paint) {
+  const R = REST[kind], g = src.geometry, n = g.attributes.position.count, map = src.skeleton.bones.map(b => R.idx(b.name)), Ms = src.skeleton.boneInverses.map((ib, j) => new THREE.Matrix4().copy(R.sk.boneInverses[map[j]]).invert().multiply(ib));
+  const p = new Float32Array(n * 3), nn = new Float32Array(n * 3), c = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4), v = new THREE.Vector3(), w = new THREE.Vector3(), nm = new THREE.Matrix3();
+  for (let i = 0; i < n; i++) {
+    let best = 0; for (let k = 0; k < 4; k++) { si[i * 4 + k] = map[g.attributes.skinIndex.getComponent(i, k)]; sw[i * 4 + k] = g.attributes.skinWeight.getComponent(i, k); if (sw[i * 4 + k] > sw[i * 4 + best]) best = k; }
+    const M = Ms[g.attributes.skinIndex.getComponent(i, best)]; v.fromBufferAttribute(g.attributes.position, i).applyMatrix4(M); w.fromBufferAttribute(g.attributes.normal, i).applyNormalMatrix(nm.getNormalMatrix(M));
+    p.set([v.x, v.y, v.z], i * 3); nn.set([w.x, w.y, w.z], i * 3); c.set(paint(v, i), i * 3);
+  }
+  const out = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(p, 3)).setAttribute('normal', new THREE.BufferAttribute(nn, 3)).setAttribute('color', new THREE.BufferAttribute(c, 3))
+    .setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2).fill(.002), 2)).setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)).setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
+  out.setIndex(g.index.clone()); return out;
+}
+// A part made here, fixed to one bone. uv: [face index range, tile] to print a tile of the atlas on some faces, as a sign does.
+function made(kind, geo, bone, color, print) {
+  const n = geo.attributes.position.count, c = new THREE.Color(color), i = REST[kind].idx(bone);
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).map((_, k) => c.toArray()[k % 3]), 3));
+  geo.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(n * 4).map((_, k) => k % 4 ? 0 : i), 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(n * 4).map((_, k) => k % 4 ? 0 : 1), 4));
+  const uv = geo.attributes.uv; for (let k = 0; k < n; k++) { if (print && k >= print[0] && k < print[1]) { const [u0, v0, u1, v1] = tile(print[2]); uv.setXY(k, u0 + uv.getX(k) * (u1 - u0), v0 + uv.getY(k) * (v1 - v0)); } else uv.setXY(k, .002, .002); }
+  for (const a of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv', 'color', 'skinIndex', 'skinWeight'].includes(a)) geo.deleteAttribute(a);
+  return geo;
+}
+const EYES = [0x3b2414, 0x2a1a10, 0x4a2e1a, 0x5a6e3a, 0x4d6f8f, 0x6b4a2a];
+function kit(kind, o) {
+  const R = REST[kind], parts = [], hairC = new THREE.Color(o.hair), browC = hairC.clone().multiplyScalar(.7);
+  const top = { x: .095, y: R.top + .012, z: [R.neckR[1] - .03, R.eyeZ + .03] };   // the head's outline, hair included
+  for (const h of [o.hairdo, o.beard && 'hair_beard'].filter(Boolean)) { let src; part(h).traverse(q => { if (q.isSkinnedMesh) src = q; }); const g = borrowed(kind, src, () => hairC.toArray()); parts.push(g);
+    const p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > R.eyeY) { top.x = Math.max(top.x, Math.abs(p.getX(i)) + .008); top.y = Math.max(top.y, p.getY(i) + .008); top.z[0] = Math.min(top.z[0], p.getZ(i) - .008); } }
+  // Eyes: white, with an iris and a pupil on the front of each eyeball.
+  const eye = part(kind).getObjectByName('Eyes'), ep = eye.geometry.attributes.position, mid = [0, 0], cnt = [0, 0], iris = new THREE.Color(o.eyes), d = new THREE.Vector3();
+  for (let i = 0; i < ep.count; i++) { const s = ep.getX(i) > 0 ? 1 : 0; mid[s] += ep.getX(i); cnt[s]++; }
+  parts.push(borrowed(kind, eye, v => { const s = v.x > 0 ? 1 : 0, f = d.set(v.x - mid[s] / cnt[s], v.y - R.eyeY, v.z - (R.eyeZ - .014)).normalize().z; return f > .93 ? [.02, .015, .012] : f > .78 ? iris.toArray() : [.93, .91, .88]; }));
+  parts.push(borrowed(kind, part(kind).getObjectByName('Eyebrows'), () => browC.toArray()));
+  const cx = 0, cy = R.eyeY + .03, cz = (top.z[0] + top.z[1]) / 2, rx = top.x + .006, rz = (top.z[1] - top.z[0]) / 2 + .006, ry = top.y - cy + .006;
+  if (o.hat === 'beanie') {
+    parts.push(made(kind, new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI * .5).scale(rx, ry * 1.08, rz).rotateX(-.12).translate(cx, cy, cz), 'Head', o.hatColor));
+    parts.push(made(kind, new THREE.CylinderGeometry(1, 1, 1, 20, 1, true).scale(rx + .008, .04, rz + .008).rotateX(-.12).translate(cx, cy + .02, cz), 'Head', o.hatTrim));
+    if (o.pom) parts.push(made(kind, new THREE.SphereGeometry(.035, 10, 8).translate(cx, cy + ry * 1.08 + .02, cz - .02), 'Head', o.hatTrim));
+  }
+  if (o.hat === 'cap') {
+    const turn = o.backwards ? Math.PI : 0, crown = new THREE.SphereGeometry(1, 20, 8, 0, Math.PI * 2, 0, Math.PI * .5).scale(rx, (top.y - cy) * .8 + .01, rz).translate(0, cy + .005, 0);
+    const brim = new THREE.CylinderGeometry(1, 1, .008, 20, 1, false, -Math.PI / 2, Math.PI).scale(rx * .92, 1, .1).rotateX(.18).translate(0, cy + .006, rz * .82), button = new THREE.SphereGeometry(.012, 8, 6).translate(0, top.y - .002, 0);
+    for (const g of [crown, brim, button]) parts.push(made(kind, g.rotateY(turn).translate(cx, 0, cz), 'Head', g === crown ? o.hatColor : o.hatTrim));
+  }
+  if (o.shades) { const z = R.eyeZ + .016; for (const s of [-1, 1]) parts.push(made(kind, new THREE.BoxGeometry(.042, .026, .006).translate(s * .032, R.eyeY, z), 'Head', 0x141517)); parts.push(made(kind, new THREE.BoxGeometry(.11, .006, .006).translate(0, R.eyeY + .011, z), 'Head', 0x141517)); }
+  if (o.scarf) {   // a knitted scarf wrapped round the neck, in two-color bands
+    const [nx, z0, z1] = R.neckR, y = R.neck.y + .015, ring = new THREE.TorusGeometry(1, .034, 8, 24).rotateX(Math.PI / 2), c = ring.attributes.position.count;
+    ring.scale(nx + .04, .85, (z1 - z0) / 2 + .04).translate(0, y, (z0 + z1) / 2); parts.push(made(kind, ring, 'neck_01', o.scarf[0]));
+    const col = ring.attributes.color; for (let i = 0; i < c; i++) if (Math.floor((Math.atan2(ring.attributes.position.getZ(i) - (z0 + z1) / 2, ring.attributes.position.getX(i)) + 4) * 4) % 2) col.setXYZ(i, ...new THREE.Color(o.scarf[1]).toArray());
+  }
+  // Held in the right hand. Built upright (y along the raised arm, z toward the boat), then laid along the arm as it rests, out to the side.
+  if (o.held) {
+    const H = R.hand, place = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1)).setPosition(H.x - .05, H.y, H.z + .02), bits = [];
+    if (o.held === 'phone') { bits.push([new THREE.BoxGeometry(.07, .13, .01).translate(0, .03, .03), 0x15171a]); for (const s of [-1, 1]) bits.push([new THREE.PlaneGeometry(.06, .115).rotateY(s < 0 ? Math.PI : 0).translate(0, .03, .03 + s * .0055), 0xd8efff]); }
+    if (o.held === 'finger') {   // a big foam finger, #1 on the front
+      const g = new THREE.BoxGeometry(.15, .17, .06).translate(0, .07, 0); bits.push([g, o.foam, [16, 24, 8]], [new THREE.CapsuleGeometry(.032, .15, 4, 10).translate(-.035, .27, 0), o.foam], [new THREE.CapsuleGeometry(.026, .05, 4, 8).rotateZ(-1.1).translate(.09, .1, 0), o.foam]);
+    }
+    if (o.held === 'sign') { bits.push([new THREE.CylinderGeometry(.012, .012, .62, 8).translate(0, .25, 0), 0xc9a876], [new THREE.BoxGeometry(.62, .38, .012).translate(0, .72, 0), 0xffffff, [16, 24, o.sign]]); }
+    for (const [g, color, print] of bits) parts.push(made(kind, g.applyMatrix4(place), 'hand_r', color, print));
+  }
+  return mergeGeometries(parts);
+}
+// A wardrobe of looks to share: a few dozen per body and per thing held, made when first needed.
+const looks = new Map();
+function lookFor(kind, held, kid = false) {
+  const key = kind + held + kid, pool = looks.get(key) ?? looks.set(key, []).get(key);
+  if (pool.length >= (held ? 5 : kid ? 6 : 26)) return pick(pool);
+  const hat = rand() < (kid ? .5 : .42) ? (rand() < .55 ? 'beanie' : 'cap') : null, hairdo = hat === 'beanie' && kind === 'man' ? null : pick(HAIRDO[kind]);
+  const old = !kid && rand() < .12, o = { hairdo: hat && hairdo === 'hair_buns' ? 'hair_long' : hairdo, beard: kind === 'man' && !kid && rand() < .3, hair: old ? pick([0x9a958e, 0xc4c0b8, 0x6d6d6d]) : pick(HAIR), eyes: pick(EYES),
+    hat, hatColor: pick(KNITS), hatTrim: pick(KNITS), pom: rand() < .7, backwards: rand() < .25, shades: !kid && rand() < .12, scarf: rand() < .3 ? [pick(KNITS), pick(KNITS)] : null,
+    held, sign: rand() * SIGNS.length | 0, foam: pick([0xc8102e, 0x0c2340, 0xffd23f, 0xf4f4f2]) };
+  const g = kit(kind, o); pool.push(g); return g;
+}
 
 // A rig is one skeleton playing one move. Fans share rigs, and their meshes are bound to it in "detached" mode, so each fan stands where it likes.
-const MOVES = { cheer: 'Idle_Loop', wave: 'Idle_Loop', phone: 'Idle_Loop', dance: 'Dance_Loop', yell: 'Idle_Rail_Call', nod: 'Yes' };
-const rigs = [];
-function rig(kind, move, phase) {
-  const root = clone(part(kind)), mixer = new THREE.AnimationMixer(root), action = mixer.clipAction(clip(MOVES[move])).play(); action.time = phase * action.getClip().duration;
-  const meshes = []; root.traverse(o => { if (o.isSkinnedMesh) meshes.push(o); }); meshes.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
-  const bones = Object.fromEntries(meshes[0].skeleton.bones.map(b => [b.name, b])), hair = {};
-  for (const h of BODY[kind].hair) { let src; part(h).traverse(o => { if (o.isSkinnedMesh) src = o; }); hair[h] = { geometry: src.geometry, skeleton: new THREE.Skeleton(src.skeleton.bones.map(b => bones[b.name]), src.skeleton.boneInverses) }; }
-  const r = { kind, move, phase, root, mixer, bones, body: meshes[0], eyes: root.getObjectByName('Eyes'), brows: root.getObjectByName('Eyebrows'), hair, hop: 0 }; rigs.push(r); return r;
+// Fans switch rigs as the boat comes: calm before (chatting, arms folded, on the phone), wild while it passes (cheering, jumping, clapping).
+const MOVES = { idle: 'Idle_Loop', talk: 'Idle_Talking_Loop', fold: 'Idle_FoldArms_Loop', nod: 'Yes', ear: 'Idle_TalkingPhone_Loop', cheer: 'Idle_Loop', jump: 'Jump_Loop', clap: 'Idle_Loop',
+  wave: 'Idle_Loop', film: 'Idle_Loop', dance: 'Dance_Loop', yell: 'Idle_Rail_Call', pump: 'Idle_Loop', sign: 'Idle_Loop', carry: 'Idle_Loop', sit: 'Sitting_Idle_Loop', sitwave: 'Sitting_Talking_Loop', ride: 'Sitting_Idle_Loop', hero: 'Idle_Loop' };
+const rigs = [], lean = new Map();
+// Most bones keep still in a move (the fingers, mostly): set those once instead of every frame, so many more moves can play at once.
+function trim(name) {
+  if (lean.has(name)) return lean.get(name);
+  const c = clip(name).clone(), still = [];
+  c.tracks = c.tracks.filter(t => { const v = t.values, n = t.getValueSize(); for (let i = n; i < v.length; i++) if (Math.abs(v[i] - v[i % n]) > 1e-5) return true; if (/arm|hand|thigh|calf|foot|Head/.test(t.name)) return true; still.push([t.name, v.slice(0, n)]); return false; });
+  lean.set(name, { c, still }); return lean.get(name);
+}
+function rig(kind, move, phase, kid = false) {
+  const root = clone(part(kind)), mixer = new THREE.AnimationMixer(root), { c, still } = trim(MOVES[move]), action = mixer.clipAction(c).play(); action.time = phase * c.duration; action.timeScale = .85 + rand() * .35;
+  for (const [track, v] of still) { const [node, key] = track.split('.'), o = root.getObjectByName(node); if (o) o[key].fromArray(v); }
+  let body; root.traverse(o => { if (o.isSkinnedMesh && (!body || o.geometry.attributes.position.count > body.geometry.attributes.position.count)) body = o; });
+  root.traverse(o => { if (o.isMesh) o.visible = false; }); for (const o of root.children.filter(q => q.isMesh)) root.remove(o);   // only the bones are needed
+  const bones = Object.fromEntries(body.skeleton.bones.map(b => [b.name, b]));
+  const r = { kind, move, phase, kid, rate: 6 + rand() * 2.5, root, mixer, bones, skeleton: body.skeleton, hop: 0 }; rigs.push(r); return r;
 }
 // Arm poses on top of the moves: turn a bone so its child points along a direction (in the rig's own space: y up, the figure faces +z).
-const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), va = new THREE.Vector3(), vb = new THREE.Vector3();
+const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), va = new THREE.Vector3(), vb = new THREE.Vector3(), vd = new THREE.Vector3();
 function point(bone, child, dir) {
   bone.updateWorldMatrix(true, true); va.setFromMatrixPosition(child.matrixWorld).sub(vb.setFromMatrixPosition(bone.matrixWorld)).normalize();
   qa.setFromUnitVectors(va, dir.normalize()); bone.parent.getWorldQuaternion(qb); bone.quaternion.premultiply(qb).premultiply(qa).premultiply(qb.invert());
 }
 function arms(r, t) {
-  const b = r.bones, k = r.phase * 6.3, s = Math.sin(t * 7 + k);
-  const up = (side, lift, reach, bend) => { point(b[`upperarm_${side}`], b[`lowerarm_${side}`], new THREE.Vector3(side === 'l' ? lift : -lift, 1, reach)); point(b[`lowerarm_${side}`], b[`hand_${side}`], new THREE.Vector3(side === 'l' ? bend : -bend, 1, reach + .2)); };
-  if (r.move === 'cheer') { up('l', .45 + s * .15, .1, .1 + s * .2); up('r', .45 + s * .15, .1, .1 + s * .2); r.hop = Math.max(0, Math.sin(t * 7 + k)) * .22; }
+  const b = r.bones, k = r.phase * 6.3, s = Math.sin(t * r.rate + k), side = q => q === 'l' ? 1 : -1;
+  const up = (q, lift, reach, bend) => { point(b[`upperarm_${q}`], b[`lowerarm_${q}`], vd.set(side(q) * lift, 1, reach)); point(b[`lowerarm_${q}`], b[`hand_${q}`], vd.set(side(q) * bend, 1, reach + .2)); };
+  const aim = (q, ux, uy, uz, lx, ly, lz) => { point(b[`upperarm_${q}`], b[`lowerarm_${q}`], vd.set(side(q) * ux, uy, uz)); point(b[`lowerarm_${q}`], b[`hand_${q}`], vd.set(side(q) * lx, ly, lz)); };
+  r.hop = 0;
+  if (r.move === 'cheer') { up('l', .45 + s * .15, .1, .1 + s * .2); up('r', .45 + s * .15, .1, .1 + s * .2); r.hop = Math.max(0, s) * .2; }
+  if (r.move === 'jump') { up('l', .7 + s * .2, .15, .3); up('r', .7 + s * .2, .15, .3); }
   if (r.move === 'wave') up('r', .55, .2, .35 * Math.sin(t * 9 + k));
-  if (r.move === 'phone') { point(b.upperarm_r, b.lowerarm_r, new THREE.Vector3(-.25, .55, .9)); point(b.lowerarm_r, b.hand_r, new THREE.Vector3(.1, .9, .6)); }
+  if (r.move === 'film') aim('r', .25, .55, .9, -.1, .9, .6);
+  if (r.move === 'clap') { const c = Math.max(0, Math.sin(t * r.rate * 1.3 + k)); aim('l', .4, -.45, .75, -.8 - c * .45, .55, .4); aim('r', .4, -.45, .75, -.8 - c * .45, .55, .4); }
+  if (r.move === 'pump') { up('r', .12 + s * .08, .2, .05); r.hop = Math.max(0, s) * .1; }
+  if (r.move === 'sign') { up('r', .15 + Math.sin(t * 2 + k) * .18, .15, .05); aim('l', .5, -.4, .6, -.6, .8, .4); }
+  if (r.move === 'carry') { aim('l', .55, .45, .35, -.15, .9, .3); aim('r', .55, .45, .35, -.15, .9, .3); }
+  if (r.move === 'ride') { point(b.thigh_l, b.calf_l, vd.set(.55, -.1, .85)); point(b.thigh_r, b.calf_r, vd.set(-.55, -.1, .85)); point(b.calf_l, b.foot_l, vd.set(.15, -1, -.05)); point(b.calf_r, b.foot_r, vd.set(-.15, -1, -.05)); up('l', .5 + s * .2, .1, .2); up('r', .5 + s * .2, .1, .2); }
+  if (r.move === 'sitwave') up(r.phase > .5 ? 'l' : 'r', .6, .15, .35 * Math.sin(t * 8 + k));
+  if (r.kid) b.Head.scale.setScalar(1.28);   // children: smaller, with bigger heads
 }
-// One person: body and hair bound to a rig, standing at x, y, z and turned by turn (0 faces +z).
+// One person: a body and everything else, bound to a rig, standing at x, y, z, turned by turn (0 faces +z), and size [height, width].
 const ROUND = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 1.4);
-function person(r, look, x, y, z, turn) {
-  const p = new THREE.Group(), bind = (geometry, skeleton, material) => { const m = new THREE.SkinnedMesh(geometry, material); m.bindMode = THREE.DetachedBindMode; m.bind(skeleton, new THREE.Matrix4()); m.boundingSphere = ROUND; p.add(m); return m; };
-  bind(r.body.geometry, r.body.skeleton, look.body); if (look.hair) bind(r.hair[look.hair].geometry, r.hair[look.hair].skeleton, look.hairMat);
-  if (look.eyes) { bind(r.eyes.geometry, r.eyes.skeleton, look.eyes); bind(r.brows.geometry, r.brows.skeleton, look.hairMat); }
-  if (r.move === 'phone') { const ph = bind(phone(r), r.body.skeleton, mat(0x15171a, { roughness: .3, metalness: .4 })); ph.frustumCulled = false; }
-  p.position.set(x, y, z); p.rotation.y = turn; p.userData = { r, y }; return p;
+function person(r, look, x, y, z, turn, size = [1, 1]) {
+  const p = new THREE.Group(), bind = (geometry, material) => { const m = new THREE.SkinnedMesh(geometry, material); m.bindMode = THREE.DetachedBindMode; m.bind(r.skeleton, new THREE.Matrix4()); m.boundingSphere = ROUND; p.add(m); return m; };
+  p.userData = { r, y, meshes: [bind(look.geo, look.body), bind(look.kit, kitMat)] };
+  p.position.set(x, y, z); p.rotation.y = turn; p.scale.set(size[1], size[0], size[1]); return p;
 }
-// A phone in the right hand: a small box that is skinned to the hand bone, so it moves with whoever holds it.
-function phone(r) {
-  const i = r.body.skeleton.bones.indexOf(r.bones.hand_r), at = new THREE.Matrix4().copy(r.body.skeleton.boneInverses[i]).invert();
-  const g = new THREE.BoxGeometry(.075, .012, .15).translate(-.09, -.03, 0).applyMatrix4(new THREE.Matrix4().extractRotation(at)).applyMatrix4(new THREE.Matrix4().makeTranslation(new THREE.Vector3().setFromMatrixPosition(at)));
-  const n = g.attributes.position.count; g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(new Array(n * 4).fill(0).map((_, k) => k % 4 ? 0 : i), 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(new Array(n * 4).fill(0).map((_, k) => k % 4 ? 0 : 1), 4));
-  return g;
-}
+const wearing = (r, p) => { for (const m of p.userData.meshes) m.skeleton = r.skeleton; p.userData.r = r; };
 let born = 0;
-function somebody(kind = pick(['man', 'woman'])) {
-  const tone = (born++ * 3 + (rand() * 2 | 0)) % TONES.length, fan = rand() < JERSEY_SHARE, [shirt, ink] = fan ? pick(JERSEYS) : [pick(SHIRTS)], number = fan ? 1 + (rand() * 98 | 0) : 0;   // tones go round evenly
-  return { kind, look: { body: dress(kind, tone, shirt, pick(PANTS), fan || rand() < .55 ? .42 : .74, rand() < .2 ? .3 : 0, number, ink), hair: rand() < .9 ? pick(BODY[kind].hair) : null, hairMat: pick(hairMats) } };
+function somebody(kind = pick(['man', 'woman']), held = null, kid = false) {
+  const tone = (born++ * 3 + (rand() * 2 | 0)) % TONES.length, fan = rand() < (kid ? .5 : JERSEY_SHARE), [shirt, trim] = fan ? pick(JERSEYS) : [pick(SHIRTS), pick(KNITS)];
+  const style = fan ? 1 : rand() < .25 ? 2 : rand() < .2 ? 3 : 0, cold = style === 2 || rand() < .3;
+  const body = dress(kind, { tone, shirt, trim, style, number: fan ? 1 + (rand() * 98 | 0) : 0, sleeve: cold ? 1 : .35, pants: pick(PANTS), shorts: !cold && rand() < .15, shoes: pick(SHOES) });
+  return { kind, look: { geo: BODY_GEO[kind], body, kit: lookFor(kind, held, kid) } };
 }
-for (const kind of ['man', 'woman']) for (const [move, n] of [['cheer', 3], ['wave', 2], ['phone', 2], ['dance', 1], ['yell', 1], ['nod', 1]]) for (let i = 0; i < n; i++) rig(kind, move, i / n + rand() * .2);
-const rigFor = (kind, moves) => pick(rigs.filter(r => r.kind === kind && moves.includes(r.move)));
+const pickRig = (kind, moves, kid = false) => pick(rigs.filter(r => r.kind === kind && r.kid === kid && moves.includes(r.move)));
+for (const kind of ['man', 'woman']) {
+  for (const [move, n] of [['idle', 2], ['talk', 2], ['fold', 1], ['nod', 1], ['ear', 1], ['cheer', 4], ['jump', 2], ['clap', 3], ['wave', 2], ['film', 2], ['dance', 1], ['yell', 1], ['pump', 2], ['sign', 2], ['carry', 1], ['sit', 1], ['sitwave', 2]]) for (let i = 0; i < n; i++) rig(kind, move, i / n + rand() * .2);
+  for (const [move, n] of [['idle', 1], ['cheer', 1], ['jump', 1], ['ride', 1]]) for (let i = 0; i < n; i++) rig(kind, move, rand(), true);
+}
+for (const r of rigs) { r.mixer.update(0); arms(r, 0); r.root.updateMatrixWorld(true); }
+// Who holds what, and the moves they make before and as the boat comes by.
+const ROLES = { none: [['idle', 'talk', 'talk', 'fold', 'nod'], ['cheer', 'cheer', 'jump', 'clap', 'clap', 'wave', 'dance', 'yell']], phone: [['ear', 'idle'], ['film']], finger: [['idle'], ['pump']], sign: [['sign'], ['sign']] };
 
-await document.fonts.load('900 64px Inter').catch(() => {});   // the lettering on the boat uses the page's font
 const { boat, wheels, tick, walk } = duckBoat(); scene.add(mover(boat));
-// Riders standing between the benches, waving at the crowd over the rails, and the hero up on the foredeck with arms up and a gold cup.
-const riders = [];
-for (const [row, s] of [[2, 1], [2, -1], [3, -1], [4, 1], [4, -1], [5, 1], [5, -1]]) { const w = somebody(), x = ROWS[row] + .43, z = s * (.78 + rand() * .2), p = person(rigFor(w.kind, ['wave', 'wave', 'cheer', 'phone']), w.look, x, FLOOR, z, s > 0 ? .25 : Math.PI - .25); boat.add(mover(p)); riders.push(p); }
-const heroRig = rig('man', 'cheer', .5), hero = person(heroRig, { body: dress('man', 2, 0x0c2340, 0x3a3f47, .42, 0, 1, 0xffffff), hair: 'hair_buzzed', hairMat: hairMats[2], eyes: mat(0xffffff, { map: tex('eye.jpg'), roughness: .3 }) }, 3.6, 2.15, 0, Math.PI / 2);   // on the foredeck, in front of the windshield
-heroRig.move = 'hero'; boat.add(mover(hero));
+// Soft round shadows under everyone's feet, so they stand on the street rather than float over it. One mesh for the whole crowd.
+const blob = new THREE.MeshBasicMaterial({ map: picture(64, 64, (g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); r.addColorStop(0, 'rgba(0,0,0,.5)'); r.addColorStop(.5, 'rgba(0,0,0,.28)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); }), color: 0x000000, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+blob.map.colorSpace = THREE.NoColorSpace;
+const feet = [], shadows = (list, parent) => { const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), blob, list.length); list.forEach(([x, y, z, r], i) => { dot.position.set(x, y + .02, z); dot.scale.set(r, 1, r); dot.rotation.set(0, 0, 0); dot.updateMatrix(); m.setMatrixAt(i, dot.matrix); }); dot.scale.set(1, 1, 1); m.frustumCulled = false; parent.add(m); };
+const dot = new THREE.Object3D();
+// Riders: some sit on the benches waving, some stand between them at the rails, and the hero is up on the foredeck with arms up and a gold cup.
+const riders = [], deckFeet = [];
+for (const [row, s, sit] of [[1, 1, 1], [1, -1, 1], [2, 1, 0], [2, -1, 1], [3, -1, 0], [3, 1, 1], [4, 1, 0], [4, -1, 0], [5, 1, 1], [5, -1, 0]]) {
+  const film = !sit && rand() < .3, w = somebody(undefined, film ? 'phone' : null), r = pickRig(w.kind, sit ? ['sit', 'sitwave', 'sitwave'] : film ? ['film'] : ['wave', 'wave', 'cheer', 'clap', 'yell']);
+  if (sit) {   // set the hips on the cushion
+    const turn = Math.PI / 2, hips = r.bones.pelvis.getWorldPosition(new THREE.Vector3()).applyAxisAngle(THREE.Object3D.DEFAULT_UP, turn), z = s * (.86 + rand() * .1);
+    const p = person(r, w.look, ROWS[row] + .02 - hips.x, FLOOR + .6 - hips.y, z - hips.z, turn); boat.add(mover(p));
+  } else {
+    const x = ROWS[row] + .43, z = s * (.8 + rand() * .2), p = person(r, w.look, x, FLOOR, z, s > 0 ? .3 : Math.PI - .3, [.95 + rand() * .1, .95 + rand() * .15]);
+    boat.add(mover(p)); riders.push(p); deckFeet.push([x, FLOOR, z, .7]);
+  }
+}
+const heroRig = rig('man', 'hero', .5), heroLook = { geo: null, body: dress('man', { tone: 2, shirt: 0x0c2340, trim: 0xffffff, style: 1, number: 1, sleeve: .35, pants: 0x3a3f47, shoes: SHOES[0] }), kit: kit('man', { hairdo: 'hair_buzzed', hair: HAIR[2], eyes: EYES[0] }) };
+heroLook.geo = BODY_GEO.man; const hero = person(heroRig, heroLook, 3.6, 2.15, 0, Math.PI / 2); boat.add(mover(hero)); deckFeet.push([3.6, 2.15, 0, .8]);   // on the foredeck, in front of the windshield
+shadows(deckFeet, boat);
 const gold = mat(0xe0b23a, { metalness: 1, roughness: .22 }), cup = new THREE.Group();
 cup.add(new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.09, 0], [.09, .02], [.03, .05], [.025, .16], [.05, .19], [.13, .27], [.15, .4], [.14, .41], [0, .3]].map(p => new THREE.Vector2(...p)), 40), gold));
 for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.TorusGeometry(.07, .014, 10, 24, Math.PI), gold); h.position.set(s * .15, .32, 0); h.rotation.z = s * Math.PI / 2; cup.add(h); }
 boat.add(mover(cup));
 
-// The crowd, three or four deep behind the curb on both sides, facing the street.
-const fans = [];
-for (let i = 0; i < FANS; i++) {
-  const x = FROM + 4 + (TO - FROM - 2) * rand(), s = i % 2 ? 1 : -1, curb = street.curb(x, s) ?? s * 6, wall = street.wall(x, s), room = wall == null ? 3.5 : Math.min(3.5, Math.abs(wall - curb) - .5);
-  if (room < .5) continue; const z = curb + s * (.35 + rand() * room), w = somebody(), f = person(rigFor(w.kind, ['cheer', 'cheer', 'wave', 'phone', 'dance', 'yell', 'nod']), w.look, x, street.height(x, z), z, (s > 0 ? Math.PI : 0) + (rand() - .5) * .8);
-  scene.add(mover(f)); fans.push(f);
+// The crowd: groups of friends and families along both curbs, thickest at the front, a few children, some on a parent's shoulders.
+const fans = [], spots = [];
+for (let tries = 0; spots.length < FANS && tries < FANS * 20; tries++) {
+  const s = tries % 2 ? 1 : -1, gx = FROM + 4 + (TO - FROM - 6) * rand(), size = 1 + (rand() * rand() * 12 | 0), spread = .5 + size * .22;
+  for (let k = 0; k < size && spots.length < FANS; k++) {
+    const x = gx + (rand() - .5) * 2 * spread, curb = street.curb(x, s) ?? s * 6, wall = street.wall(x, s), room = wall == null ? 3.5 : Math.min(3.5, Math.abs(wall - curb) - .5);
+    if (room < .5) continue; const kid = rand() < .08, z = curb + s * (.35 + (kid ? .3 : Math.pow(rand(), 1.7)) * room);
+    if (spots.some(q => Math.hypot(q.x - x, q.z - z) < .58)) continue; spots.push({ x, z, s, kid, gx });
+  }
 }
+for (const { x, z, s, kid, gx } of spots) {
+  const held = kid ? null : (q => q < .14 ? 'phone' : q < .2 ? 'finger' : q < .245 ? 'sign' : null)(rand()), carry = !kid && !held && rand() < .03, w = somebody(undefined, held, kid), role = ROLES[held ?? 'none'];
+  const calm = carry ? pickRig(w.kind, ['carry']) : kid ? pickRig(w.kind, ['idle'], true) : pickRig(w.kind, role[0]), hype = carry ? calm : kid ? pickRig(w.kind, ['cheer', 'jump'], true) : pickRig(w.kind, role[1]);
+  const base = s > 0 ? Math.PI : 0, chat = THREE.MathUtils.clamp((gx - x) * .6, -.9, .9) * (calm.move === 'talk' ? 1 : .3), size = kid ? [.52 + rand() * .12, 1] : [.92 + rand() * .15, .94 + rand() * .2];
+  const f = person(calm, w.look, x, street.height(x, z), z, base - s * chat + (rand() - .5) * .3, size);
+  Object.assign(f.userData, { calm, hype, base, rest: f.rotation.y }); scene.add(mover(f)); fans.push(f); feet.push([x, f.userData.y, z, kid ? .45 : .75 * size[1]]);
+  if (carry) {   // a child up on the shoulders, legs either side of the head
+    const c = somebody(undefined, null, true), kr = pickRig(c.kind, ['ride'], true), head = calm.bones.Head.getWorldPosition(new THREE.Vector3()), hips = kr.bones.pelvis.getWorldPosition(new THREE.Vector3()), k = .58 / size[0];
+    const child = person(kr, c.look, head.x - hips.x * k, head.y - .02 - hips.y * k, head.z - .12 - hips.z * k, 0, [k, k]); child.userData.y = child.position.y; f.add(child);
+  }
+}
+shadows(feet, scene);
 
 // Confetti and streamers: little paper squares and long ribbons that flutter down around the boat.
 const PAPER = 1400, paper = new THREE.InstancedMesh(new THREE.PlaneGeometry(.06, .04), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .4, metalness: .3 }), PAPER);
@@ -363,7 +573,7 @@ function step(dx, dz) {
     for (const { p, r } of around) { const ox = on.x - p.position.x, oz = on.z - p.position.z, l = Math.hypot(ox, oz); if (l < r) { const f = l ? r / l : 1; on.x = p.position.x + (l ? ox * f : -r); on.z = p.position.z + oz * f; } }
   }
 }
-const deckEye = new THREE.Vector3();
+const deckEye = new THREE.Vector3(), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 let x = FROM + 14, z = 0, t = 0, said = 0;
 street.onFrame(dt => {
@@ -375,7 +585,13 @@ street.onFrame(dt => {
   const b = heroRig.bones; for (const side of ['l', 'r']) { point(b[`upperarm_${side}`], b[`lowerarm_${side}`], new THREE.Vector3(side === 'l' ? .2 : -.2, 1, .05 + Math.sin(t * 3) * .05)); point(b[`lowerarm_${side}`], b[`hand_${side}`], new THREE.Vector3(side === 'l' ? -.3 : .3, 1, 0)); }
   heroRig.root.updateMatrixWorld(true); hero.updateMatrixWorld(true);
   cup.position.copy(va.setFromMatrixPosition(b.hand_l.matrixWorld).add(vb.setFromMatrixPosition(b.hand_r.matrixWorld)).multiplyScalar(.5)).applyMatrix4(hero.matrix).setY(cup.position.y + .03); cup.rotation.set(0, Math.sin(t) * .3, 0); cup.scale.setScalar(1.5);
-  for (const f of [...fans, ...boat.children.filter(o => o.userData.r)]) f.position.y = f.userData.y + f.userData.r.hop * (Math.abs(f.position.x - x) < 16 || f.parent === boat ? 1 : 0);
+  // Fans near the boat go wild and turn to watch it; the rest chat among themselves, and calm down again once it has passed.
+  for (const f of fans) {
+    const u = f.userData, d = f.position.x - x, wild = d > -26 && d < 16, r = wild ? u.hype : u.calm; if (r !== u.r) wearing(r, f);
+    const face = wild ? u.base + THREE.MathUtils.clamp(wrap(Math.atan2(x + 2 - f.position.x, z - f.position.z) - u.base), -1.1, 1.1) : u.rest;
+    f.rotation.y += wrap(face - f.rotation.y) * Math.min(1, dt * 2.5); f.position.y = u.y + r.hop;
+  }
+  for (const p of riders) p.position.y = p.userData.y + p.userData.r.hop;
   bits.forEach((q, i) => {
     q.p.y -= q.fall * dt; q.p.x += Math.sin(t * 2 + i) * dt * .4 - SPEED * dt * .3; if (q.p.y < 0) { q.p.y = 11; q.p.x = (Math.random() - .5) * 30; }
     one.position.set(x + q.p.x, boat.position.y + q.p.y, z + q.p.z); one.rotation.set(q.spin.x * t, q.spin.y * t, i < PAPER ? q.spin.z * t : Math.sin(t * 3 + i) * .4); one.updateMatrix();
