@@ -4,15 +4,17 @@ A duck boat parade down Elm Street in full 3D, and the crowd loses it. A parody.
 
 **Data:** 3D model (mesh). **Change this first:** main.js: HERO, CHEERS and SPEED.
 
-## Run it
+## Try it, then make it yours
+
+Try it live: https://openstreet3d.org/templates/goat/
 
 ```sh
-npx degit roadgnar/openstreet3d/templates/goat my-app
-cd my-app
+mkdir my-app && cd my-app
+curl -fsSO 'https://openstreet3d.org/templates/goat/{index.html,main.js,README.md}'
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. No build step and nothing to install: `npx serve` works too. Browser modules do not load from a `file://` address, so serve the folder.
+Open http://localhost:8000. No build step. `npx serve` works too, and so does `npx degit roadgnar/openstreet3d/templates/goat my-app` for the copy. Browser modules do not load from a `file://` address, so serve the folder.
 
 A parody, for fun. Not affiliated with or endorsed by anyone named in it, any team or any league. The first load is about 12 MB.
 

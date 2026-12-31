@@ -4,15 +4,17 @@ Play a real drive back like a dashcam, with a passenger who will not stop talkin
 
 **Data:** Street photos (imagery). **Change this first:** main.js: START, FPS and CHATTER.
 
-## Run it
+## Try it, then make it yours
+
+Try it live: https://openstreet3d.org/templates/dashcam/
 
 ```sh
-npx degit roadgnar/openstreet3d/templates/dashcam my-app
-cd my-app
+mkdir my-app && cd my-app
+curl -fsSO 'https://openstreet3d.org/templates/dashcam/{index.html,main.js,README.md}'
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. No build step and nothing to install: `npx serve` works too. Browser modules do not load from a `file://` address, so serve the folder.
+Open http://localhost:8000. No build step. `npx serve` works too, and so does `npx degit roadgnar/openstreet3d/templates/dashcam my-app` for the copy. Browser modules do not load from a `file://` address, so serve the folder.
 
 Each photo id ends in its frame number, so the next frame is that number plus one: `/v1/photos/ID`.
 

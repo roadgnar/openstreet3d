@@ -2,11 +2,15 @@
 
 Tiny apps on real street data, made to be copied and changed. Each folder is `index.html`, `main.js` (under about 60 lines) and a README. There is no build step.
 
+Try any of them live at `https://openstreet3d.org/templates/NAME/`. To make one yours:
+
 ```sh
-npx degit roadgnar/openstreet3d/templates/street-photos my-app
-cd my-app
+mkdir my-app && cd my-app
+curl -fsSO 'https://openstreet3d.org/templates/drive/{index.html,main.js,README.md}'
 python3 -m http.server 8000      # then open http://localhost:8000
 ```
+
+Or copy it from GitHub: `npx degit roadgnar/openstreet3d/templates/drive my-app`.
 
 | Template | Data | What it does |
 | --- | --- | --- |

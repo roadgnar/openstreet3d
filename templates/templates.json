@@ -1,7 +1,9 @@
 {
- "about": "Starter templates: tiny apps on real street data. Each folder is index.html, main.js and a README. Copy one, run one command, open it in the browser.",
- "get": "npx degit roadgnar/openstreet3d/templates/ID my-app",
- "run": "cd my-app && python3 -m http.server 8000, then open http://localhost:8000",
+ "about": "Starter templates: tiny apps on real street data. Each folder is index.html, main.js and a README. Try one live, then copy it with one command and run it.",
+ "open": "https://openstreet3d.org/templates/ID/",
+ "get": "mkdir my-app && cd my-app && curl -fsSO 'https://openstreet3d.org/templates/ID/{index.html,main.js,README.md}'",
+ "get_from_github": "npx degit roadgnar/openstreet3d/templates/ID my-app",
+ "run": "python3 -m http.server 8000, then open http://localhost:8000",
  "types": {
   "imagery": "Street photos from Cyvl's scans, through /v1/photos. Cambridge, MA first",
   "pointcloud": "LiDAR for any US street, through lib/openstreet3d.js",
