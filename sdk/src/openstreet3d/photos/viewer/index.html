@@ -6,18 +6,26 @@
 <head>
 <meta charset="utf-8" />
 <title>OpenStreet3D viewer</title>
+<link rel="icon" href="https://openstreet3d.org/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap">
 <style>
-  html, body { margin: 0; height: 100%; background: #0b0e11; color: #dde3ea;
-               font: 13px -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; color-scheme: dark;
+               font: 14px/1.5 "Instrument Sans", system-ui, sans-serif; overflow: hidden; }
   #stage { position: absolute; inset: 0; }
   #bgImage { position: absolute; object-fit: fill; pointer-events: none; }
-  #hud { position: absolute; top: 10px; left: 10px; background: #161b22cc;
-         padding: 10px 14px; border-radius: 8px; z-index: 10; max-width: 380px; }
-  #hud b { color: #7ee787; }
-  .row { margin: 4px 0; display: flex; align-items: center; gap: 6px; }
+  #hud { position: absolute; top: 12px; left: 12px; right: 12px; max-width: 380px; box-sizing: border-box;
+         background: rgba(10, 12, 16, .82); padding: 12px 16px; border-radius: 12px; z-index: 10; overflow-wrap: anywhere;
+         box-shadow: inset 0 1px 1.5px rgb(255 255 255 / .3), inset 0 0 0 1px rgb(255 255 255 / .06), 0 14px 34px rgba(0, 0, 0, .6); }
+  #hud b { font-weight: 600; }
+  .row { margin: 4px 0; display: flex; align-items: center; gap: 8px; }
+  #hud .row, #hint { color: #a6afba; }
+  input { accent-color: #1557ff; }
   input[type=range] { width: 150px; }
+  input:focus-visible { outline: 2px solid #7fb8ff; outline-offset: 2px; }
+  [hidden] { display: none !important; }
   label.toggle { cursor: pointer; user-select: none; }
-  #err { color: #ff7b72; }
+  #ramp { flex: 1; height: 8px; border-radius: 99px; }
+  #err { color: #ff7a5c; }
 </style>
 </head>
 <body>
@@ -29,7 +37,8 @@
   <div class="row"><span>size</span><input id="ptSize" type="range" min="1" max="20" value="5" />
     <label class="toggle"><input id="rgbToggle" type="checkbox" /> RGB colors</label></div>
   <div class="row"><span>hide capture-range &lt;</span><input id="minRange" type="range" min="0" max="80" value="30" step="1" /><span id="minRangeVal">3.0 m</span></div>
-  <div>drag to orbit, double-click to reset to camera view</div>
+  <div class="row" id="legend"><span>road</span><span id="ramp"></span><span>paint, signs</span></div>
+  <div id="hint">drag to orbit, double-click to reset to camera view</div>
   <div id="err"></div>
 </div>
 <script type="importmap">
@@ -46,6 +55,7 @@ const stage = document.getElementById('stage');
 const bg = document.getElementById('bgImage');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;   // show the colors as they are in the file
 stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera();
@@ -60,20 +70,6 @@ renderer.domElement.addEventListener('dblclick', () => {
 });
 
 let intr = null;
-
-// Matplotlib viridis, 16 anchor stops (linearly interpolated).
-const VIRIDIS = [
-  [0.267,0.005,0.329],[0.283,0.131,0.449],[0.277,0.231,0.518],[0.254,0.323,0.553],
-  [0.221,0.412,0.564],[0.190,0.493,0.558],[0.164,0.571,0.541],[0.139,0.647,0.511],
-  [0.158,0.718,0.457],[0.267,0.785,0.379],[0.428,0.841,0.273],[0.622,0.882,0.158],
-  [0.815,0.905,0.110],[0.945,0.899,0.151],[0.993,0.906,0.144],[0.993,0.906,0.144]
-];
-function viridis(t) {
-  const x = Math.min(Math.max(t, 0), 1) * (VIRIDIS.length - 1);
-  const i = Math.floor(x), f = x - i;
-  const a = VIRIDIS[i], b = VIRIDIS[Math.min(i + 1, VIRIDIS.length - 1)];
-  return [a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f, a[2] + (b[2]-a[2])*f];
-}
 
 // OpenCV pinhole intrinsics -> OpenGL projection (row-major args).
 function intrinsicsProjectionMatrix(fx, fy, cx, cy, W, H, near, far) {
@@ -127,6 +123,7 @@ async function main() {
     const data = await (await fetch('data.json')).json();
     document.getElementById('title').textContent = data.frame_id;
     intr = data.intrinsics;
+    document.getElementById('ramp').style.background = `linear-gradient(90deg,${Array.from({ length: 17 }, (_, i) => `rgb(${data.ramp.slice(Math.min(i * 16, 255) * 3, Math.min(i * 16, 255) * 3 + 3)})`)})`;
     bg.src = 'image.jpg';
 
     // points.bin: N f32 xyz (camera frame) | N u8 intensity | N u8 range(0.1m) | N u8 rgb.
@@ -139,19 +136,18 @@ async function main() {
 
     // OpenCV camera axes (x right, y down, z forward) -> OpenGL (y up, -z).
     const pos = new Float32Array(n * 3);
-    const colViridis = new Float32Array(n * 3);
+    const colIntensity = new Float32Array(n * 3);
     const colRgb = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
       pos[3*i]   = xyz[3*i];
       pos[3*i+1] = -xyz[3*i+1];
       pos[3*i+2] = -xyz[3*i+2];
-      const v = viridis(inten[i] / 255);
-      colViridis[3*i] = v[0]; colViridis[3*i+1] = v[1]; colViridis[3*i+2] = v[2];
+      for (let k = 0; k < 3; k++) colIntensity[3*i+k] = data.ramp[3*inten[i]+k] / 255;
       colRgb[3*i] = rgb[3*i]/255; colRgb[3*i+1] = rgb[3*i+1]/255; colRgb[3*i+2] = rgb[3*i+2]/255;
     }
     const geom = new THREE.BufferGeometry();
     geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geom.setAttribute('color', new THREE.BufferAttribute(colViridis, 3));
+    geom.setAttribute('color', new THREE.BufferAttribute(colIntensity, 3));
     const mat = new THREE.PointsMaterial({
       size: 0.05, vertexColors: true, transparent: true, opacity: 1.0,
     });
@@ -164,7 +160,7 @@ async function main() {
     function applyRangeFilter() {
       const minDm = Number(document.getElementById('minRange').value);
       document.getElementById('minRangeVal').textContent = (minDm / 10).toFixed(1) + ' m';
-      const src = useRgb ? colRgb : colViridis;
+      const src = useRgb ? colRgb : colIntensity;
       let kept = 0;
       const fpos = new Float32Array(n * 3), fcol = new Float32Array(n * 3);
       for (let i = 0; i < n; i++) {
@@ -199,6 +195,7 @@ async function main() {
     document.getElementById('ptSize').oninput = e => { mat.size = e.target.value / 100; };
     document.getElementById('rgbToggle').onchange = e => {
       useRgb = e.target.checked;
+      document.getElementById('legend').hidden = useRgb;
       applyRangeFilter();
     };
     resize();

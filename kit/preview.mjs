@@ -2,7 +2,7 @@
 import http from 'node:http'; import { readFile } from 'node:fs/promises'; import { dirname, extname, join, normalize } from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), port = +process.env.PORT || 4321, LIVE = 'https://openstreet3d.org';
 const type = { '.js': 'text/javascript', '.json': 'application/json', '.geojson': 'application/geo+json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.wasm': 'application/wasm' };
-const page = id => `<!doctype html><meta charset="utf-8"><title>${id}</title><style>body{margin:0;font:16px system-ui}canvas{position:fixed;inset:0;width:100vw;height:100vh}.hud{position:fixed;left:16px;top:16px;max-width:320px;padding:14px;background:#fff;border-radius:12px}output{display:block;margin-bottom:10px}</style>
+const page = id => `<!doctype html><meta charset="utf-8"><title>${id}</title><link rel="icon" href="${LIVE}/favicon.ico"><style>body{margin:0;font:16px system-ui}canvas{position:fixed;inset:0;width:100vw;height:100vh}.hud{position:fixed;left:16px;top:16px;max-width:320px;padding:14px;background:#fff;border-radius:12px}output{display:block;margin-bottom:10px}</style>
 <canvas tabindex="0"></canvas><div class="hud"><output>Loading</output><div class="actions"></div></div>
 <script type="module">import('/run/${id}.js').then(() => { document.body.dataset.ready = 1; }, e => { console.error(e); document.querySelector('output').textContent = e.message; });</script>`;
 http.createServer(async (q, r) => {

@@ -14,6 +14,7 @@ from openstreet3d.street import open_street
 
 PAGE = """<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name}</title>
+<link rel="icon" href="https://openstreet3d.org/favicon.ico">
 <style>
 body{{margin:0;font:16px/1.45 system-ui,sans-serif}}canvas:not(.chart){{position:fixed;inset:0;width:100%;height:100%}}
 .panel{{position:fixed;left:20px;bottom:20px;max-width:420px;padding:18px 20px;border-radius:16px;background:#fff}}

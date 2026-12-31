@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from openstreet3d.api import SCAN, inside, plain, write_new
+from openstreet3d.photos.colors import intensity_scale, ramp_table
 
 if TYPE_CHECKING:
     from openstreet3d.photos.frame import Frame
@@ -77,12 +78,9 @@ def export_viewer_bundle(
         if cloud.rgb is not None
         else np.full((len(cloud), 3), 200, dtype=np.uint8)
     )
-    # Percentile-normalized intensity (uint8) drives the viridis ramp in JS.
+    # Where each point sits on the color ramp (uint8). data.json carries the colors.
     if cloud.intensity is not None and len(cloud):
-        lo, hi = np.percentile(cloud.intensity, [2, 98])
-        intensity_u8 = (
-            255 * np.clip((cloud.intensity - lo) / max(hi - lo, 1e-9), 0, 1)
-        ).astype(np.uint8)
+        intensity_u8 = np.round(255 * intensity_scale(cloud.intensity)).astype(np.uint8)
     else:
         intensity_u8 = np.full(len(cloud), 128, dtype=np.uint8)
     # Capture-time scanner range in 0.1 m units (clamped at 25.5 m): lets the
@@ -117,6 +115,7 @@ def export_viewer_bundle(
             {
                 "frame_id": frame.id,
                 "point_count": len(cloud),
+                "ramp": ramp_table().ravel().tolist(),
                 "intrinsics": {
                     "fx": camera.fx,
                     "fy": camera.fy,
