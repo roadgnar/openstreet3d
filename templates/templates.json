@@ -1,5 +1,5 @@
 {
- "about": "Starter templates: one polished app for each kind of data. Each folder is index.html, main.js, style.css and a README, plus any files in its \"extra\" list, which the copy command must fetch too. Try one live, then copy it with one command and run it.",
+ "about": "Starter templates: one polished app for each kind of data. Each folder is index.html, main.js, style.css and a README, plus any files in its \"extra\" list. Try one live, then copy it with its own \"get\" command, which fetches every file, and run it.",
  "open": "https://openstreet3d.org/templates/ID/",
  "get": "mkdir my-app && cd my-app && curl -fsSO 'https://openstreet3d.org/templates/ID/{index.html,main.js,style.css,README.md}'",
  "get_from_github": "npx degit roadgnar/openstreet3d/templates/ID my-app",
@@ -24,21 +24,24 @@
    "type": "fused",
    "say": "Watch a real street get laser-scanned point by point, then the camera drops to the street and its real 360 photo dissolves in. 45 spots in 40 cities, each on a real photo.",
    "change": "main.js: SPOTS, LIDAR, RADIUS, REVEAL and TRUE_COLOR",
-   "extra": ["ramps.js"]
+   "extra": ["ramps.js"],
+   "get": "mkdir my-app && cd my-app && curl -fsSO 'https://openstreet3d.org/templates/scan-my-street/{index.html,main.js,style.css,README.md,ramps.js}'"
   },
   {
    "id": "drone",
    "name": "Drone",
    "type": "pointcloud",
    "say": "Fly a detailed quadcopter over a real street, anywhere in the US with an ?at=lat,lon link. Our street-scan LiDAR where there is a scan, federal aerial LiDAR everywhere else.",
-   "change": "main.js: START, SPOTS, SPEED, CLIMB and START_HEIGHT"
+   "change": "main.js: START, SPOTS, SPEED, CLIMB and START_HEIGHT",
+   "get": "mkdir my-app && cd my-app && curl -fsSO 'https://openstreet3d.org/templates/drone/{index.html,main.js,style.css,README.md}'"
   },
   {
    "id": "goat",
    "name": "G.O.A.T. Simulator",
    "type": "mesh",
    "say": "A duck boat parade rolls down Elm Street, a real street in full 3D: walk the street as a fan or ride the boat, with hundreds of animated fans, confetti and a live fan counter. A parody.",
-   "change": "main.js: HERO, CHEERS, SPEED and FANS. The people are CC0 models in assets/"
+   "change": "main.js: HERO, CHEERS, SPEED and FANS. The people are CC0 models in assets/",
+   "get": "mkdir my-app && cd my-app && curl -fsSO 'https://openstreet3d.org/templates/goat/{index.html,main.js,style.css,README.md}'"
   }
  ]
 }
