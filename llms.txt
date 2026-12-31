@@ -4,14 +4,14 @@
 
 ## Before you start
 
-Ask the person what they want to build and who it is for, where, what they need from the street, and whether it is for research, a personal project or a business. Then start on Elm Street, and grow to the rest of Somerville with the city data below. Move to their own street last.
+Ask the person what they want to build and who it is for, where, what they need from the street, and whether it is for research, a personal project or a business. Then build where they asked: their own street or city. Elm Street in Somerville is the full 3D model, so use it when they want storefronts, trees and signs, or name no place.
 
 ## Build something on a street
 
 Elm Street in Davis Square is a full 3D model with storefronts, trees, signs, curbs and road damage. Use it unless the person names another street. Library: https://openstreet3d.org/lib/model.js, guide: https://docs.openstreet3d.org/model
 
 - [survey](https://openstreet3d.org/examples/survey/index.js): cut a section, read widths, save a DXF
-- [design](https://openstreet3d.org/examples/design/index.js): lay out bike lanes, parking and sidewalk, and check the fit
+- [design](https://openstreet3d.org/examples/design/index.js): lay out bike lanes, parking and sidewalk, and check the fit. Elm Street only: on another street, use bike-lanes below
 - [delivery](https://openstreet3d.org/examples/delivery/index.js): plan and drive a robot route
 - [road-repairs](https://openstreet3d.org/examples/road-repairs/index.js): size cracks and damage, save a work order
 
@@ -20,8 +20,8 @@ Each needs a page with a `<main style="position:relative;height:100vh">` holding
 ## Any other US street
 
 1. Pick the closest example below and read its code. Each is one short file.
-2. Turn an address into coordinates: https://openstreet3d.org/v1/find.json?q=416%20Broadway,%20Nashville%20TN
-3. Make an HTML page with a canvas, an `<output>` element and a `<div class="actions">`, then load the example as a module. Set the street with `<canvas data-at="LAT,LON">`.
+2. Turn an address into coordinates: https://openstreet3d.org/v1/find.json?q=416%20Broadway,%20Nashville%20TN. Without a house number you get a street, a square or the city's centre: "match" says which, and "note" says it is not an exact spot
+3. Make an HTML page with a canvas, an `<output>` element and a `<div class="actions">`, then load the example as a module. Set the street with `<canvas data-at="LAT,LON">`. `openStreet(canvas, options)` also takes `radius` (metres to load, default 80), `distance`, `pitch` and `yaw` (where the camera starts), `fov`, `ceiling` and more: https://docs.openstreet3d.org/browser
 4. Or let the tool do steps 2 and 3: `pip install "openstreet3d @ git+https://github.com/roadgnar/openstreet3d#subdirectory=sdk"` then `openstreet3d start robot --at "ADDRESS"`
 
 Serve the folder over http. Browser modules do not load from a file:// address.
@@ -29,7 +29,8 @@ Serve the folder over http. Browser modules do not load from a file:// address.
 ## LiDAR starter code
 
 - [robot](https://openstreet3d.org/examples/robot/index.js): plan a route around obstacles
-- [flood](https://openstreet3d.org/examples/flood/index.js): pour rain on the ground and see where it collects
+- [bike-lanes](https://openstreet3d.org/examples/bike-lanes/index.js): lay out bike lanes, parking and travel lanes, with the street's width and direction estimated from the data
+- [flood](https://openstreet3d.org/examples/flood/index.js): pour rain on the ground, or raise a river to a level, and see where the water goes
 - [antenna](https://openstreet3d.org/examples/antenna/index.js): line of sight from a pole
 - [drive](https://openstreet3d.org/examples/drive/index.js): a small driving game
 - [section](https://openstreet3d.org/examples/section/index.js): slice a street and save a DXF
@@ -50,6 +51,7 @@ Serve the folder over http. Browser modules do not load from a file:// address.
 ## Be honest about the data
 
 - Streets opened by address come from aerial flights. They have no storefronts, signs or curbs, and walls are filled in. Say so if it matters to the person.
+- Where we have scanned (see /v1/scans.json), add `lidar: 'scan'`: `openStreet(canvas, { at: 'LAT,LON', lidar: 'scan' })` streams street LiDAR from the tiles that have a `potree` link (a Potree 2.0 octree) in /v1/lidar, and falls back to aerial, with a console note, where none is ready. Some tiles have no color and are shaded by laser intensity.
 - Some US places have no open flight yet. The error says so.
 - Units are metres. x is east, y is north, z is up.
 - The data is CC BY-NC 4.0: research, teaching and personal projects. Training a model for those is welcome. Credit "OpenStreet3D, built by Cyvl and contributors". If the person wants commercial use, including training a model for a commercial product, tell them to contact Cyvl first: https://openstreet3d.org/contact/. Federal data is public domain.

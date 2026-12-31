@@ -1,0 +1,44 @@
+{
+ "about": "Starter templates: one polished app for each kind of data. Each folder is index.html, main.js, style.css and a README, plus any files in its \"extra\" list, which the copy command must fetch too. Try one live, then copy it with one command and run it.",
+ "open": "https://openstreet3d.org/templates/ID/",
+ "get": "mkdir my-app && cd my-app && curl -fsSO 'https://openstreet3d.org/templates/ID/{index.html,main.js,style.css,README.md}'",
+ "get_from_github": "npx degit roadgnar/openstreet3d/templates/ID my-app",
+ "run": "python3 -m http.server 8000, then open http://localhost:8000",
+ "types": {
+  "fused": "Street photos and LiDAR together: 360 photos from /v1/photos placed in the 3D. 40 cities so far",
+  "pointcloud": "LiDAR for any US street, through lib/openstreet3d.js",
+  "mesh": "Elm Street in Somerville, MA as a full 3D model, through lib/model.js",
+  "freestyle": "No template: start from /llms.txt"
+ },
+ "aliases": {
+  "imagery": "fused",
+  "photos": "fused",
+  "both": "fused",
+  "lidar": "pointcloud",
+  "3d": "mesh"
+ },
+ "templates": [
+  {
+   "id": "scan-my-street",
+   "name": "Scan my street",
+   "type": "fused",
+   "say": "Watch a real street get laser-scanned point by point, then the camera drops to the street and its real 360 photo dissolves in. 45 spots in 40 cities, each on a real photo.",
+   "change": "main.js: SPOTS, LIDAR, RADIUS, REVEAL and TRUE_COLOR",
+   "extra": ["ramps.js"]
+  },
+  {
+   "id": "drone",
+   "name": "Drone",
+   "type": "pointcloud",
+   "say": "Fly a detailed quadcopter over a real street, anywhere in the US with an ?at=lat,lon link. Our street-scan LiDAR where there is a scan, federal aerial LiDAR everywhere else.",
+   "change": "main.js: START, SPOTS, SPEED, CLIMB and START_HEIGHT"
+  },
+  {
+   "id": "goat",
+   "name": "G.O.A.T. Simulator",
+   "type": "mesh",
+   "say": "A duck boat parade rolls down Elm Street, a real street in full 3D: walk the street as a fan or ride the boat, with hundreds of animated fans, confetti and a live fan counter. A parody.",
+   "change": "main.js: HERO, CHEERS, SPEED and FANS. The people are CC0 models in assets/"
+  }
+ ]
+}

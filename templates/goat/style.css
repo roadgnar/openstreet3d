@@ -1,0 +1,127 @@
+/* From the OpenStreet3D design system (design/tokens.css), copied unchanged so this template stands alone. Don't edit this part: change the design system and copy it again. */
+/* OpenStreet3D tokens. Same variable names as site/assets/style.css, so load it after that file. */
+:root{
+  color-scheme:light dark;
+
+  /* Ground and text */
+  --paper:light-dark(#ffffff,#000000);
+  --ink:light-dark(#05060a,#ffffff);
+  --soft:light-dark(#525b66,#a6afba);
+  --line:light-dark(#dfe4e9,#252a31);
+  --wash:light-dark(#f3f5f7,#101317);
+  --glass:light-dark(rgba(255,255,255,.84),rgba(10,12,16,.82));
+
+  /* One ramp per axis: deep, base, bright, pale */
+  --x-deep:#7a0a14; --x-base:#ea2c1a; --x-bright:#ffa321; --x-pale:#fff0a6;
+  --y-deep:#04492f; --y-base:#06985a; --y-bright:#7fe65c; --y-pale:#e9ffc4;
+  --z-deep:#0b1fa8; --z-base:#1557ff; --z-bright:#2cc4ff; --z-pale:#c9f6ff;
+
+  /* Axis color as text or a thin line */
+  --x-axis:light-dark(#d4210f,#ff7a5c);
+  --y-axis:light-dark(#067a49,#4fdc8f);
+  --z-axis:light-dark(#1449e0,#7fb8ff);
+  --link:var(--z-axis);
+
+  /* Aqua chrome */
+  --gel-line:light-dark(#c3ccd6,#3a434e);
+  --field:light-dark(#ffffff,#0b0e12);
+
+  --rim:rgba(6,38,130,.62);
+  --panel:linear-gradient(light-dark(#fff,#1a2027),light-dark(#f3f7fb,#101419));
+  --shade:0 1px 2px light-dark(rgba(20,45,80,.14),#000),0 14px 34px light-dark(rgba(30,70,130,.13),rgba(0,0,0,.6));
+  --sky:light-dark(#cce2f6,#141a22);
+
+  /* Shape */
+  --r-control:99px; --r-window:12px; --r-card:20px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* Glass edge. A clear lip: white first, then a trace of warm and cool across its thickness, never a colored outline.
+   light.js moves the light. --dx --dy point at it, from -1 to 1. Without the script it rests at the top left. */
+.lit{position:relative}
+.lit::after,.btn::after{content:"";position:absolute;z-index:3;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--on,.4);
+  --t:var(--thick,1);--x:calc(var(--dx,-.5)*var(--t)*-1px);--y:calc(var(--dy,-1)*var(--t)*-1px);
+  box-shadow:
+    inset var(--x) var(--y) 1.5px rgb(255 255 255/.75),
+    inset calc(var(--x)*1.5) calc(var(--y)*1.5) calc(4px*var(--t)) rgb(255 186 150/var(--warm,.36)),
+    inset calc(var(--x)*2.5) calc(var(--y)*2.5) calc(8px*var(--t)) rgb(196 150 255/var(--mid,.2)),
+    inset calc(var(--x)*4) calc(var(--y)*4) calc(14px*var(--t)) rgb(96 176 255/var(--cool,.2)),
+    inset calc(var(--x)*-1) calc(var(--y)*-1) 2px rgb(255 255 255/.45),
+    inset calc(var(--x)*-2.5) calc(var(--y)*-2.5) calc(8px*var(--t)) rgb(130 200 255/var(--cool,.2));
+  --near:radial-gradient(circle var(--reach,340px) at var(--lx,18%) var(--ly,0%),#000,rgb(0 0 0/.45) 45%,transparent);
+  --far:radial-gradient(circle var(--reach,340px) at calc(100% - var(--lx,18%)) calc(100% - var(--ly,0%)),rgb(0 0 0/.7),transparent 90%);
+  -webkit-mask:var(--near),var(--far);mask:var(--near),var(--far)}
+
+/* Gel. Set the axis with .x .y .z, or .clear for the neutral one (.line, the old name, also works). */
+.btn{
+  --deep:var(--z-deep); --base:#1450ee; --bright:var(--z-bright); --reach:120px; --thick:.85; --spill:15px; --warm:.5; --mid:.34; --cool:.42;
+  --body:color-mix(in srgb,var(--base),var(--deep) calc(var(--dip,24%)*var(--in,0))); /* deepens under the cursor so white text stays readable */
+  position:relative; isolation:isolate; display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  height:50px; padding:0 24px; border:0; border-radius:var(--r-control);
+  font-family:inherit; font-size:16px; font-weight:600; line-height:1; letter-spacing:-.01em; white-space:nowrap; text-decoration:none; cursor:pointer;
+  color:#fff; text-shadow:0 1px 1px color-mix(in srgb,var(--deep) 70%,transparent);
+  background:
+    /* light under the cursor, then the same light focused on the far side */
+    radial-gradient(circle 80px at var(--lx,18%) var(--ly,0%),rgb(255 255 255/calc(.07*var(--in,0))),transparent),
+    radial-gradient(90px var(--spill) at calc(100% - var(--lx,18%)) 100%,color-mix(in srgb,var(--bright) calc(38%*var(--in,0)),transparent),transparent),
+    linear-gradient(color-mix(in srgb,var(--body) 92%,#fff),var(--body) 45%,color-mix(in srgb,var(--body) 88%,var(--deep)) 72%,color-mix(in srgb,var(--body) 90%,#fff));
+  /* the lip: a fine dark line, a clear one inside it, and a brighter one along the bottom */
+  box-shadow:inset 0 0 0 .75px color-mix(in srgb,var(--deep) 45%,transparent),inset 0 0 2px 1.25px rgb(255 255 255/.16),inset 0 -1.5px 2px rgb(255 255 255/.26),0 1px 0 light-dark(rgb(255 255 255/.75),rgb(255 255 255/.05)),0 1px 3px rgba(5,10,30,.2),0 9px 20px -9px color-mix(in srgb,var(--base) 65%,transparent);
+  transition:transform .22s cubic-bezier(.2,1.6,.4,1);
+}
+.btn.x{--deep:var(--x-deep);--base:#cf2210;--bright:var(--x-bright)}
+.btn.y{--deep:var(--y-deep);--base:#06703f;--bright:var(--y-bright)}
+/* The cap: the one highlight that says Aqua */
+.btn::before{content:"";position:absolute;z-index:-1;inset:2.5px 6px auto;height:44%;filter:blur(.4px);border-radius:99px 99px 40px 40px/99px 99px 16px 16px;
+  background:linear-gradient(rgba(255,255,255,.74),rgba(255,255,255,.1) 56%,transparent);pointer-events:none}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.btn[disabled]{filter:grayscale(1);opacity:.5;cursor:default;transform:none}.btn[disabled]::after{display:none}
+.btn.small{height:36px;padding:0 16px;font-size:14px;gap:7px;--reach:90px;--spill:8px;--thick:.55}
+.btn svg{width:18px;height:18px;flex:none}
+:is(.btn.clear,.btn.line){
+  --deep:#3b4a5e;--dip:0%;--base:light-dark(#edf1f5,#2b323a);--bright:light-dark(#9fdcff,#7fb8e6);
+  color:var(--ink);text-shadow:0 1px 0 light-dark(rgba(255,255,255,.8),rgba(0,0,0,.6));
+  box-shadow:inset 0 0 0 .75px light-dark(rgba(60,80,105,.3),rgba(255,255,255,.12)),inset 0 0 2px 1.25px light-dark(rgb(255 255 255/.8),rgb(255 255 255/.08)),inset 0 -1.5px 2px light-dark(#fff,rgb(255 255 255/.18)),0 1px 0 light-dark(rgb(255 255 255/.8),rgb(255 255 255/.04)),0 1px 3px rgba(5,10,30,.14),0 8px 18px -10px rgba(20,40,70,.4)}
+:is(.btn.clear,.btn.line)::before{background:linear-gradient(light-dark(#fff,rgba(255,255,255,.34)),transparent)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* The OpenStreet3D chrome: top bar, button, panels and credit, from the tokens above. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--sky); color: var(--ink); font: 400 17px/1.5 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; outline: 0; touch-action: none; }
+canvas:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+a { color: var(--link); }
+.top { position: fixed; z-index: 1000; inset: 0 0 auto; height: 64px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line);
+  background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; font-size: 17px; letter-spacing: -.02em; text-decoration: none; }
+.logo svg { width: 28px; height: 28px; }
+.top .name { color: var(--soft); font-weight: 500; font-size: 15px; }
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: var(--shade); }
+
+/* The score bug: a small label and a big number, the fans the boat has reached. */
+.bug { position: fixed; z-index: 900; left: 24px; top: 88px; display: grid; padding: 10px 18px 12px; border-radius: var(--r-window); opacity: 0; transition: opacity .4s; }
+.ready .bug { opacity: 1; }
+.bug small { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.bug b { font: 500 44px/1 "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; min-width: 4ch; margin-top: 4px; }
+/* One button: the main action, so it's the blue gel. */
+.ride { position: fixed; z-index: 900; right: 24px; bottom: 44px; min-width: 200px; opacity: 0; transition: opacity .4s, transform .22s cubic-bezier(.2,1.6,.4,1); }
+.ready .ride { opacity: 1; }
+.hint { position: fixed; z-index: 900; left: 50%; bottom: 52px; transform: translateX(-50%); padding: 8px 16px; border-radius: var(--r-control); color: var(--ink); font-size: 16px; font-weight: 500; white-space: nowrap; transition: opacity 1s; pointer-events: none; }
+.hint.gone, body:not(.ready) .hint { opacity: 0; }
+/* The walking stick on phones: only with a touch screen. */
+.stick { position: fixed; z-index: 900; left: 24px; bottom: 130px; width: 120px; height: 120px; border-radius: 50%; display: none; touch-action: none; }
+.stick i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--z-base); box-shadow: inset 0 0 0 2px var(--paper), var(--shade); }
+@media (pointer: coarse) { .ready .stick { display: block; } }
+output { position: fixed; z-index: 900; left: 24px; top: 88px; padding: 8px 14px; border-radius: var(--r-window); font-size: 16px; font-weight: 500; }
+output[hidden] { display: none; }
+.credit { position: fixed; z-index: 800; left: 0; right: 0; bottom: 0; padding: 4px 10px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--soft); font-size: 11px; line-height: 1.4; text-align: center; }
+.credit a { color: inherit; }
+
+/* Game content, not chrome: what the crowd yells, as flat white captions with a red underline. */
+:root { --navy: #0b1d3a; --red: #d0142c; }
+.bubble { position: fixed; z-index: 850; left: 0; top: 0; padding: 5px 10px 4px; background: #fff; color: var(--navy); border-bottom: 4px solid var(--red); font-size: 19px; font-weight: 700; letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: opacity .4s; will-change: transform; }
+@media (max-width: 640px) { .top { height: 56px; padding: 0 14px; } .bug { left: 12px; top: 70px; } .bug b { font-size: 36px; } output { left: 12px; top: 70px; } .ride { left: 12px; right: 12px; bottom: 66px; min-width: 0; } .hint { top: 150px; bottom: auto; } .bubble { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

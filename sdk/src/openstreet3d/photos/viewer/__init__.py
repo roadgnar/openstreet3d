@@ -3,7 +3,6 @@
 import http.server
 import json
 import logging
-import shutil
 import socket
 import threading
 import webbrowser
@@ -12,6 +11,9 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import numpy as np
+
+from openstreet3d.api import SCAN, inside, plain, write_new
+from openstreet3d.photos.colors import intensity_scale, ramp_table
 
 if TYPE_CHECKING:
     from openstreet3d.photos.frame import Frame
@@ -44,15 +46,15 @@ def export_viewer_bundle(
     """
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    with resources.files("openstreet3d.photos.viewer").joinpath("index.html").open("rb") as src:
-        with open(out_dir / "index.html", "wb") as dst:
-            shutil.copyfileobj(src, dst)
+    # Every file goes through write_new, so a link left in out_dir is replaced, never written through.
+    page = resources.files("openstreet3d.photos.viewer").joinpath("index.html").read_bytes()
+    write_new(out_dir / "index.html", page)
 
     from openstreet3d.photos.cache import cached_download
 
     if frame.image_url is None:
         raise ValueError(f"Frame {frame.id} has no public image to view")
-    shutil.copyfile(cached_download(frame.image_url, progress=False), out_dir / "image.jpg")
+    write_new(out_dir / "image.jpg", cached_download(frame.image_url, progress=False).read_bytes())
 
     # Strict same-pass: a viewer that silently shows another drive's lidar
     # would misrepresent alignment, so refuse rather than fall back.
@@ -76,12 +78,9 @@ def export_viewer_bundle(
         if cloud.rgb is not None
         else np.full((len(cloud), 3), 200, dtype=np.uint8)
     )
-    # Percentile-normalized intensity (uint8) drives the viridis ramp in JS.
+    # Where each point sits on the color ramp (uint8). data.json carries the colors.
     if cloud.intensity is not None and len(cloud):
-        lo, hi = np.percentile(cloud.intensity, [2, 98])
-        intensity_u8 = (
-            255 * np.clip((cloud.intensity - lo) / max(hi - lo, 1e-9), 0, 1)
-        ).astype(np.uint8)
+        intensity_u8 = np.round(255 * intensity_scale(cloud.intensity)).astype(np.uint8)
     else:
         intensity_u8 = np.full(len(cloud), 128, dtype=np.uint8)
     # Capture-time scanner range in 0.1 m units (clamped at 25.5 m): lets the
@@ -99,18 +98,24 @@ def export_viewer_bundle(
         range_u8 = np.clip(ranges * 10.0, 0, 255).astype(np.uint8)
     else:
         range_u8 = np.full(len(cloud), 255, dtype=np.uint8)
-    with open(out_dir / "points.bin", "wb") as f:
-        f.write(xyz32.tobytes())
-        f.write(intensity_u8.tobytes())
-        f.write(range_u8.tobytes())
-        f.write(rgb.astype(np.uint8).tobytes())
+    write_new(
+        out_dir / "points.bin",
+        [
+            xyz32.tobytes(),
+            intensity_u8.tobytes(),
+            range_u8.tobytes(),
+            rgb.astype(np.uint8).tobytes(),
+        ],
+    )
 
     camera = frame.camera
-    (out_dir / "data.json").write_text(
+    write_new(
+        out_dir / "data.json",
         json.dumps(
             {
                 "frame_id": frame.id,
                 "point_count": len(cloud),
+                "ramp": ramp_table().ravel().tolist(),
                 "intrinsics": {
                     "fx": camera.fx,
                     "fy": camera.fy,
@@ -120,7 +125,7 @@ def export_viewer_bundle(
                     "H": camera.height,
                 },
             }
-        )
+        ).encode(),
     )
     logger.info("Viewer bundle at %s (%d points)", out_dir, len(cloud))
     return out_dir
@@ -172,6 +177,27 @@ def serve_and_open(bundle_dir: Path, block: bool | None = None) -> None:
     webbrowser.open(url)
 
 
+def viewer_dir(frame_id: str) -> Path:
+    """The cache folder a frame's viewer bundle goes in, checked first.
+
+    The frame id comes from downloaded data, so it must be one plain name,
+    the folder must stay inside the cache folder, and no part of it may be a link.
+
+    Raises:
+        ValueError: If any of that does not hold.
+    """
+    from openstreet3d.photos.cache import cache_dir
+
+    name = plain(frame_id, "frame id", SCAN)
+    root = cache_dir().resolve()
+    bundle = root / "viewer" / name
+    inside(bundle, root)
+    for path in (bundle.parent, bundle):
+        if path.is_symlink() or (path.exists() and not path.is_dir()):
+            raise ValueError(f"{path} is in the cache but is not a plain folder. Delete it and try again.")
+    return bundle
+
+
 def open_viewer(
     frame: "Frame", radius_m: float = 30.0, block: bool | None = None
 ) -> Path:
@@ -185,9 +211,7 @@ def open_viewer(
     Returns:
         The bundle directory (kept for re-serving or sharing).
     """
-    from openstreet3d.photos.cache import cache_dir
-
-    bundle = cache_dir() / "viewer" / frame.id
+    bundle = viewer_dir(frame.id)
     export_viewer_bundle(frame, bundle, radius_m=radius_m)
     serve_and_open(bundle, block=block)
     return bundle

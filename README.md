@@ -1,10 +1,15 @@
-# OpenStreet3D
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/dark.svg">
+    <img alt="OpenStreet3D" src="docs/logo/light.svg" width="320">
+  </picture>
+</h1>
 
 [![A real street in Somerville as a 3D model](https://openstreet3d.org/assets/share.jpg)](https://openstreet3d.org)
 
 **Open 3D data for real city streets.** LiDAR, street photos, and road conditions found by computer vision. Free for research, teaching and personal projects, including training your own models, and ready for your coding agent. Built by [Cyvl](https://cyvl.com) and contributors.
 
-[See the examples](https://openstreet3d.org/examples/) and [read the docs](https://docs.openstreet3d.org/)
+[See the examples](https://openstreet3d.org/#examples) and [read the docs](https://docs.openstreet3d.org/)
 
 ## Start in one minute
 
@@ -20,7 +25,7 @@ Help me build something on a real city street with OpenStreet3D.
    - What do I need from the street: the 3D model, signs and curbs, road scores, photos or LiDAR?
    - Is it for research, a personal project or a business?
 3. Start on Elm Street in Somerville, a finished 3D street.
-   Pick the closest example at https://openstreet3d.org/examples/ and get it running there.
+   Pick the closest example at https://openstreet3d.org/#examples and get it running there.
 4. Then use the data for the rest of Somerville: signs, ramps, trees, road scores and more.
 5. Show me it working. Help me make it mine, then move it to my own street.
 6. If I need a place you don't have, or this is for a business,
@@ -55,7 +60,7 @@ Try them on Elm Street in Davis Square, Somerville. Each one is a short file.
 
 **Run one on your own computer:** clone the repo, run `python3 -m http.server 8000` and open one of the [starters](starters/): a walk across the crosswalk, a falling box, sun and shadows, LiDAR colored by height, or a street tree count checked against OpenStreetMap.
 
-More starter code for any US street: [flooding](examples/flood/index.js), [6G antennas](examples/antenna/index.js), [a driving game](examples/drive/index.js), [cross sections](examples/section/index.js), [distances](examples/measure/index.js) and [the shortest one](examples/look/index.js).
+More starter code for any US street: [bike lanes](examples/bike-lanes/index.js), [flooding](examples/flood/index.js), [6G antennas](examples/antenna/index.js), [a driving game](examples/drive/index.js), [cross sections](examples/section/index.js), [distances](examples/measure/index.js) and [the shortest one](examples/look/index.js).
 
 ## What is open today
 

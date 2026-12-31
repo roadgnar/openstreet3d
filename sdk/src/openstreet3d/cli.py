@@ -2,6 +2,7 @@
 
 import argparse
 import functools
+import html
 import http.server
 import json
 import sys
@@ -13,6 +14,7 @@ from openstreet3d.street import open_street
 
 PAGE = """<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name}</title>
+<link rel="icon" href="https://openstreet3d.org/favicon.ico">
 <style>
 body{{margin:0;font:16px/1.45 system-ui,sans-serif}}canvas:not(.chart){{position:fixed;inset:0;width:100%;height:100%}}
 .panel{{position:fixed;left:20px;bottom:20px;max-width:420px;padding:18px 20px;border-radius:16px;background:#fff}}
@@ -53,21 +55,23 @@ def main(argv=None):
 
 
 def do_start(a):
+    api.plain(a.example, "example name")
     all_examples = {e["id"]: e for e in api.get(f"{api.SITE}/examples/examples.json").json()}
     if a.example not in all_examples:
         raise LookupError(f"No example is called {a.example}. Try one of: {', '.join(all_examples)}")
     e = all_examples[a.example]
     block, lat, lon = api.place(a.at)
-    at = block["id"] if block else f"{lat:.6f},{lon:.6f}"
-    if not e["any"] and at != "davis-square":
-        raise LookupError(f'"{e["name"]}" needs data from a street scan. Only davis-square has it today.')
+    at = api.plain(block["id"], "block id") if block else f"{lat:.6f},{lon:.6f}"
+    if not e.get("any") and at != "davis-square":
+        twin = f' For another street, try "{e["elsewhere"]}".' if e.get("elsewhere") else ""
+        raise LookupError(f'"{e["name"]}" needs data from a street scan. Only davis-square has it today.{twin}')
     to = Path(a.to or a.example)
     if to.exists() and any(to.iterdir()):
         raise OSError(f"{to} already has files in it. Pick another folder with --to")
     code = api.get(f"{api.SITE}/examples/{a.example}/index.js").text
     to.mkdir(parents=True, exist_ok=True)
     (to / "index.js").write_text(code)
-    (to / "index.html").write_text(PAGE.format(name=e["name"], at=at))
+    (to / "index.html").write_text(PAGE.format(name=html.escape(str(e["name"])), at=html.escape(at)))
     print(f"Made {to}/index.html and {to}/index.js")
     if a.no_open:
         return 0

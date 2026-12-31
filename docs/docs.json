@@ -5,9 +5,9 @@
   "name": "OpenStreet3D",
   "description": "3D data for real city streets.",
   "colors": {
-    "primary": "#1355d3",
-    "light": "#6fb4ff",
-    "dark": "#1355d3"
+    "primary": "#1449e0",
+    "light": "#7fb8ff",
+    "dark": "#1449e0"
   },
   "logo": {
     "light": "/logo/light.svg",
@@ -24,7 +24,7 @@
     "default": "light"
   },
   "fonts": {
-    "family": "Inter"
+    "family": "Instrument Sans"
   },
   "icons": {
     "library": "lucide"
@@ -32,7 +32,7 @@
   "background": {
     "color": {
       "light": "#ffffff",
-      "dark": "#07090c"
+      "dark": "#000000"
     }
   },
   "styling": {
@@ -97,6 +97,7 @@
               "api-blocks",
               "api-cities",
               "api-find",
+              "api-photos",
               "api-errors"
             ]
           },
@@ -130,7 +131,7 @@
     "links": [
       {
         "label": "Examples",
-        "href": "https://openstreet3d.org/examples/",
+        "href": "https://openstreet3d.org/#examples",
         "icon": "box"
       },
       {

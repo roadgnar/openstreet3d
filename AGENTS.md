@@ -51,7 +51,7 @@ Create `cities/<state>/<city>/city.json` by copying a neighbour, set `status` to
 
 1. Make `examples/<name>/index.js`. Import only from `https://openstreet3d.org/lib/model.js` (Elm Street in full 3D) or `https://openstreet3d.org/lib/openstreet3d.js` (LiDAR for any street). Keep it under about 100 lines.
 2. The page gives you a `<canvas>`, an `<output>` for one line of text, and `.actions` for buttons.
-3. Add a line to `examples/examples.json`. Set `model` to `elm-street` to give it a page on the site, and `any` to true only if you ran it on another street.
+3. Add a line to `examples/examples.json`. Set `model` to `elm-street` to give it a page on the site, and `any` to true only if you ran it on another street. An Elm Street example can name its twin for other streets in `elsewhere`.
 4. Run `node kit/preview.mjs` and open http://localhost:4321/<name> to try it.
 5. Save a real screenshot, 1280 by 800, as `examples/pictures/<name>.webp` and a 1200 by 630 `.jpg`.
 

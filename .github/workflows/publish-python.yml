@@ -1,0 +1,81 @@
+# Sends the Python package in sdk/ to PyPI, so `pip install openstreet3d` works.
+# Push a tag like sdk-v0.1.0 to publish to PyPI. Run it by hand to try TestPyPI only;
+# a hand run never goes to the real PyPI.
+# PyPI trusts this workflow directly (trusted publishing), so there is no password or token to store.
+# The steps to set that up once, and to cut a release, are in sdk/RELEASING.md.
+name: Publish Python package
+on:
+  push:
+    tags: ["sdk-v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -q build twine
+      - name: Build the sdist and wheel
+        run: python -m build sdk --outdir dist
+      - run: python -m twine check --strict dist/*
+      - name: Check the tag matches the version
+        if: github.event_name == 'push'
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(grep -m1 '^__version__' sdk/src/openstreet3d/__init__.py | cut -d'"' -f2)
+          if [ "${TAG#sdk-v}" != "$version" ]; then
+            echo "The tag $TAG does not match __version__ $version in sdk/src/openstreet3d/__init__.py"
+            exit 1
+          fi
+      - name: Test the built wheel, not the source folder
+        run: |
+          python -m venv /tmp/try
+          wheel=$(ls dist/*.whl)
+          /tmp/try/bin/pip install -q "$wheel[photos,dev]"
+          /tmp/try/bin/openstreet3d --help
+          mkdir /tmp/wheel-test && cp -r sdk/tests /tmp/wheel-test/
+          cd /tmp/wheel-test && /tmp/try/bin/python -m pytest -q tests
+      - uses: actions/upload-artifact@v4
+        with: { name: package, path: dist }
+
+  # A real release: only a pushed sdk-v* tag.
+  pypi:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/sdk-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: pypi
+      url: https://pypi.org/project/openstreet3d/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: package, path: dist }
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  # A practice run on test.pypi.org: any hand run.
+  testpypi:
+    needs: build
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/openstreet3d/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: package, path: dist }
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/

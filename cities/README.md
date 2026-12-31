@@ -208,7 +208,6 @@ No cities yet. Add one.
 |---|---|---|---|
 | [Columbia](mo/columbia/city.json) | coming soon | 0 | University of Missouri |
 | [Kansas City](mo/kansas-city/city.json) | planned | 0 | University of Missouri Kansas City |
-| [St. Louis](mo/st-louis/city.json) | planned | 0 | Washington University in St. Louis, Saint Louis University |
 
 ## Mississippi
 
