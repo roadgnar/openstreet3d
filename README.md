@@ -53,7 +53,7 @@ Try them on Elm Street in Davis Square, Somerville. Each one is a short file.
 | [Test a robot](https://openstreet3d.org/examples/delivery/) ([code](examples/delivery/index.js)) | Plans a delivery route around obstacles |
 | [Plan road repairs](https://openstreet3d.org/examples/road-repairs/) ([code](examples/road-repairs/index.js)) | Sizes every crack and writes the work order |
 
-More starter code for any US street: [flooding](examples/flood/index.js), [6G antennas](examples/antenna/index.js), [a driving game](examples/drive/index.js), [cross sections](examples/section/index.js), [distances](examples/measure/index.js) and [the shortest one](examples/look/index.js).
+More starter code for any US street: [bike lanes](examples/bike-lanes/index.js), [flooding](examples/flood/index.js), [6G antennas](examples/antenna/index.js), [a driving game](examples/drive/index.js), [cross sections](examples/section/index.js), [distances](examples/measure/index.js) and [the shortest one](examples/look/index.js).
 
 ## What is open today
 

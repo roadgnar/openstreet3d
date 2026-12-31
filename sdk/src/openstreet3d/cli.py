@@ -61,8 +61,9 @@ def do_start(a):
     e = all_examples[a.example]
     block, lat, lon = api.place(a.at)
     at = api.plain(block["id"], "block id") if block else f"{lat:.6f},{lon:.6f}"
-    if not e["any"] and at != "davis-square":
-        raise LookupError(f'"{e["name"]}" needs data from a street scan. Only davis-square has it today.')
+    if not e.get("any") and at != "davis-square":
+        twin = f' For another street, try "{e["elsewhere"]}".' if e.get("elsewhere") else ""
+        raise LookupError(f'"{e["name"]}" needs data from a street scan. Only davis-square has it today.{twin}')
     to = Path(a.to or a.example)
     if to.exists() and any(to.iterdir()):
         raise OSError(f"{to} already has files in it. Pick another folder with --to")

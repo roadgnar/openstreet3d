@@ -43,3 +43,16 @@ def test_start_refuses_an_example_name_that_is_not_plain(tmp_path, monkeypatch, 
     fake_site(monkeypatch)
     assert cli.main(["start", example, "--to", str(tmp_path / "out"), "--no-open"]) == 1
     assert not (tmp_path / "out").exists()
+
+
+def test_start_points_an_elm_street_example_at_its_twin(tmp_path, monkeypatch, capsys):
+    def get(url, **kw):
+        if url.endswith("examples.json"):
+            return Answer(data=[{"id": "design", "name": "Design a street", "model": "elm-street", "elsewhere": "bike-lanes"}])
+        return Answer(text="// code")
+
+    monkeypatch.setattr(api, "get", get)
+    monkeypatch.setattr(api, "place", lambda at: (None, 42.3655, -71.104))
+    assert cli.main(["start", "design", "--to", str(tmp_path / "out"), "--no-open"]) == 1
+    assert 'try "bike-lanes"' in capsys.readouterr().err
+    assert not (tmp_path / "out").exists()

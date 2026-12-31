@@ -14,5 +14,5 @@ http.createServer(async (q, r) => {
     const file = normalize(join(root, path.replace(/^\/v1\//, '/data/')));
     if (!['lib', 'data'].some(d => file.startsWith(join(root, d) + '/'))) throw 0;
     send(type[extname(file)] || 'application/octet-stream', await readFile(file));
-  } catch { r.writeHead(302, { Location: LIVE + path }).end(); }               // anything not in this repo comes from the live site
+  } catch { r.writeHead(302, { Location: LIVE + q.url }).end(); }               // anything not in this repo comes from the live site
 }).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}/survey`));

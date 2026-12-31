@@ -1,10 +1,11 @@
 [
   {"id": "survey", "name": "Survey from your desk", "say": "Cut a section anywhere, read the widths and save it for CAD.", "for": "Surveying", "model": "elm-street"},
-  {"id": "design", "name": "Design a street", "say": "Add a bike lane, parking or lanes and see if it fits between the real curbs.", "for": "Street design", "model": "elm-street"},
+  {"id": "design", "name": "Design a street", "say": "Add a bike lane, parking or lanes and see if it fits between the real curbs.", "for": "Street design", "model": "elm-street", "elsewhere": "bike-lanes"},
   {"id": "delivery", "name": "Test a robot", "say": "Send a delivery robot down the sidewalk and across the street.", "for": "Robotics", "model": "elm-street"},
   {"id": "road-repairs", "name": "Plan road repairs", "say": "See every crack, its size, and save the work order.", "for": "Cities", "model": "elm-street"},
   {"id": "robot", "name": "Send a delivery robot", "say": "It plans its own route around obstacles and stays off the curbs.", "for": "Robotics", "any": true},
-  {"id": "flood", "name": "Make it rain", "say": "Watch where water collects after a storm.", "for": "Climate", "any": true},
+  {"id": "bike-lanes", "name": "Fit a bike lane", "say": "Lay out bike lanes, parking and travel lanes on any street. The width comes from the LiDAR, and you can change it.", "for": "Street design", "any": true},
+  {"id": "flood", "name": "Make it rain", "say": "Watch where water collects after a storm, or raise a river and see what it reaches.", "for": "Climate", "any": true},
   {"id": "antenna", "name": "Place a 6G antenna", "say": "See which parts of a street it can reach, and what blocks it.", "for": "Telecom", "any": true},
   {"id": "drive", "name": "Drive down the street", "say": "A tiny driving game on a real block.", "for": "Games", "any": true},
   {"id": "section", "name": "Cut a section for CAD", "say": "Slice across a street and save the profile as a DXF.", "for": "Street design", "any": true},
