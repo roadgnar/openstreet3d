@@ -46,7 +46,7 @@ function fill(level) {
 
 // Pick the mode from the place: with open water here, start with the water level. Anywhere else, rain.
 let mode = lake ? 'level' : 'rain', fallen = 0, storm = 4;                                  // inches so far, and inches in the storm
-const actions = document.querySelector('.actions'), button = (text, f) => Object.assign(actions.appendChild(document.createElement('button')), { textContent: text, onclick: f });
+const actions = document.querySelector('.actions'), button = (text, f) => Object.assign(actions.appendChild(document.createElement('button')), { className: 'btn small line', textContent: text, onclick: f });
 const again = button('Rain again', () => { water.fill(0); fallen = 0; });
 const swap = button('', () => { mode = mode === 'rain' ? 'level' : 'rain'; show(); });
 const slider = Object.assign(actions.appendChild(document.createElement('input')), { type: 'range', min: 0, max: 6, step: .1, value: 1.5, title: `Water level, in metres above ${from}` });

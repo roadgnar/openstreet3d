@@ -56,7 +56,7 @@ function band(s0, s1, color, up = .08, t0 = -L, t1 = L) {
   drawn.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: .92, depthTest: false })));
 }
 function label(text, s) {
-  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 512; c.height = 96; g.font = '600 40px system-ui'; const w = g.measureText(text).width + 36;
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 512; c.height = 96; g.font = '600 40px "Instrument Sans", system-ui, sans-serif'; const w = g.measureText(text).width + 36;
   g.fillStyle = 'rgba(20,22,26,.82)'; g.beginPath(); g.roundRect((512 - w) / 2, 14, w, 68, 34); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(text, 256, 62);
   const [x, y] = to(-6, center + s), sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); sprite.position.set(x, y, grid.height(x, y) + 1.4); sprite.scale.set(10, 1.9, 1); sprite.renderOrder = 9; drawn.add(sprite);
 }
