@@ -2,7 +2,7 @@
 
 Fly a detailed quadcopter over a real street in true color, under a hazy sky, or type any US address and fly there.
 
-**Data:** Point clouds: Cyvl's street LiDAR of Davis Square, or federal aerial LiDAR for any US address, through lib/openstreet3d.js. **Change this first:** main.js: START, SPOTS, SPEED, CLIMB and START_HEIGHT.
+**Data:** Point clouds: Cyvl's street LiDAR (Davis Square, and streamed street scans in Cambridge, MA), or federal aerial LiDAR anywhere else in the US, through lib/openstreet3d.js. **Change this first:** main.js: START, SPOTS, SPEED, CLIMB and START_HEIGHT.
 
 ## Try it, then make it yours
 
@@ -16,7 +16,7 @@ python3 -m http.server 8000
 
 Open http://localhost:8000. No build step. `npx serve` works too, and so does `npx degit roadgnar/openstreet3d/templates/drone my-app` for the copy. Browser modules do not load from a `file://` address, so serve the folder.
 
-It starts over Davis Square in Somerville, MA, Cyvl's own street scan in true color. Type an address and it goes through `https://openstreet3d.org/v1/find.json`, then opens federal aerial LiDAR there: roofs and trees, but no storefronts. Real drones stay under 400 ft; the readout tells you when you're over.
+It starts over Davis Square in Somerville, MA, Cyvl's own street scan in true color. Type an address and it goes through `https://openstreet3d.org/v1/find.json`, then opens our street-scan LiDAR there if there is a scan (`lidar: 'scan'`, streamed a piece at a time), or federal aerial LiDAR if not: roofs and trees, but no storefronts. Real drones stay under 400 ft; the readout tells you when you're over.
 
 **Keys:** W/S forward and back, A/D turn, E/Q up and down, C for the gimbal camera with its own readout (altitude, speed, heading). Leave it alone for a few seconds and it flies itself in a slow circle.
 

@@ -19,7 +19,7 @@ document.querySelector('form').onsubmit = async e => {
   location.hash = `at=${found.results[0].at}`; location.reload();   // an address opens federal aerial LiDAR there
 };
 
-const street = await openStreet(document.querySelector('canvas'), { at: atFromAddress(location) ?? START, controls: false, fov: 55, size: .55, onProgress: p => { say.textContent = `Loading the LiDAR, ${Math.round(p * 100)}%`; } });
+const street = await openStreet(document.querySelector('canvas'), { at: atFromAddress(location) ?? START, lidar: 'scan', controls: false, fov: 55, size: .55, onProgress: p => { say.textContent = `Loading the LiDAR, ${Math.round(p * 100)}%`; } });
 const { scene, camera, renderer, points, sky } = street, grid = street.grid(), sun = new THREE.Vector3(...SUN).normalize();
 
 // Light and air: a sky with a sun, reflections for the drone, sunlight from the same side, and haze that swallows the far edge.

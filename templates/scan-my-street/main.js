@@ -11,7 +11,7 @@ import { loadBlock } from 'https://openstreet3d.org/lib/openstreet3d.js';
 // Only places with real street photos are offered: the list comes from the live scans at /v1/scans.json. A spot here shows up under
 // its city when it falls inside a live scan; a city with no named spot gets one at the middle of its scan.
 const SPOTS = [['Harvard Square', 42.37335, -71.11895], ['Kendall Square', 42.36255, -71.0864], ['Central Square', 42.3653, -71.1037], ['Inman Square', 42.3736, -71.1003], ['MIT on Mass Ave', 42.35935, -71.09379], ['Porter Square', 42.38852, -71.11891]];
-const LIDAR = (lat, lon) => `${lat},${lon}`;   // federal aerial LiDAR. When street-level scan LiDAR streams to pages, point this at it
+const LIDAR = (lat, lon) => `${lat},${lon}`;   // where to load LiDAR. With lidar: 'scan' below, our own street scans stream in where there are any; elsewhere it falls back to federal aerial LiDAR
 const TRUE_COLOR = false;                      // true: points settle into their measured color, when the LiDAR has one. street scan LiDAR has none yet
 const RADIUS = 120, REVEAL = 8, LAND = 12;   // LAND: how high above the street the dive ends, in metres. The photo is drawn around the camera, so it looks right from there
 const FILM = 'first-visit';                    // the how-it's-captured film: 'first-visit', 'always' or 'never'. "How it's captured" plays it any time
@@ -58,7 +58,7 @@ async function go(name, lat, lon) {
   const me = ++ticket; document.querySelectorAll('.spots button').forEach(b => b.classList.toggle('on', b.textContent === name)); step(2); history.replaceState(null, '', `?at=${lat.toFixed(5)},${lon.toFixed(5)}&name=${encodeURIComponent(name)}`); spot = null;
   $('.title h1').textContent = name; $('.title p').textContent = `${lat.toFixed(5)}° N, ${Math.abs(lon).toFixed(5)}° W`; $('.title small').textContent = 'Downloading LiDAR'; t0 = performance.now() / 1000; u.sweep.value = 0;
   const shots = fetch(`${API}/photos?at=${lat},${lon}&radius=${RADIUS}&limit=200&camera=360`).then(r => r.json()).catch(() => ({}));
-  const block = await loadBlock(LIDAR(lat, lon), { radius: RADIUS, onProgress: p => { say.textContent = `${note}Downloading the LiDAR, ${Math.round(p * 100)}%`; } });
+  const block = await loadBlock(LIDAR(lat, lon), { radius: RADIUS, lidar: 'scan', onProgress: p => { say.textContent = `${note}Downloading the LiDAR, ${Math.round(p * 100)}%`; } });
   if (me !== ticket) return;
   const g = points.geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(block.xyz, 3)).setAttribute('tint', new THREE.BufferAttribute(block.rgb, 3, true));
   if (TRUE_COLOR) block.color.then(() => { g.attributes.tint.needsUpdate = true; });

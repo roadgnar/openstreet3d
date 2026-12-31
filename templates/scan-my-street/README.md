@@ -2,7 +2,7 @@
 
 See how a street becomes 3D in a 40-second film, watch a real street get laser-scanned, then step inside its real 360 photo.
 
-**Data:** Fused: 360 street photos from `/v1/photos` and federal aerial LiDAR, through lib/openstreet3d.js. The film uses the Elm Street 3D model and the Davis Square street scan, through lib/model.js. **Change this first:** main.js: SPOTS, LIDAR, RADIUS, REVEAL, FILM and TRUE_COLOR; film.js: BEATS and CAPTIONS.
+**Data:** Fused: 360 street photos from `/v1/photos` and street-scan LiDAR (streamed where there is a scan, federal aerial LiDAR elsewhere), through lib/openstreet3d.js. The film uses the Elm Street 3D model and the Davis Square street scan, through lib/model.js. **Change this first:** main.js: SPOTS, LIDAR, RADIUS, REVEAL, FILM and TRUE_COLOR; film.js: BEATS and CAPTIONS.
 
 ## Try it, then make it yours
 
@@ -40,7 +40,7 @@ Then pick another spot. Only places with real street photos are offered. The lis
 
 "Copy link" copies the page address with `?at=lat,lon`, so the link opens the same spot. A link to anywhere else opens the nearest listed spot and says so. Nothing is uploaded.
 
-`LIDAR` picks where the points come from. Today that is federal aerial LiDAR (USGS 3DEP), which has roofs and trees but not storefronts. When street-level scan LiDAR streams to pages, point `LIDAR` at it and nothing else changes. The points are colored by height, not by their measured color, so LiDAR without color looks just as good. Set `TRUE_COLOR = true` to let them settle into their measured color where the LiDAR has one.
+`LIDAR` picks where the points come from. With `lidar: 'scan'` it streams street-level scan LiDAR where there is a scan (storefronts, curbs and signs, read a piece at a time from a Potree 2.0 folder), and falls back to federal aerial LiDAR (USGS 3DEP: roofs and trees, no storefronts) everywhere else. Drop `lidar: 'scan'` to always use aerial. The points are colored by height, not by their measured color, so LiDAR without color looks just as good. Set `TRUE_COLOR = true` to let them settle into their measured color where the LiDAR has one.
 
 
 ## Credits
