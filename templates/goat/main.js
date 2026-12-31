@@ -173,6 +173,22 @@ const bubbles = Array.from({ length: 3 }, () => { const b = document.createEleme
 const spot = new THREE.Vector3(), lookAt = camera.lookAt.bind(camera), eye = new THREE.Vector3(), aim = new THREE.Vector3();
 camera.lookAt = () => { camera.position.copy(eye); lookAt(aim); };   // the viewer keeps its own camera between the buildings: take it over, as the site's showcases do
 
+// Three ways to watch: ride along (the camera does it all), fly around (keys like the drone template), or stand on the boat.
+let mode = 'ride', yaw = Math.PI, pitch = -.1, drag = null; const keys = new Set(), FLY = { w: [1, 0, 0], s: [-1, 0, 0], a: [0, 1, 0], d: [0, -1, 0], e: [0, 0, 1], q: [0, 0, -1] };
+document.querySelector('.how').insertAdjacentHTML('afterend', `<nav class="modes"><button data-mode="ride">Ride along</button><button data-mode="fly">Fly around</button><button data-mode="boat">Jump on the boat</button></nav>
+  <p class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, <kbd>E</kbd><kbd>Q</kbd> up and down, drag to look, <kbd>Shift</kbd> faster, <kbd>R</kbd> ride along.</p>`);
+function watch(m) {
+  if (m !== 'ride' && mode === 'ride') { const d = aim.clone().sub(eye); yaw = Math.atan2(d.z, d.x); pitch = Math.asin(THREE.MathUtils.clamp(d.normalize().y, -1, 1)); }   // start looking where the ride was looking
+  if (m === 'boat') { yaw = 0; pitch = -.05; }
+  mode = m; document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+}
+document.querySelectorAll('.modes button').forEach(b => b.onclick = () => watch(b.dataset.mode)); watch('ride');
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (k === 'r') return watch('ride'); if (FLY[k] || k === 'shift') { keys.add(k); if (FLY[k] && mode === 'ride') watch('fly'); } });
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
+const canvas = document.querySelector('canvas');
+canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; if (mode === 'ride') watch('fly'); }); addEventListener('pointerup', () => { drag = null; });
+addEventListener('pointermove', e => { if (!drag) return; yaw -= (e.clientX - drag[0]) * .004; pitch = THREE.MathUtils.clamp(pitch - (e.clientY - drag[1]) * .004, -1.4, 1.4); drag = [e.clientX, e.clientY]; });
+
 let x = FROM + 14, z = 0, t = 0, said = 0;
 street.onFrame(dt => {
   t += dt; x += SPEED * dt; if (x > TO) x = FROM + 4;
@@ -198,7 +214,16 @@ street.onFrame(dt => {
   }
   // The camera rides ahead of the boat, low, looking back at it, and slowly pushes in.
   const near = 13 + 6 * (.5 + .5 * Math.cos(t * .15));
-  eye.lerp(new THREE.Vector3(x + near, boat.position.y + 2.8, z + 1.6), Math.min(1, dt * 2)); aim.lerp(new THREE.Vector3(x - 1, boat.position.y + 2.9, z), Math.min(1, dt * 3));
+  const look = new THREE.Vector3(Math.cos(yaw) * Math.cos(pitch), Math.sin(pitch), Math.sin(yaw) * Math.cos(pitch));
+  if (mode === 'ride') { eye.lerp(new THREE.Vector3(x + near, boat.position.y + 2.8, z + 1.6), Math.min(1, dt * 2)); aim.lerp(new THREE.Vector3(x - 1, boat.position.y + 2.9, z), Math.min(1, dt * 3)); }
+  else if (mode === 'boat') { eye.set(x + .5, boat.position.y + 3.5, z); aim.copy(eye).add(look); }   // on the deck, behind the hero
+  else {
+    const fast = keys.has('shift') ? 3 : 1, side = new THREE.Vector3(-look.z, 0, look.x).normalize(), flat = new THREE.Vector3(look.x, 0, look.z).normalize();
+    for (const k of keys) { const m = FLY[k]; if (m) eye.addScaledVector(flat, m[0] * 8 * fast * dt).addScaledVector(side, -m[1] * 8 * fast * dt).y += m[2] * 5 * fast * dt; }
+    eye.x = THREE.MathUtils.clamp(eye.x, -86, 44); eye.y = THREE.MathUtils.clamp(eye.y, street.height(eye.x, eye.z) + 1.2, 70);           // inside the model, above the ground
+    eye.z = THREE.MathUtils.clamp(eye.z, eye.y < 12 ? -6.5 : -40, eye.y < 12 ? 6.5 : 40);                                                  // low down, stay between the buildings
+    aim.copy(eye).add(look);
+  }
   street.follow(x, boat.position.y, z);   // keeps the moving shadows under the boat
   say.textContent = `${HERO} is on parade. ${fans.filter(f => f.position.x < x).length} fans have lost their minds.`;
 });
