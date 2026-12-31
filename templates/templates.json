@@ -22,7 +22,7 @@
    "id": "scan-my-street",
    "name": "Scan my street",
    "type": "fused",
-   "say": "Watch a real street get laser-scanned point by point, then the camera drops to the street and its real 360 photo dissolves in. Six spots around Cambridge, Massachusetts, each on a real photo.",
+   "say": "Watch a real street get laser-scanned point by point, then the camera drops to the street and its real 360 photo dissolves in. 45 spots in 40 cities, each on a real photo.",
    "change": "main.js: SPOTS, LIDAR, RADIUS, REVEAL and TRUE_COLOR",
    "extra": ["ramps.js"]
   },
