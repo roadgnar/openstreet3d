@@ -35,7 +35,7 @@
   },
   {
    "id": "goat",
-   "name": "GOAT parade",
+   "name": "G.O.A.T. Simulator",
    "type": "mesh",
    "say": "A duck boat parade rolls down Elm Street, a real street in full 3D: fly above it with the arrow keys or ride the boat, with hundreds of animated fans, confetti and a live fan counter. A parody.",
    "change": "main.js: HERO, CHEERS, SPEED and FANS. The people are CC0 models in assets/"

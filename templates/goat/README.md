@@ -1,4 +1,4 @@
-# GOAT parade
+# G.O.A.T. Simulator
 
 A duck boat parade rolls down Elm Street, a real street in full 3D, and the crowd loses it. A parody.
 

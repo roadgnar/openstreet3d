@@ -1,4 +1,4 @@
-// GOAT parade: a duck boat rolls down Elm Street in Somerville, MA, a full 3D model of a real street, and the crowd loses it.
+// G.O.A.T. Simulator: a duck boat rolls down Elm Street in Somerville, MA, a full 3D model of a real street, and the crowd loses it.
 // Parody. Not affiliated with or endorsed by anyone named. Every person here is a generic CC0 figure: nobody's real face or likeness.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
