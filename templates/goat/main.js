@@ -146,7 +146,7 @@ const rigFor = (kind, moves) => pick(rigs.filter(r => r.kind === kind && moves.i
 const { boat, wheels } = duckBoat(); scene.add(mover(boat));
 // Riders on the deck along both rails, and the hero up front with arms up and a gold cup. The cup is generic: a bowl, two handles, a stem.
 for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1, w = somebody(); boat.add(mover(person(rigFor(w.kind, ['cheer', 'phone', 'wave']), w.look, -4 + (i >> 1) * 1.05, 1.75, s * .72, s > 0 ? .3 : Math.PI - .3))); }
-const heroRig = rig('man', 'cheer', .5), hero = person(heroRig, { body: dress('man', 2, 0x0c2340, 0x3a3f47, .42, 0, 1, 0xffffff), hair: 'hair_buzzed', hairMat: hairMats[2], eyes: mat(0xffffff, { map: tex('eye.jpg'), roughness: .3 }) }, 1.65, 1.75, 0, Math.PI / 2);
+const heroRig = rig('man', 'cheer', .5), hero = person(heroRig, { body: dress('man', 2, 0x0c2340, 0x3a3f47, .42, 0, 1, 0xffffff), hair: 'hair_buzzed', hairMat: hairMats[2], eyes: mat(0xffffff, { map: tex('eye.jpg'), roughness: .3 }) }, 3.4, 2.15, 0, Math.PI / 2);   // up on the bow, in front of the canopy
 heroRig.move = 'hero'; boat.add(mover(hero));
 const gold = mat(0xe0b23a, { metalness: 1, roughness: .22 }), cup = new THREE.Group();
 cup.add(new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.09, 0], [.09, .02], [.03, .05], [.025, .16], [.05, .19], [.13, .27], [.15, .4], [.14, .41], [0, .3]].map(p => new THREE.Vector2(...p)), 40), gold));
@@ -173,21 +173,19 @@ const bubbles = Array.from({ length: 3 }, () => { const b = document.createEleme
 const spot = new THREE.Vector3(), lookAt = camera.lookAt.bind(camera), eye = new THREE.Vector3(), aim = new THREE.Vector3();
 camera.lookAt = () => { camera.position.copy(eye); lookAt(aim); };   // the viewer keeps its own camera between the buildings: take it over, as the site's showcases do
 
-// Three ways to watch: ride along (the camera does it all), fly around (keys like the drone template), or stand on the boat.
-let mode = 'ride', yaw = Math.PI, pitch = -.1, drag = null; const keys = new Set(), FLY = { w: [1, 0, 0], s: [-1, 0, 0], a: [0, 1, 0], d: [0, -1, 0], e: [0, 0, 1], q: [0, 0, -1] };
-document.querySelector('.how').insertAdjacentHTML('afterend', `<nav class="modes"><button data-mode="ride">Ride along</button><button data-mode="fly">Fly around</button><button data-mode="boat">Jump on the boat</button></nav>
-  <p class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, <kbd>E</kbd><kbd>Q</kbd> up and down, drag to look, <kbd>Shift</kbd> faster, <kbd>R</kbd> ride along.</p>`);
-function watch(m) {
-  if (m !== 'ride' && mode === 'ride') { const d = aim.clone().sub(eye); yaw = Math.atan2(d.z, d.x); pitch = Math.asin(THREE.MathUtils.clamp(d.normalize().y, -1, 1)); }   // start looking where the ride was looking
-  if (m === 'boat') { yaw = 0; pitch = -.05; }
-  mode = m; document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
-}
-document.querySelectorAll('.modes button').forEach(b => b.onclick = () => watch(b.dataset.mode)); watch('ride');
-addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (k === 'r') return watch('ride'); if (FLY[k] || k === 'shift') { keys.add(k); if (FLY[k] && mode === 'ride') watch('fly'); } });
+// Fly above the parade with the arrow keys (or W A S D), E and Q or Page Up and Page Down for height, drag to look. RIDE THE BOAT puts you on the deck.
+let onBoat = false, yaw = 0, pitch = -.85, drag = null, shown = 0, touched = false;   // until someone flies, the camera glides above the boat const keys = new Set();
+const GO = { arrowup: 1, w: 1, arrowdown: -1, s: -1 }, TURN = { arrowleft: -1, a: -1, arrowright: 1, d: 1 }, RISE = { e: 1, pageup: 1, q: -1, pagedown: -1 };
+eye.set(FROM - 2, 30, 0); aim.set(FROM + 24, 0, 0);   // start high over the start of the route, looking down at about 50 degrees
+const ride = document.querySelector('.ride'), count = document.querySelector('.bug b');
+function board(on) { onBoat = on; ride.setAttribute('aria-pressed', on); ride.textContent = on ? 'Fly above' : 'Ride the boat'; if (on) { yaw = 0; pitch = -.06; } else { eye.set(boat.position.x - 16, 24, boat.position.z); yaw = 0; pitch = -.85; } }
+ride.onclick = () => board(!onBoat);
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (GO[k] || TURN[k] || RISE[k] || k === 'shift') { keys.add(k); touched = true; e.preventDefault(); if (onBoat && k.startsWith('arrow')) board(false); } });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
 const canvas = document.querySelector('canvas');
-canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; if (mode === 'ride') watch('fly'); }); addEventListener('pointerup', () => { drag = null; });
-addEventListener('pointermove', e => { if (!drag) return; yaw -= (e.clientX - drag[0]) * .004; pitch = THREE.MathUtils.clamp(pitch - (e.clientY - drag[1]) * .004, -1.4, 1.4); drag = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; touched = true; }); addEventListener('pointerup', () => { drag = null; });
+addEventListener('pointermove', e => { if (!drag) return; yaw += (e.clientX - drag[0]) * .004; pitch = THREE.MathUtils.clamp(pitch - (e.clientY - drag[1]) * .004, -1.5, 1.2); drag = [e.clientX, e.clientY]; });
+setTimeout(() => document.querySelector('.hint').classList.add('gone'), 6000);
 
 let x = FROM + 14, z = 0, t = 0, said = 0;
 street.onFrame(dt => {
@@ -212,19 +210,19 @@ street.onFrame(dt => {
     if (!q.fan) continue; spot.copy(q.fan.position).setY(q.fan.position.y + 2.1).project(camera);
     q.b.style.opacity = q.until > t && spot.z < 1 ? 1 : 0; q.b.style.transform = `translate(-50%, -100%) translate(${Math.min(innerWidth - 130, Math.max(130, (spot.x + 1) / 2 * innerWidth))}px, ${(1 - spot.y) / 2 * innerHeight}px)`;
   }
-  // The camera rides ahead of the boat, low, looking back at it, and slowly pushes in.
-  const near = 13 + 6 * (.5 + .5 * Math.cos(t * .15));
+  // The camera: on the deck behind the hero, or flying where the keys take it.
   const look = new THREE.Vector3(Math.cos(yaw) * Math.cos(pitch), Math.sin(pitch), Math.sin(yaw) * Math.cos(pitch));
-  if (mode === 'ride') { eye.lerp(new THREE.Vector3(x + near, boat.position.y + 2.8, z + 1.6), Math.min(1, dt * 2)); aim.lerp(new THREE.Vector3(x - 1, boat.position.y + 2.9, z), Math.min(1, dt * 3)); }
-  else if (mode === 'boat') { eye.set(x + .5, boat.position.y + 3.5, z); aim.copy(eye).add(look); }   // on the deck, behind the hero
+  if (onBoat) { eye.set(x + 4.2, boat.position.y + 2.9, z); aim.copy(eye).add(look); }   // at the very front of the bow, the hero right behind you
+  else if (!touched) { eye.lerp(new THREE.Vector3(x - 20, boat.position.y + 24, z), Math.min(1, dt * 1.5)); aim.copy(eye).add(look); }
   else {
-    const fast = keys.has('shift') ? 3 : 1, side = new THREE.Vector3(-look.z, 0, look.x).normalize(), flat = new THREE.Vector3(look.x, 0, look.z).normalize();
-    for (const k of keys) { const m = FLY[k]; if (m) eye.addScaledVector(flat, m[0] * 8 * fast * dt).addScaledVector(side, -m[1] * 8 * fast * dt).y += m[2] * 5 * fast * dt; }
-    eye.x = THREE.MathUtils.clamp(eye.x, -86, 44); eye.y = THREE.MathUtils.clamp(eye.y, street.height(eye.x, eye.z) + 1.2, 70);           // inside the model, above the ground
+    const fast = keys.has('shift') ? 3 : 1, flat = new THREE.Vector3(look.x, 0, look.z).normalize(); let go = 0, rise = 0;
+    for (const k of keys) { go += GO[k] ?? 0; yaw += (TURN[k] ?? 0) * 1.4 * dt; rise += RISE[k] ?? 0; }
+    eye.addScaledVector(flat, go * 14 * fast * dt).y += rise * 8 * fast * dt;
+    eye.x = THREE.MathUtils.clamp(eye.x, -86, 44); eye.y = THREE.MathUtils.clamp(eye.y, street.height(eye.x, eye.z) + 1.2, 80);           // inside the model, above the ground
     eye.z = THREE.MathUtils.clamp(eye.z, eye.y < 12 ? -6.5 : -40, eye.y < 12 ? 6.5 : 40);                                                  // low down, stay between the buildings
     aim.copy(eye).add(look);
   }
   street.follow(x, boat.position.y, z);   // keeps the moving shadows under the boat
-  say.textContent = `${HERO} is on parade. ${fans.filter(f => f.position.x < x).length} fans have lost their minds.`;
+  const cheering = fans.filter(f => f.position.x < x + 9).length; shown += (cheering - shown) * Math.min(1, dt * 4); count.textContent = Math.round(shown);   // fans the boat has reached
 });
-say.textContent = `${HERO} is on parade.`;
+say.hidden = true; document.body.classList.add('ready');

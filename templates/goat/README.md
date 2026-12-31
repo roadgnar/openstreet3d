@@ -22,7 +22,9 @@ The people come from `assets/` next to this file (2.8 MB, loaded once). A copy m
 
 How the crowd stays smooth: every move plays once on a shared skeleton, and many fans are bound to it. Clothes are painted onto the body by height in a shader, so jerseys, block numbers, trouser colours, sleeve length and skin tone vary without extra models. Skin tones go evenly from light to deep, and the crowd is seeded, so it looks the same every time.
 
-**Watch it three ways:** Ride along (the default: the camera rides ahead of the boat), Fly around (<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to move, <kbd>E</kbd> <kbd>Q</kbd> up and down, drag to look, <kbd>Shift</kbd> faster, the same keys as the drone template), or Jump on the boat to stand on the deck behind the hero. Any fly key switches to flying; <kbd>R</kbd> rides along again. The parade keeps going either way.
+**Fly above it.** You start high over the route looking down at the parade. <kbd>↑</kbd> <kbd>↓</kbd> fly forward and back, <kbd>←</kbd> <kbd>→</kbd> turn (W A S D work too), <kbd>E</kbd> <kbd>Q</kbd> or Page Up and Page Down change height, drag to look, <kbd>Shift</kbd> goes faster. The one button, RIDE THE BOAT, puts you on the deck behind the hero; press it again or any arrow key to fly. The FANS counter counts the fans the boat has reached.
+
+The on-screen graphics are styled like a TV sports broadcast: a flat navy score bug with a red bar, one square red button, flat cheer captions. Change `--navy` and `--red` at the bottom of `style.css`.
 
 **Change this first:** `HERO`, `CHEERS`, `SPEED` and `FANS` at the top of `main.js`. `TONES`, `JERSEYS`, `JERSEY_SHARE`, `SHIRTS`, `PANTS` and `HAIR` set how the crowd looks. The jerseys are plain navy, red, white and silver with block numbers: no team names, logos or stripes.
 
