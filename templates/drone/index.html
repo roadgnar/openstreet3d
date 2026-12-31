@@ -5,9 +5,11 @@
 <title>Drone: OpenStreet3D</title>
 <link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'><g fill='none' stroke-width='4.5' stroke-linecap='square'><path d='M16 18.5V5.5' stroke='%231f6bff'/><path d='M16 18.5 5.2 25' stroke='%230aa37f'/><path d='M16 18.5 26.8 25' stroke='%23f0392b'/></g></svg>">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://openstreet3d.org/lib/vendor/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }</script>
 <canvas tabindex="0" aria-label="Drone in 3D"></canvas>
 <header class="top"><a class="logo" href="https://openstreet3d.org"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="4.5" stroke-linecap="square"><path d="M16 18.5V5.5" stroke="#1f6bff"/><path d="M16 18.5 5.2 25" stroke="#0aa37f"/><path d="M16 18.5 26.8 25" stroke="#f0392b"/></g></svg>OpenStreet3D</a><span class="name">Drone</span></header>
-<div class="hud"><h1>Drone</h1><p class="how">Fly over a real street in true color. <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to fly, <kbd>E</kbd> up, <kbd>Q</kbd> down.</p><output>Loading</output></div>
+<div class="cam" hidden><i class="rec">REC <b>00:00</b></i><i class="mode">4K 30 · F2.8 · ISO 100</i><span class="cross"></span><span class="horizon"></span><p class="read"></p></div>
+<div class="hud"><h1>Drone</h1><p class="how">Fly over a real street in true color. <kbd>W</kbd><kbd>S</kbd> forward and back, <kbd>A</kbd><kbd>D</kbd> turn, <kbd>E</kbd><kbd>Q</kbd> up and down, <kbd>C</kbd> camera view.</p><output>Loading</output></div>
 <div class="credit">LiDAR: <a href="https://openstreet3d.org">OpenStreet3D</a>, built by Cyvl and contributors, and US Geological Survey 3DEP. CC BY-NC 4.0</div>
 <script>const oops = m => { document.querySelector('output').textContent = m; }; addEventListener('error', e => oops(e.message)); addEventListener('unhandledrejection', e => oops(e.reason?.message ?? String(e.reason)));</script>
 <script type="module" src="main.js"></script>

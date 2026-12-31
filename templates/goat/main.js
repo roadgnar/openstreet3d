@@ -1,79 +1,191 @@
 // GOAT parade: a duck boat rolls down Elm Street in Somerville, MA, a full 3D model of a real street, and the crowd loses it.
-// Parody. Not affiliated with or endorsed by anyone named.
+// Parody. Not affiliated with or endorsed by anyone named. Every person here is a generic CC0 figure: nobody's real face or likeness.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { openModel } from 'https://openstreet3d.org/lib/model.js';
 
 // CHANGE THIS: who rides up front, what the crowd yells, how fast the parade goes (metres a second) and how many fans turn out.
-const HERO = 'Tom Brady', SPEED = 2.6, FANS = 150, FROM = -84, TO = 62;   // the route runs along x, in metres
-const CHEERS = [`IT'S ${HERO.toUpperCase()}!!`, "OMG IT'S THE GOAT", 'GOAT! GOAT! GOAT!', "LET'S GO PATRIOTS!", 'I NAMED MY KID AFTER YOU', 'ONE MORE SEASON!!', 'BEST DAY OF MY LIFE', 'SIGN MY FOAM FINGER'];
+const HERO = 'Tom Brady', SPEED = 2.2, FANS = 340, FROM = -84, TO = 40;   // the route runs along x, in metres
+const CHEERS = [`IT'S ${HERO.toUpperCase()}!!`, "OMG IT'S THE GOAT", 'GOAT! GOAT! GOAT!', 'I NAMED MY KID AFTER YOU', 'ONE MORE SEASON!!', 'BEST DAY OF MY LIFE', 'SIGN MY FOAM FINGER', 'WE LOVE YOU!!'];
+// The people and their moves: free CC0 models by Quaternius, next to this file in assets/. A copy made with curl loads them from the site.
+const ASSETS = await fetch('assets/people.glb', { method: 'HEAD' }).then(r => r.ok ? 'assets/' : null, () => null) ?? 'https://openstreet3d.org/templates/goat/assets/';
 
 const say = document.querySelector('output');
-const street = await openModel(document.querySelector('canvas'), { eye: [FROM + 28, 4.2, 4.5], look: [FROM + 15, 2.4, 0], fov: 50, progress: p => { say.textContent = `Loading Elm Street, ${Math.round(p * 100)}%`; } });
-const { THREE, scene, camera } = street;
-const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .5, ...o }), shade = m => { m.traverse(o => { o.castShadow = true; }); return m; };
+const street = await openModel(document.querySelector('canvas'), { eye: [FROM + 30, 3, 3], look: [FROM + 15, 2.6, 0], fov: 42, progress: p => { say.textContent = `Loading Elm Street, ${Math.round(p * 100)}%`; } });
+say.textContent = 'Loading the crowd';
+const { scene, camera } = street, gltf = await new GLTFLoader().loadAsync(ASSETS + 'people.glb'), pick = a => a[Math.random() * a.length | 0];
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .5, ...o }), mover = o => { o.traverse(q => q.layers.enable(3)); return o; };   // layer 3: casts a moving shadow
 
-// The duck boat, an amphibious truck: x is forward, y is up, z is across. Swap in your own model here.
+// ---- The duck boat: an amphibious WWII-style truck. A boat hull on six wheels, a canopy on posts, rails. x is forward, y up, z across.
 function duckBoat() {
-  const boat = new THREE.Group(), add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); boat.add(o); return o; };
-  const side = (points, width, m, bevel = .08) => { const g = new THREE.ExtrudeGeometry(new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y))), { depth: width, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 4, curveSegments: 10 }); g.translate(0, 0, -width / 2); return add(g, m, 0, 0, 0); };
-  const hull = mat(0x1d3f7a, { clearcoat: .8, clearcoatRoughness: .2, roughness: .35 }), white = mat(0xf4f5f6, { roughness: .4 }), dark = mat(0x16181b, { roughness: .9 }), steel = mat(0xb8bec5, { metalness: 1, roughness: .3 });
-  side([[-4.6, .95], [3.0, .95], [4.75, 1.95], [4.7, 2.2], [-4.6, 2.2], [-4.75, 1.4]], 2.36, hull);   // the hull, with the bow raised for the water
-  side([[-4.68, 2.12], [4.74, 2.12], [4.74, 2.32], [-4.68, 2.32]], 2.44, white, .03);                     // the white rail
-  side([[-4.5, 3.62], [2.55, 3.62], [2.75, 3.74], [-4.6, 3.74]], 2.5, white, .06);                       // the canopy
-  const glass = add(new THREE.BoxGeometry(.06, .95, 2.2), mat(0x9fb4c8, { metalness: .3, roughness: .05, transparent: true, opacity: .45 }), 2.62, 2.85, 0); glass.rotation.z = -.28;
-  for (const x of [-4.3, -1.6, 1.1, 2.45]) for (const z of [-1.18, 1.18]) add(new THREE.CylinderGeometry(.04, .04, 1.4, 10), steel, x, 2.95, z);
-  for (const x of [3.05, -1.55, -3.2]) for (const z of [-1.16, 1.16]) { const t = add(new THREE.CylinderGeometry(.56, .56, .42, 32), dark, x, .56, z), r = add(new THREE.CylinderGeometry(.3, .3, .44, 20), steel, x, .56, z); t.rotation.x = r.rotation.x = Math.PI / 2; }
-  for (const z of [-.8, .8]) add(new THREE.SphereGeometry(.12, 16, 12), mat(0xfff3d6, { emissive: 0xfff3d6, emissiveIntensity: 1.2 }), 4.62, 2.05, z);
-  // Passengers along the benches, and the hero standing up front with one arm in the air.
-  for (let i = 0; i < 12; i++) boat.add(person(-3.9 + (i >> 1) * 1.1, 1.45, i % 2 ? .6 : -.6, .82));   // seated, so only their top half shows
-  const hero = person(1.7, 2.25, 0, 1.08, 0x0e2a55); boat.add(hero);
-  return { boat: shade(boat), arm: hero.userData.arm };
-}
-// A person: legs, a coat, a head and two arms. Scale 1 is about 1.75 m tall.
-function person(x, y, z, s = 1, coat = new THREE.Color().setHSL(Math.random(), .45 + Math.random() * .3, .3 + Math.random() * .3)) {
-  const p = new THREE.Group(), skin = mat([0xf1c7a5, 0xd59a6f, 0x9a6440, 0x5e3a22][Math.random() * 4 | 0]), cloth = mat(coat), jeans = mat(0x2c3446, { roughness: .8 });
-  const part = (geo, m, px, py, pz) => { const o = new THREE.Mesh(geo, m); o.position.set(px, py, pz); p.add(o); return o; };
-  part(new THREE.CapsuleGeometry(.13, .6, 4, 10), jeans, 0, .45, 0); part(new THREE.CapsuleGeometry(.19, .42, 6, 14), cloth, 0, 1.12, 0); part(new THREE.SphereGeometry(.12, 18, 14), skin, 0, 1.6, 0); part(new THREE.SphereGeometry(.127, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat([0x1b1410, 0x3b2516, 0x8a6a3a, 0x6b6b6b][Math.random() * 4 | 0], { roughness: .9 }), 0, 1.62, -.01);
-  part(new THREE.CapsuleGeometry(.055, .5, 4, 8), cloth, 0, 1.15, -.24).rotation.x = .15;
-  const arm = new THREE.Group(); arm.position.set(0, 1.38, .24); p.add(arm); const a = new THREE.Mesh(new THREE.CapsuleGeometry(.055, .5, 4, 8), cloth); a.position.y = .3; arm.add(a);
-  p.userData.arm = arm; p.position.set(x, y, z); p.scale.setScalar(s); return p;
+  const boat = new THREE.Group(), add = (geo, m, x, y, z, parent = boat) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const navy = 0x1b2c4f, white = mat(0xf2f3f1, { roughness: .35 }), steel = mat(0xc4c9cf, { metalness: 1, roughness: .3 }), rubber = mat(0x141516, { roughness: .9 });
+  // The hull, lofted through cross-sections from stern to bow: each row is x and, from the keel up, [height, half width]. Navy below, white above.
+  const rows = [[-4.8, [[.95, .9], [1.15, 1.18], [1.6, 1.22], [2.15, 1.24]]], [-4.5, [[.78, .95], [1.05, 1.22], [1.6, 1.26], [2.15, 1.27]]], [2.9, [[.78, .95], [1.05, 1.22], [1.6, 1.26], [2.15, 1.27]]],
+    [3.9, [[.95, .8], [1.2, 1.1], [1.55, 1.2], [2.15, 1.24]]], [4.6, [[1.3, .45], [1.45, .85], [1.6, 1.0], [2.12, 1.12]]], [5.05, [[1.62, .15], [1.68, .42], [1.74, .58], [2.1, .7]]]];
+  const p = [], c = [], band = [new THREE.Color(navy), new THREE.Color(navy), new THREE.Color(0xf2f3f1)], quad = (a, b, d, e, col) => { p.push(...a, ...b, ...d, ...a, ...d, ...e); for (let i = 0; i < 6; i++) c.push(col.r, col.g, col.b); };
+  for (let r = 0; r < rows.length - 1; r++) for (const s of [-1, 1]) {
+    const [x0, A] = rows[r], [x1, B] = rows[r + 1];
+    for (let k = 0; k < 3; k++) quad([x0, A[k][0], s * A[k][1]], [x1, B[k][0], s * B[k][1]], [x1, B[k + 1][0], s * B[k + 1][1]], [x0, A[k + 1][0], s * A[k + 1][1]], band[k]);
+    if (s > 0) quad([x0, A[0][0], A[0][1]], [x1, B[0][0], B[0][1]], [x1, B[0][0], -B[0][1]], [x0, A[0][0], -A[0][1]], band[0]);   // the bottom
+    if (s > 0 && r >= 2) quad([x0, A[3][0], -A[3][1]], [x1, B[3][0], -B[3][1]], [x1, B[3][0], B[3][1]], [x0, A[3][0], A[3][1]], band[2]);   // the foredeck
+  }
+  for (let k = 0; k < 3; k++) { const [, S] = rows[0]; quad([-4.8, S[k][0], -S[k][1]], [-4.8, S[k][0], S[k][1]], [-4.8, S[k + 1][0], S[k + 1][1]], [-4.8, S[k + 1][0], -S[k + 1][1]], band[k]); }   // the flat stern
+  const hull = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(p, 3)).setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); hull.computeVertexNormals();
+  add(hull, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .3, metalness: .1, side: THREE.DoubleSide }), 0, 0, 0);
+  add(new THREE.BoxGeometry(7.4, .06, 2.3), mat(0x3b3f45, { roughness: .8 }), -.9, 1.72, 0);                                     // the deck the riders stand on
+  for (const s of [-1, 1]) add(new THREE.BoxGeometry(9.7, .07, .09), white, .1, 2.17, s * 1.27);                                // gunwale caps
+  // Six wheels: one axle under the bow, two at the back.
+  const wheels = [];
+  for (const x of [3.05, -1.75, -3.1]) for (const s of [-1, 1]) {
+    const w = new THREE.Group(); w.position.set(x, .56, s * 1.02); boat.add(w); wheels.push(w);
+    add(new THREE.TorusGeometry(.42, .15, 14, 32), rubber, 0, 0, s * .02, w); add(new THREE.CylinderGeometry(.3, .3, .26, 24).rotateX(Math.PI / 2), mat(0x5a5f66, { metalness: .6, roughness: .4 }), 0, 0, 0, w);
+    add(new THREE.CylinderGeometry(.1, .1, .3, 12).rotateX(Math.PI / 2), steel, 0, 0, s * .03, w);
+  }
+  // The canopy roof on steel posts, a windshield up front, and rails along both sides.
+  add(new THREE.BoxGeometry(7.3, .09, 2.62), white, -1.05, 3.78, 0); for (const s of [-1, 1]) add(new THREE.BoxGeometry(7.3, .2, .03), mat(navy), -1.05, 3.68, s * 1.31);
+  add(new THREE.BoxGeometry(.03, .2, 2.62), mat(navy), -4.7, 3.68, 0); add(new THREE.BoxGeometry(.03, .2, 2.62), mat(navy), 2.6, 3.68, 0);
+  for (const x of [-4.55, -2.7, -.85, 1, 2.5]) for (const s of [-1, 1]) add(new THREE.CylinderGeometry(.035, .035, 1.62, 10), steel, x, 2.97, s * 1.2);
+  const glass = add(new THREE.BoxGeometry(.05, .85, 2.3), new THREE.MeshPhysicalMaterial({ color: 0xa9c3d6, roughness: .05, metalness: .2, transparent: true, opacity: .35 }), 2.72, 2.6, 0); glass.rotation.z = -.32;
+  for (const s of [-1, 1]) { for (const y of [2.55, 2.95]) add(new THREE.CylinderGeometry(.025, .025, 7.1, 8).rotateZ(Math.PI / 2), steel, -1, y, s * 1.21); }
+  for (const s of [-1, 1]) add(new THREE.CylinderGeometry(.08, .08, .12, 20).rotateZ(Math.PI / 2), mat(0xfff6dc, { emissive: 0xfff2cc, emissiveIntensity: .6 }), 4.1, 2.22, s * .95);   // headlights
+  add(new THREE.BoxGeometry(.12, .14, 1.5), mat(0x2b2e33, { metalness: .5, roughness: .5 }), 4.75, 1.15, 0);                                              // bumper
+  for (const s of [-1, 1]) { const ring = add(new THREE.TorusGeometry(.3, .07, 12, 32), mat(0xff6a13, { roughness: .6 }), -2.4, 1.7, s * 1.3); ring.rotation.y = 0; }   // life rings
+  return { boat, wheels };
 }
 
-const { boat, arm } = duckBoat(); scene.add(boat);
-// Confetti over the boat.
-const BITS = 700, bits = new Float32Array(BITS * 3), tints = new Float32Array(BITS * 3), hue = new THREE.Color();
-for (let i = 0; i < BITS; i++) { bits.set([(Math.random() - .5) * 16, Math.random() * 9, (Math.random() - .5) * 9], i * 3); hue.setHSL(Math.random(), .8, .6).toArray(tints, i * 3); }
-const confetti = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(bits, 3)).setAttribute('color', new THREE.BufferAttribute(tints, 3)), new THREE.PointsMaterial({ size: .07, vertexColors: true }));
-confetti.frustumCulled = false; scene.add(confetti);
-// The crowd lines both sidewalks.
-const centre = x => { const a = street.curb(x, -1), b = street.curb(x, 1); return a != null && b != null ? (a + b) / 2 : .5; };
-const fans = Array.from({ length: FANS }, (_, i) => {
-  const x = FROM + 6 + (TO - FROM - 10) * (i + Math.random()) / FANS, s = i % 2 ? 1 : -1, z = (street.curb(x, s) ?? s * 6) + s * (.6 + Math.random() * 1.8), y = street.height(x, z);
-  const f = shade(person(x, y, z)); f.rotation.y = s * Math.PI / 2 + (Math.random() - .5) * .6; scene.add(f); return { f, y, x, jump: Math.random() * 6 };
-});
+// ---- People. Two bodies, five hairstyles and a few moves, all shared: each move plays once on its own skeleton and many fans use it.
+const part = name => gltf.scenes.find(s => s.name === name), clip = name => gltf.animations.find(a => a.name === name);
+const names = new Set(); part('man').traverse(o => names.add(o.name));   // the loader numbers repeated bone names (pelvis_3): undo that, so moves fit every body
+const plain = n => names.has(n) ? n : names.has(n.replace(/_\d+$/, '')) ? n.replace(/_\d+$/, '') : n;
+gltf.scenes.forEach(s => s.traverse(o => { o.name = plain(o.name); })); gltf.animations.forEach(a => a.tracks.forEach(k => { const [node, ...rest] = k.name.split('.'); k.name = [plain(node), ...rest].join('.'); }));
+const tex = (f, color = true) => { const t = new THREE.TextureLoader().load(ASSETS + f); t.flipY = false; if (color) t.colorSpace = THREE.SRGBColorSpace; return t; };
+const BODY = { man: { skin: [tex('man_light.jpg'), tex('man_dark.jpg')], normal: tex('man_normal.jpg', false), hair: ['hair_simpleparted', 'hair_buzzed', 'hair_beard'] },
+  woman: { skin: [tex('woman_light.jpg'), tex('woman_dark.jpg')], normal: tex('woman_normal.jpg', false), hair: ['hair_long', 'hair_buns', 'hair_simpleparted'] } };
+const TONES = [[0, 1, 1, 1], [0, .96, .86, .78], [1, 1, 1, 1], [1, .78, .64, .54], [1, .56, .43, .35]];   // which texture, then a tint: light to deep skin
+const SHIRTS = [0xd7263d, 0x1b4fd1, 0xf5f5f0, 0x101418, 0x2a9d58, 0xf2b705, 0x6c5ce7, 0x0d3b66, 0xff7b00, 0x8d99ae, 0xe84393, 0x264653], PANTS = [0x22304a, 0x2b2b2b, 0x56657a, 0x7a6a55, 0x1d1f22, 0x3c4f6b];
+const HAIR = [0x1a1410, 0x2e1f15, 0x4a3020, 0x8a6a3a, 0xc9a86b, 0x6d6d6d, 0x5a2a17];
+// Clothes are painted onto the body by height: shoes, trousers or shorts, a shirt with short or long sleeves. Change the colors above.
+const outfits = new Map();
+function dress(kind, tone, shirt, pants, sleeve, shorts) {
+  const key = [kind, tone, shirt, pants, sleeve, shorts].join(); if (outfits.has(key)) return outfits.get(key);
+  const [which, ...tint] = TONES[tone], m = new THREE.MeshStandardMaterial({ map: BODY[kind].skin[which], normalMap: BODY[kind].normal, color: new THREE.Color(...tint), roughness: .62 });
+  const u = { shirt: { value: new THREE.Color(shirt) }, pants: { value: new THREE.Color(pants) }, cut: { value: new THREE.Vector3(sleeve, shorts, kind === 'man' ? 1.81 : 1.7) } };
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, u); s.vertexShader = 'varying vec3 vBind;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind = position;');
+    s.fragmentShader = 'varying vec3 vBind;uniform vec3 shirt,pants,cut;float cloth;\n' + s.fragmentShader
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        float y = vBind.y / cut.z, ax = abs(vBind.x); vec3 wear = vec3(.06); cloth = 0.;
+        if (y < .045) cloth = 1.; else if (y < .545 && y > cut.y) { cloth = 1.; wear = pants; } else if ((y >= .545 && y < .805 && ax < .19) || (y > .7 && y < .9 && ax >= .19 && ax < cut.x)) { cloth = 1.; wear = shirt; }
+        diffuseColor.rgb = mix(diffuseColor.rgb, wear, cloth);`)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(mix(normal, nonPerturbedNormal, cloth * .8));')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .88, cloth);');
+  };
+  m.customProgramCacheKey = () => 'dressed'; outfits.set(key, m); return m;
+}
+const hairMats = HAIR.map(c => mat(c, { roughness: .55, side: THREE.DoubleSide }));
+
+// A rig is one skeleton playing one move. Fans share rigs, and their meshes are bound to it in "detached" mode, so each fan stands where it likes.
+const MOVES = { cheer: 'Idle_Loop', wave: 'Idle_Loop', phone: 'Idle_Loop', dance: 'Dance_Loop', yell: 'Idle_Rail_Call', nod: 'Yes' };
+const rigs = [];
+function rig(kind, move, phase) {
+  const root = clone(part(kind)), mixer = new THREE.AnimationMixer(root), action = mixer.clipAction(clip(MOVES[move])).play(); action.time = phase * action.getClip().duration;
+  const meshes = []; root.traverse(o => { if (o.isSkinnedMesh) meshes.push(o); }); meshes.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
+  const bones = Object.fromEntries(meshes[0].skeleton.bones.map(b => [b.name, b])), hair = {};
+  for (const h of BODY[kind].hair) { let src; part(h).traverse(o => { if (o.isSkinnedMesh) src = o; }); hair[h] = { geometry: src.geometry, skeleton: new THREE.Skeleton(src.skeleton.bones.map(b => bones[b.name]), src.skeleton.boneInverses) }; }
+  const r = { kind, move, phase, root, mixer, bones, body: meshes[0], eyes: root.getObjectByName('Eyes'), brows: root.getObjectByName('Eyebrows'), hair, hop: 0 }; rigs.push(r); return r;
+}
+// Arm poses on top of the moves: turn a bone so its child points along a direction (in the rig's own space: y up, the figure faces +z).
+const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), va = new THREE.Vector3(), vb = new THREE.Vector3();
+function point(bone, child, dir) {
+  bone.updateWorldMatrix(true, true); va.setFromMatrixPosition(child.matrixWorld).sub(vb.setFromMatrixPosition(bone.matrixWorld)).normalize();
+  qa.setFromUnitVectors(va, dir.normalize()); bone.parent.getWorldQuaternion(qb); bone.quaternion.premultiply(qb).premultiply(qa).premultiply(qb.invert());
+}
+function arms(r, t) {
+  const b = r.bones, k = r.phase * 6.3, s = Math.sin(t * 7 + k);
+  const up = (side, lift, reach, bend) => { point(b[`upperarm_${side}`], b[`lowerarm_${side}`], new THREE.Vector3(side === 'l' ? lift : -lift, 1, reach)); point(b[`lowerarm_${side}`], b[`hand_${side}`], new THREE.Vector3(side === 'l' ? bend : -bend, 1, reach + .2)); };
+  if (r.move === 'cheer') { up('l', .45 + s * .15, .1, .1 + s * .2); up('r', .45 + s * .15, .1, .1 + s * .2); r.hop = Math.max(0, Math.sin(t * 7 + k)) * .22; }
+  if (r.move === 'wave') up('r', .55, .2, .35 * Math.sin(t * 9 + k));
+  if (r.move === 'phone') { point(b.upperarm_r, b.lowerarm_r, new THREE.Vector3(-.25, .55, .9)); point(b.lowerarm_r, b.hand_r, new THREE.Vector3(.1, .9, .6)); }
+}
+// One person: body and hair bound to a rig, standing at x, y, z and turned by turn (0 faces +z).
+const ROUND = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 1.4);
+function person(r, look, x, y, z, turn) {
+  const p = new THREE.Group(), bind = (geometry, skeleton, material) => { const m = new THREE.SkinnedMesh(geometry, material); m.bindMode = THREE.DetachedBindMode; m.bind(skeleton, new THREE.Matrix4()); m.boundingSphere = ROUND; p.add(m); return m; };
+  bind(r.body.geometry, r.body.skeleton, look.body); if (look.hair) bind(r.hair[look.hair].geometry, r.hair[look.hair].skeleton, look.hairMat);
+  if (look.eyes) { bind(r.eyes.geometry, r.eyes.skeleton, look.eyes); bind(r.brows.geometry, r.brows.skeleton, look.hairMat); }
+  if (r.move === 'phone') { const ph = bind(phone(r), r.body.skeleton, mat(0x15171a, { roughness: .3, metalness: .4 })); ph.frustumCulled = false; }
+  p.position.set(x, y, z); p.rotation.y = turn; p.userData = { r, y }; return p;
+}
+// A phone in the right hand: a small box that is skinned to the hand bone, so it moves with whoever holds it.
+function phone(r) {
+  const i = r.body.skeleton.bones.indexOf(r.bones.hand_r), at = new THREE.Matrix4().copy(r.body.skeleton.boneInverses[i]).invert();
+  const g = new THREE.BoxGeometry(.075, .012, .15).translate(-.09, -.03, 0).applyMatrix4(new THREE.Matrix4().extractRotation(at)).applyMatrix4(new THREE.Matrix4().makeTranslation(new THREE.Vector3().setFromMatrixPosition(at)));
+  const n = g.attributes.position.count; g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(new Array(n * 4).fill(0).map((_, k) => k % 4 ? 0 : i), 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(new Array(n * 4).fill(0).map((_, k) => k % 4 ? 0 : 1), 4));
+  return g;
+}
+const somebody = (kind = pick(['man', 'woman'])) => ({ kind, look: { body: dress(kind, Math.random() * TONES.length | 0, pick(SHIRTS), pick(PANTS), Math.random() < .55 ? .42 : .74, Math.random() < .2 ? .3 : 0), hair: Math.random() < .9 ? pick(BODY[kind].hair) : null, hairMat: pick(hairMats) } });
+for (const kind of ['man', 'woman']) for (const [move, n] of [['cheer', 3], ['wave', 2], ['phone', 2], ['dance', 1], ['yell', 1], ['nod', 1]]) for (let i = 0; i < n; i++) rig(kind, move, i / n + Math.random() * .2);
+const rigFor = (kind, moves) => pick(rigs.filter(r => r.kind === kind && moves.includes(r.move)));
+
+const { boat, wheels } = duckBoat(); scene.add(mover(boat));
+// Riders on the deck along both rails, and the hero up front with arms up and a gold cup. The cup is generic: a bowl, two handles, a stem.
+for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1, w = somebody(); boat.add(mover(person(rigFor(w.kind, ['cheer', 'phone', 'wave']), w.look, -4 + (i >> 1) * 1.05, 1.75, s * .72, s > 0 ? .3 : Math.PI - .3))); }
+const heroRig = rig('man', 'cheer', .5), hero = person(heroRig, { body: dress('man', 2, 0xf4f4f2, 0x3a3f47, .42, 0), hair: 'hair_simpleparted', hairMat: hairMats[1], eyes: mat(0xffffff, { map: tex('eye.jpg'), roughness: .3 }) }, 1.65, 1.75, 0, Math.PI / 2);
+heroRig.move = 'hero'; boat.add(mover(hero));
+const gold = mat(0xe0b23a, { metalness: 1, roughness: .22 }), cup = new THREE.Group();
+cup.add(new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.09, 0], [.09, .02], [.03, .05], [.025, .16], [.05, .19], [.13, .27], [.15, .4], [.14, .41], [0, .3]].map(p => new THREE.Vector2(...p)), 40), gold));
+for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.TorusGeometry(.07, .014, 10, 24, Math.PI), gold); h.position.set(s * .15, .32, 0); h.rotation.z = s * Math.PI / 2; cup.add(h); }
+boat.add(mover(cup));
+
+// The crowd, three or four deep behind the curb on both sides, facing the street.
+const fans = [];
+for (let i = 0; i < FANS; i++) {
+  const x = FROM + 4 + (TO - FROM - 2) * Math.random(), s = i % 2 ? 1 : -1, curb = street.curb(x, s) ?? s * 6, wall = street.wall(x, s), room = wall == null ? 3.5 : Math.min(3.5, Math.abs(wall - curb) - .5);
+  if (room < .5) continue; const z = curb + s * (.35 + Math.random() * room), w = somebody(), f = person(rigFor(w.kind, ['cheer', 'cheer', 'wave', 'phone', 'dance', 'yell', 'nod']), w.look, x, street.height(x, z), z, (s > 0 ? Math.PI : 0) + (Math.random() - .5) * .8);
+  scene.add(mover(f)); fans.push(f);
+}
+
+// Confetti and streamers: little paper squares and long ribbons that flutter down around the boat.
+const PAPER = 1400, paper = new THREE.InstancedMesh(new THREE.PlaneGeometry(.06, .04), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .4, metalness: .3 }), PAPER);
+const RIBBONS = 90, ribbon = new THREE.InstancedMesh(new THREE.PlaneGeometry(.035, .9, 1, 8), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .4, metalness: .2 }), RIBBONS);
+const bits = Array.from({ length: PAPER + RIBBONS }, (_, i) => ({ p: new THREE.Vector3((Math.random() - .5) * 30, Math.random() * 11, (Math.random() - .5) * 12), spin: new THREE.Vector3(Math.random() * 6, Math.random() * 6, Math.random() * 6), fall: i < PAPER ? .7 + Math.random() * .6 : .35 + Math.random() * .3 }));
+for (const [m, n] of [[paper, PAPER], [ribbon, RIBBONS]]) { for (let i = 0; i < n; i++) m.setColorAt(i, new THREE.Color(pick([0xffd54a, 0xffffff, 0xd9dde3, 0xffb627, 0x8ec5ff, 0xff8fab]))); m.frustumCulled = false; scene.add(m); }
+const one = new THREE.Object3D();
+
 // Speech bubbles: at most three at a time, each fades after a couple of seconds.
 const bubbles = Array.from({ length: 3 }, () => { const b = document.createElement('div'); b.className = 'bubble'; b.style.opacity = 0; document.body.append(b); return { b, fan: null, until: 0 }; });
-const spot = new THREE.Vector3();
+const spot = new THREE.Vector3(), lookAt = camera.lookAt.bind(camera), eye = new THREE.Vector3(), aim = new THREE.Vector3();
+camera.lookAt = () => { camera.position.copy(eye); lookAt(aim); };   // the viewer keeps its own camera between the buildings: take it over, as the site's showcases do
 
-let x = FROM + 16, z = centre(x), t = 0, said = 0;   // start in the thick of it
-const eye = new THREE.Vector3(x + 13, 4, z + 1.2), look = new THREE.Vector3(x - 1, 2.4, z);
-// The viewer keeps its camera close, between the buildings. Take it over, as the site's showcases do.
-const lookAt = camera.lookAt.bind(camera); camera.lookAt = () => { camera.position.copy(eye); lookAt(look); };
+let x = FROM + 14, z = 0, t = 0, said = 0;
 street.onFrame(dt => {
-  t += dt; x += SPEED * dt; if (x > TO) x = FROM;
-  z += (centre(x + 6) - z) * Math.min(1, dt), boat.position.set(x, street.height(x, z), z);
-  arm.rotation.x = -2.6 + Math.sin(t * 7) * .35;   // waving
-  for (let i = 0; i < BITS; i++) { bits[i * 3 + 1] -= dt * (.8 + (i % 7) * .1); bits[i * 3] += Math.sin(t * 2 + i) * dt * .3; if (bits[i * 3 + 1] < 0) bits[i * 3 + 1] = 9; }
-  confetti.geometry.attributes.position.needsUpdate = true; confetti.position.set(x, boat.position.y, z);
-  for (const fan of fans) { const near = Math.abs(fan.x - x) < 10; fan.f.position.y = fan.y + (near ? Math.abs(Math.sin(t * 6 + fan.jump)) * .28 : 0); fan.f.userData.arm.rotation.x = near ? -2.5 + Math.sin(t * 9 + fan.jump) * .4 : 0; }
+  t += dt; x += SPEED * dt; if (x > TO) x = FROM + 4;
+  const mid = (street.curb(x + 6, -1) + street.curb(x + 6, 1)) / 2 || 0; z += (mid - z) * Math.min(1, dt); boat.position.set(x, street.height(x, z), z);
+  wheels.forEach(w => { w.rotation.z -= SPEED * dt / .56; });
+  for (const r of rigs) { r.mixer.update(dt); arms(r, t); r.root.updateMatrixWorld(true); }
+  // The hero: both arms straight up, hands together, holding the cup over his head.
+  const b = heroRig.bones; for (const side of ['l', 'r']) { point(b[`upperarm_${side}`], b[`lowerarm_${side}`], new THREE.Vector3(side === 'l' ? .2 : -.2, 1, .05 + Math.sin(t * 3) * .05)); point(b[`lowerarm_${side}`], b[`hand_${side}`], new THREE.Vector3(side === 'l' ? -.3 : .3, 1, 0)); }
+  heroRig.root.updateMatrixWorld(true); hero.updateMatrixWorld(true);
+  cup.position.copy(va.setFromMatrixPosition(b.hand_l.matrixWorld).add(vb.setFromMatrixPosition(b.hand_r.matrixWorld)).multiplyScalar(.5)).applyMatrix4(hero.matrix).setY(cup.position.y + .03); cup.rotation.set(0, Math.sin(t) * .3, 0); cup.scale.setScalar(1.5);
+  for (const f of [...fans, ...boat.children.filter(o => o.userData.r)]) f.position.y = f.userData.y + f.userData.r.hop * (Math.abs(f.position.x - x) < 16 || f.parent === boat ? 1 : 0);
+  bits.forEach((q, i) => {
+    q.p.y -= q.fall * dt; q.p.x += Math.sin(t * 2 + i) * dt * .4 - SPEED * dt * .3; if (q.p.y < 0) { q.p.y = 11; q.p.x = (Math.random() - .5) * 30; }
+    one.position.set(x + q.p.x, boat.position.y + q.p.y, z + q.p.z); one.rotation.set(q.spin.x * t, q.spin.y * t, i < PAPER ? q.spin.z * t : Math.sin(t * 3 + i) * .4); one.updateMatrix();
+    (i < PAPER ? paper : ribbon).setMatrixAt(i < PAPER ? i : i - PAPER, one.matrix);
+  }); paper.instanceMatrix.needsUpdate = ribbon.instanceMatrix.needsUpdate = true;
   // A new cheer from someone near the boat, now and then.
-  const free = bubbles.find(q => q.until < t), close = fans.filter(q => Math.abs(q.x - x - 3) < 9 && !bubbles.some(o => o.fan === q && o.until > t));
-  if (free && close.length && t > said + .7) { said = t; free.fan = close[Math.random() * close.length | 0]; free.until = t + 2.4; free.b.textContent = CHEERS[Math.random() * CHEERS.length | 0]; }
+  const free = bubbles.find(q => q.until < t), close = fans.filter(q => q.position.x > x - 2 && q.position.x < x + 9 && !bubbles.some(o => o.fan === q && o.until > t));
+  if (free && close.length && t > said + .8) { said = t; free.fan = pick(close); free.until = t + 2.4; free.b.textContent = pick(CHEERS.filter(c => !bubbles.some(o => o.until > t && o.b.textContent === c))); }
   for (const q of bubbles) {
-    if (!q.fan) continue; spot.copy(q.fan.f.position).setY(q.fan.f.position.y + 2.15).project(camera);
+    if (!q.fan) continue; spot.copy(q.fan.position).setY(q.fan.position.y + 2.1).project(camera);
     q.b.style.opacity = q.until > t && spot.z < 1 ? 1 : 0; q.b.style.transform = `translate(-50%, -100%) translate(${Math.min(innerWidth - 130, Math.max(130, (spot.x + 1) / 2 * innerWidth))}px, ${(1 - spot.y) / 2 * innerHeight}px)`;
   }
-  // The camera rides ahead of the boat, looking back at it.
-  eye.lerp(new THREE.Vector3(x + 13, boat.position.y + 4, z + 1.2), Math.min(1, dt * 2)); look.lerp(new THREE.Vector3(x - 1, boat.position.y + 2.4, z), Math.min(1, dt * 3));
-  camera.lookAt();
-  say.textContent = `${HERO} is on parade. ${fans.filter(f => f.x < x).length} fans have lost their minds.`;
+  // The camera rides ahead of the boat, low, looking back at it, and slowly pushes in.
+  const near = 13 + 6 * (.5 + .5 * Math.cos(t * .15));
+  eye.lerp(new THREE.Vector3(x + near, boat.position.y + 2.8, z + 1.6), Math.min(1, dt * 2)); aim.lerp(new THREE.Vector3(x - 1, boat.position.y + 2.9, z), Math.min(1, dt * 3));
+  street.follow(x, boat.position.y, z);   // keeps the moving shadows under the boat
+  say.textContent = `${HERO} is on parade. ${fans.filter(f => f.position.x < x).length} fans have lost their minds.`;
 });
+say.textContent = `${HERO} is on parade.`;
