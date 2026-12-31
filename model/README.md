@@ -1,6 +1,6 @@
 # 3D street model
 
-`src/` is the browser library behind the [examples](https://openstreet3d.org/examples/). `npm ci && npm run build` writes `lib/model.js`. The street itself is in `data/models/elm-street/`.
+`src/` is the browser library behind the [examples](https://openstreet3d.org/#examples). `npm ci && npm run build` writes `lib/model.js`. The street itself is in `data/models/elm-street/`.
 
 How to use it: [docs.openstreet3d.org/model](https://docs.openstreet3d.org/model)
 
