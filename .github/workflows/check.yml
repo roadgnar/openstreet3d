@@ -18,5 +18,6 @@ jobs:
       - run: node kit/layers.mjs --check
       - run: node --test kit/get-blocks.test.mjs
       - run: node --test kit/openstreet3d.test.mjs
+      - run: node --test kit/scan.test.mjs
       - run: pip install -q './sdk[photos,dev]'
       - run: cd sdk && python3 -m pytest -q
