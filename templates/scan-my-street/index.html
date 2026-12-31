@@ -9,16 +9,25 @@
 <body class="dark">
 <canvas tabindex="0" aria-label="Your street, scanned in 3D"></canvas>
 <header class="top"><a class="logo" href="https://openstreet3d.org"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="4.5" stroke-linecap="square"><path d="M16 18.5V5.5" stroke="#1f6bff"/><path d="M16 18.5 5.2 25" stroke="#0aa37f"/><path d="M16 18.5 26.8 25" stroke="#f0392b"/></g></svg>OpenStreet3D</a><span class="name">Scan my street</span></header>
-<div class="caption" hidden><b></b><span></span></div>
 <div class="title"><small>Scanning</small><h1></h1><p></p></div>
 <div class="hud">
   <h2>Watch a real street get laser-scanned, then step inside it.</h2>
-  <ol class="steps"><li class="on">How it's captured</li><li>Watch the scan</li><li>Step inside</li></ol>
+  <ol class="steps"><li class="on"><button type="button" class="how">How it's captured</button></li><li>Watch the scan</li><li>Step inside</li></ol>
   <div class="spots" aria-label="Spots with real street photos"></div>
   <output>Loading the places with street photos</output>
-  <div class="go"><button class="skip" type="button" hidden>Skip ▸</button><button class="replay" type="button">Replay the scan</button><button class="how" type="button">How it's captured</button><button class="link" type="button">Copy link</button></div>
+  <div class="go"><button class="replay" type="button">Replay the scan</button><button class="link" type="button">Copy link</button></div>
 </div>
 <div class="credit">LiDAR: US Geological Survey 3DEP. Photos: <a href="https://openstreet3d.org">OpenStreet3D</a>, built by Cyvl and contributors. CC BY-NC 4.0</div>
+<section class="film" hidden aria-label="How a street becomes 3D: a short film">
+  <canvas aria-hidden="true"></canvas>
+  <div class="film-load"><small>How a street becomes 3D</small><i></i></div>
+  <div class="film-cap" aria-live="polite"><small></small><h2></h2><p></p></div>
+  <div class="film-end"><small>Elm Street, Somerville, Massachusetts</small><h1>Every street, in&nbsp;3D.</h1><p>Laser points and 360° photos, made into streets you can open in your browser.</p>
+    <div><button class="film-pick" type="button">Pick a spot</button><button class="film-again" type="button">Watch again</button></div></div>
+  <button class="film-skip" type="button">Skip<kbd>Esc</kbd></button>
+  <div class="film-line"><i></i></div>
+  <div class="film-credit">Street LiDAR and the 3D model of Elm Street: <a href="https://openstreet3d.org">OpenStreet3D</a>. CC BY-NC 4.0</div>
+</section>
 <script>const oops = m => { document.querySelector('output').textContent = m; }; addEventListener('error', e => oops(e.message)); addEventListener('unhandledrejection', e => oops(e.reason?.message ?? String(e.reason)));</script>
 <script type="module" src="main.js"></script>
 </body>
