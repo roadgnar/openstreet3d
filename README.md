@@ -1,4 +1,9 @@
-# OpenStreet3D
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/dark.svg">
+    <img alt="OpenStreet3D" src="docs/logo/light.svg" width="320">
+  </picture>
+</h1>
 
 [![A real street in Somerville as a 3D model](https://openstreet3d.org/assets/share.jpg)](https://openstreet3d.org)
 

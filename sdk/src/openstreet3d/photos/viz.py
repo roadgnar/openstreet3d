@@ -29,6 +29,8 @@ def show_frame(
     except ImportError as err:
         raise ImportError("Install the viz extra: pip install 'openstreet3d[viz]'") from err
 
+    from openstreet3d.photos.colors import colormap, intensity_scale
+
     _, ax = plt.subplots(figsize=(14, 8))
     ax.imshow(frame.image())
     ax.set_title(frame.id)
@@ -48,20 +50,19 @@ def show_frame(
             )
         pixels = overlay.pixels[visible]
         if overlay.intensity is not None:
-            # Intensity ramp (percentile-normalized): structure pops far
-            # better than raw RGB — markings, signs, and retroreflectors
-            # read clearly against pavement.
-            values = overlay.intensity[visible].astype(float)
-            lo, hi = np.percentile(values, [2, 98])
+            # Intensity shows structure far better than raw RGB: the road is
+            # blue, and markings and signs are red.
             scatter = ax.scatter(
                 pixels[:, 0],
                 pixels[:, 1],
-                c=np.clip((values - lo) / max(hi - lo, 1e-9), 0, 1),
-                cmap="turbo",
+                c=intensity_scale(overlay.intensity)[visible],
+                cmap=colormap(),
+                vmin=0,
+                vmax=1,
                 s=1.5,
                 alpha=0.85,
             )
-            plt.colorbar(scatter, ax=ax, label="intensity (normalized)", shrink=0.7)
+            plt.colorbar(scatter, ax=ax, label="intensity, low to high", shrink=0.7)
         elif overlay.colors is not None:
             colors = overlay.colors[visible] / 255.0
             ax.scatter(pixels[:, 0], pixels[:, 1], c=colors, s=1.5, alpha=0.8)
@@ -70,7 +71,7 @@ def show_frame(
                 pixels[:, 0],
                 pixels[:, 1],
                 c=overlay.depth[visible],
-                cmap="turbo",
+                cmap=colormap().reversed(),  # red is close, blue is far
                 s=1.5,
                 alpha=0.8,
             )
