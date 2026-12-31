@@ -17,7 +17,9 @@ Opens a street and draws it. Returns a promise.
 | --- | --- | --- |
 | `at` | `davis-square` | Block name or `"lat,lon"`. Also read from `#at=` or `?at=` in the page address, or `data-at` on the canvas. The address can only name a block or `lat,lon`: anything else in it is skipped, and a full link works only when your code passes it as `at`. `#at=` is not sent to the page's server. The address is read once, when the street opens: to follow a new `#at=`, reload on `hashchange`. For a `"lat,lon"`, the points and colors still come from USGS, on Amazon S3 and imagery.nationalmap.gov, which see the spot |
 | `radius` | `80` | Metres to load around coordinates |
-| `max` | 1.5 million | Most points to draw. 600,000 on phones |
+| `lidar` | `aerial` | For a `"lat,lon"`: `scan` streams street LiDAR from our own scans where a tile there is ready (storefronts, curbs and signs seen from the street), and shows aerial LiDAR elsewhere, with a note in the console. Only the parts of each tile inside `radius` are downloaded, finer near the spot. Tiles with no color are shaded by laser intensity, and `block.info.source` says so |
+| `potree` | | A Potree 2.0 folder of your own to read instead (`metadata.json`, `hierarchy.bin` and `octree.bin`, BROTLI encoding, in UTM). Implies `lidar: 'scan'` |
+| `max` | 1.5 million | Most points to draw. 2.5 million with `lidar: 'scan'`, and 600,000 on phones |
 | `spin` | `false` | Turn slowly |
 | `distance` `pitch` `yaw` | | Where the camera starts |
 | `ceiling` | none | Hide anything above this height, in metres. Handy for seeing under trees |
@@ -57,7 +59,8 @@ What you get back:
 
 ## Other functions
 
-- `loadBlock(at, { radius, max })` gets the points without drawing them.
+- `loadBlock(at, { radius, max, lidar })` gets the points without drawing them.
+- `loadScanLidar(at, radius)` is `loadBlock(at, { radius, lidar: 'scan' })`.
 - `findPath(grid, from, to, { clearance, climb })` plans a route.
 - `openMap(canvas, { center: [lon, lat], distance })` gives you an empty sky and ground for data that covers a whole city.
 
