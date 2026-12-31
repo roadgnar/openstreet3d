@@ -64,7 +64,46 @@ body.dark { background: #02050b; color: #fff; }
 [data-step="4"] .spots { animation: pick 1.6s ease-in-out infinite; border-radius: 12px; }
 @keyframes pick { 50% { box-shadow: 0 0 0 3px rgba(0, 194, 255, .35); } }
 
-.caption { position: fixed; z-index: 900; left: 50%; bottom: 40px; transform: translateX(-50%); width: min(620px, calc(100% - 520px)); padding: 16px 20px; border-radius: 16px; background: rgba(6, 14, 26, .7); color: #e8f3ff; box-shadow: inset 0 0 0 1px rgba(140, 200, 255, .22); backdrop-filter: blur(8px); }
-.caption[hidden] { display: none; } .caption b { display: block; margin-bottom: 4px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #7fe3ff; } .caption span { font-size: 18px; line-height: 1.4; font-weight: 520; }
-.go .skip { background: linear-gradient(135deg, #1f6bff, #00c2ff); color: #fff; } .go [hidden] { display: none; }
-@media (max-width: 1100px) { .caption { left: 16px; right: 16px; width: auto; transform: none; top: 220px; bottom: auto; } }
+.steps li .how { all: unset; cursor: pointer; } .steps li:first-child { cursor: pointer; } .steps li:first-child:hover { color: #fff; }
+.steps li .how:focus-visible { outline: 2px solid #7fe3ff; outline-offset: 3px; border-radius: 4px; }
+
+/* The film: full screen, letterboxed to 2:1 on wide screens, with captions set like a title sequence. */
+.film { position: fixed; inset: 0; z-index: 3000; background: #02040a; color: #fff; overflow: hidden; --bar: max(0px, calc((100vh - 100vw / 2) / 2)); }
+.film[hidden] { display: none; }
+.film canvas { cursor: default; }
+.film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; z-index: 2; height: var(--bar); background: #000; transform: scaleY(0); transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.film::before { top: 0; transform-origin: top; } .film::after { bottom: 0; transform-origin: bottom; }
+.film.playing::before, .film.playing::after { transform: scaleY(1); }
+.film-load { position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); text-align: center; transition: opacity .8s; }
+.film-load small, .film-cap small, .film-end small { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
+.film-load i { display: block; width: 180px; height: 1px; margin: 18px auto 0; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .3s; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .15); }
+.film.playing .film-load { opacity: 0; pointer-events: none; }
+.film-cap { position: absolute; z-index: 3; left: max(6vw, 32px); bottom: calc(var(--bar) + max(5.5vh, 40px)); max-width: min(560px, 80vw); text-shadow: 0 1px 18px rgba(0, 0, 0, .55), 0 0 2px rgba(0, 0, 0, .35);
+  opacity: 0; transform: translateY(12px); filter: blur(5px); transition: opacity .7s, transform .9s cubic-bezier(.2, .7, .2, 1), filter .7s; pointer-events: none; }
+.film-cap.on { opacity: 1; transform: none; filter: none; }
+.film-cap small::before { content: ""; display: inline-block; width: 28px; height: 1px; margin-right: 14px; vertical-align: 4px; background: currentColor; }
+.film-cap h2 { margin: 14px 0 10px; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.04; letter-spacing: -.03em; font-weight: 640; }
+.film-cap p { margin: 0; max-width: 36ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: rgba(255, 255, 255, .8); }
+.film-end { position: absolute; z-index: 3; left: max(6vw, 32px); bottom: calc(var(--bar) + max(7vh, 44px)); max-width: min(640px, 86vw); text-shadow: 0 2px 30px rgba(40, 18, 0, .45);
+  opacity: 0; transform: translateY(16px); transition: opacity 1.4s, transform 1.6s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+.film-end.on { opacity: 1; transform: none; pointer-events: auto; }
+.film-end h1 { margin: 14px 0 12px; font-size: clamp(44px, 6vw, 92px); line-height: .98; letter-spacing: -.04em; font-weight: 700; }
+.film-end p { margin: 0 0 28px; max-width: 34ch; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; color: rgba(255, 255, 255, .86); }
+.film-end div { display: flex; align-items: center; gap: 26px; }
+.film-pick { height: 50px; padding: 0 26px; border: 0; border-radius: 3px; background: #fff; color: #0a0a0a; font-size: 16px; font-weight: 650; letter-spacing: -.01em; cursor: pointer; transition: background .2s, transform .2s; }
+.film-pick::after { content: "→"; margin-left: 12px; display: inline-block; transition: transform .25s; } .film-pick:hover::after { transform: translateX(4px); }
+.film-again { padding: 6px 0; border: 0; background: none; color: rgba(255, 255, 255, .82); font-size: 15px; font-weight: 560; cursor: pointer; border-bottom: 1px solid rgba(255, 255, 255, .35); }
+.film-again:hover { color: #fff; border-bottom-color: #fff; }
+.film-skip { position: absolute; z-index: 4; right: max(4vw, 20px); top: calc(var(--bar) + 22px); display: flex; align-items: center; gap: 10px; padding: 6px 2px; border: 0; background: none;
+  color: rgba(255, 255, 255, .7); font-size: 14px; font-weight: 600; letter-spacing: .04em; cursor: pointer; text-shadow: 0 1px 10px rgba(0, 0, 0, .5); }
+.film-skip:hover { color: #fff; }
+.film-skip kbd { min-width: 0; padding: 0 6px; border-radius: 4px; background: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); color: inherit; font-size: 11px; line-height: 19px; }
+.film-line { position: absolute; z-index: 3; left: 0; right: 0; bottom: var(--bar); height: 1px; background: rgba(255, 255, 255, .1); }
+.film-line i { display: block; height: 100%; background: rgba(255, 255, 255, .6); transform: scaleX(0); transform-origin: left; }
+body.filming .top, body.filming .hud, body.filming .title { visibility: hidden; }
+.film-credit { position: absolute; z-index: 4; right: max(4vw, 20px); bottom: calc(var(--bar) + 12px); font-size: 11.5px; color: rgba(255, 255, 255, .5); text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.film-credit a { color: inherit; }
+body.filming .credit { visibility: hidden; }
+@media (max-aspect-ratio: 16/10) { .film { --bar: 0px; } }
+@media (max-width: 640px) { .film-cap { left: 20px; right: 20px; bottom: 34px; } .film-end { left: 20px; right: 20px; bottom: 40px; } .film-end div { flex-wrap: wrap; gap: 16px; } .film-skip { top: 16px; right: 14px; } }
+@media (prefers-reduced-motion: reduce) { .film-cap, .film-end, .film::before, .film::after { transition: none; filter: none; } }
