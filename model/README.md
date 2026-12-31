@@ -4,6 +4,12 @@
 
 How to use it: [docs.openstreet3d.org/model](https://docs.openstreet3d.org/model)
 
+## Other streets
+
+`openModel(canvas, { name: 'my-street' })` opens a street in `v1/models/`, and `openModel(canvas, { url: 'https://example.org/my-street/model/' })` opens one from anywhere. Both work for any street whose folder has the standard files: the ones in `FILES` at the top of `src/index.js`, a `block.json` with the street's own numbers, and the sky picture it names. Phones read `near_s.webp` in place of `near.webp`. The street may slope: `height(x, z)` includes the slope and `grade(x, z)` gives the slope alone. `records` is empty when nobody has rated the street.
+
+Elm Street is older and has its own file names. All of that is in `src/elm-street.js`.
+
 ## Credits
 
 - [three.js](https://threejs.org), MIT License, Copyright 2010-2026 Three.js Authors
