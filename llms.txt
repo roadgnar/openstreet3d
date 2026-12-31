@@ -11,7 +11,7 @@ Ask the person what they want to build and who it is for, where, what they need 
 Elm Street in Davis Square is a full 3D model with storefronts, trees, signs, curbs and road damage. Use it unless the person names another street. Library: https://openstreet3d.org/lib/model.js, guide: https://docs.openstreet3d.org/model
 
 - [survey](https://openstreet3d.org/examples/survey/index.js): cut a section, read widths, save a DXF
-- [design](https://openstreet3d.org/examples/design/index.js): lay out bike lanes, parking and sidewalk, and check the fit
+- [design](https://openstreet3d.org/examples/design/index.js): lay out bike lanes, parking and sidewalk, and check the fit. Elm Street only: on another street, use bike-lanes below
 - [delivery](https://openstreet3d.org/examples/delivery/index.js): plan and drive a robot route
 - [road-repairs](https://openstreet3d.org/examples/road-repairs/index.js): size cracks and damage, save a work order
 
@@ -29,7 +29,8 @@ Serve the folder over http. Browser modules do not load from a file:// address.
 ## LiDAR starter code
 
 - [robot](https://openstreet3d.org/examples/robot/index.js): plan a route around obstacles
-- [flood](https://openstreet3d.org/examples/flood/index.js): pour rain on the ground and see where it collects
+- [bike-lanes](https://openstreet3d.org/examples/bike-lanes/index.js): lay out bike lanes, parking and travel lanes, with the street's width and direction estimated from the data
+- [flood](https://openstreet3d.org/examples/flood/index.js): pour rain on the ground, or raise a river to a level, and see where the water goes
 - [antenna](https://openstreet3d.org/examples/antenna/index.js): line of sight from a pole
 - [drive](https://openstreet3d.org/examples/drive/index.js): a small driving game
 - [section](https://openstreet3d.org/examples/section/index.js): slice a street and save a DXF
