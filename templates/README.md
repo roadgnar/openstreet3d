@@ -15,7 +15,7 @@ Or copy it from GitHub: `npx degit roadgnar/openstreet3d/templates/drone my-app`
 | Template | Data | What it does |
 | --- | --- | --- |
 | [scan-my-street](scan-my-street) | Fused: photos + LiDAR | Watch a spot get laser-scanned, then step inside its real 360 photo |
-| [drone](drone) | Point cloud | Fly a detailed quadcopter over a real street in true color, or any US address |
+| [drone](drone) | Point cloud | Fly a detailed quadcopter over a real street, anywhere in the US with an `?at=` link |
 | [goat](goat) | Mesh | A duck boat parade down Elm Street with hundreds of animated fans. A parody |
 
 [templates.json](templates.json) lists them for agents. Each `main.js` starts with a `CHANGE THIS` block: start there.
