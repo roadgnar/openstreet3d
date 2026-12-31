@@ -14,10 +14,7 @@
     "dark": "/logo/dark.svg",
     "href": "https://openstreet3d.org"
   },
-  "favicon": {
-    "light": "/favicon/light.svg",
-    "dark": "/favicon/dark.svg"
-  },
+  "favicon": "/favicon.svg",
   "seo": {
     "metatags": {
       "canonical": "https://docs.openstreet3d.org"
