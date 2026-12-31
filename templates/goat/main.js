@@ -14,7 +14,8 @@ const ASSETS = await fetch('assets/people.glb', { method: 'HEAD' }).then(r => r.
 const say = document.querySelector('output');
 const street = await openModel(document.querySelector('canvas'), { eye: [FROM + 30, 3, 3], look: [FROM + 15, 2.6, 0], fov: 42, progress: p => { say.textContent = `Loading Elm Street, ${Math.round(p * 100)}%`; } });
 say.textContent = 'Loading the crowd';
-const { scene, camera } = street, gltf = await new GLTFLoader().loadAsync(ASSETS + 'people.glb'), pick = a => a[Math.random() * a.length | 0];
+const { scene, camera } = street, gltf = await new GLTFLoader().loadAsync(ASSETS + 'people.glb'), rand = seeded(156), pick = a => a[rand() * a.length | 0];
+function seeded(n) { return () => (n = (n * 16807) % 2147483647) / 2147483647; }   // the same crowd every time: change the number for another
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .5, ...o }), mover = o => { o.traverse(q => q.layers.enable(3)); return o; };   // layer 3: casts a moving shadow
 
 // ---- The duck boat: an amphibious WWII-style truck. A boat hull on six wheels, a canopy on posts, rails. x is forward, y up, z across.
@@ -61,29 +62,38 @@ const names = new Set(); part('man').traverse(o => names.add(o.name));   // the 
 const plain = n => names.has(n) ? n : names.has(n.replace(/_\d+$/, '')) ? n.replace(/_\d+$/, '') : n;
 gltf.scenes.forEach(s => s.traverse(o => { o.name = plain(o.name); })); gltf.animations.forEach(a => a.tracks.forEach(k => { const [node, ...rest] = k.name.split('.'); k.name = [plain(node), ...rest].join('.'); }));
 const tex = (f, color = true) => { const t = new THREE.TextureLoader().load(ASSETS + f); t.flipY = false; if (color) t.colorSpace = THREE.SRGBColorSpace; return t; };
-const BODY = { man: { skin: [tex('man_light.jpg'), tex('man_dark.jpg')], normal: tex('man_normal.jpg', false), hair: ['hair_simpleparted', 'hair_buzzed', 'hair_beard'] },
-  woman: { skin: [tex('woman_light.jpg'), tex('woman_dark.jpg')], normal: tex('woman_normal.jpg', false), hair: ['hair_long', 'hair_buns', 'hair_simpleparted'] } };
-const TONES = [[0, 1, 1, 1], [0, .96, .86, .78], [1, 1, 1, 1], [1, .78, .64, .54], [1, .56, .43, .35]];   // which texture, then a tint: light to deep skin
-const SHIRTS = [0xd7263d, 0x1b4fd1, 0xf5f5f0, 0x101418, 0x2a9d58, 0xf2b705, 0x6c5ce7, 0x0d3b66, 0xff7b00, 0x8d99ae, 0xe84393, 0x264653], PANTS = [0x22304a, 0x2b2b2b, 0x56657a, 0x7a6a55, 0x1d1f22, 0x3c4f6b];
+const BODY = { man: { skin: tex('man_light.jpg'), normal: tex('man_normal.jpg', false), hair: ['hair_simpleparted', 'hair_buzzed', 'hair_beard'] },
+  woman: { skin: tex('woman_light.jpg'), normal: tex('woman_normal.jpg', false), hair: ['hair_long', 'hair_buns', 'hair_simpleparted'] } };
+// Skin tones, light to deep. The body texture keeps only its shading; the tone sets the color. Everyone gets one of these, evenly.
+const TONES = [0xf6d8c4, 0xeec1a0, 0xdba680, 0xc48a62, 0xa06a46, 0x7c4c2f, 0x5a3420, 0x3e2416];
+// Jerseys in a home crowd's colors, with big block numbers. Plain on purpose: no names, logos or stripes. JERSEY_SHARE of fans wear one.
+const JERSEYS = [[0x0c2340, 0xffffff], [0x0c2340, 0xc0c5cc], [0xc8102e, 0xffffff], [0xf4f4f2, 0x0c2340], [0xb8bec6, 0x0c2340]], JERSEY_SHARE = .8;   // [shirt, number]
+const SHIRTS = [0x1b4fd1, 0x101418, 0x2a9d58, 0xf2b705, 0x8d99ae, 0xff7b00, 0x264653], PANTS = [0x22304a, 0x2b2b2b, 0x56657a, 0x7a6a55, 0x1d1f22, 0x3c4f6b];
 const HAIR = [0x1a1410, 0x2e1f15, 0x4a3020, 0x8a6a3a, 0xc9a86b, 0x6d6d6d, 0x5a2a17];
 // Clothes are painted onto the body by height: shoes, trousers or shorts, a shirt with short or long sleeves. Change the colors above.
 const outfits = new Map();
-function dress(kind, tone, shirt, pants, sleeve, shorts) {
-  const key = [kind, tone, shirt, pants, sleeve, shorts].join(); if (outfits.has(key)) return outfits.get(key);
-  const [which, ...tint] = TONES[tone], m = new THREE.MeshStandardMaterial({ map: BODY[kind].skin[which], normalMap: BODY[kind].normal, color: new THREE.Color(...tint), roughness: .62 });
-  const u = { shirt: { value: new THREE.Color(shirt) }, pants: { value: new THREE.Color(pants) }, cut: { value: new THREE.Vector3(sleeve, shorts, kind === 'man' ? 1.81 : 1.7) } };
+function dress(kind, tone, shirt, pants, sleeve, shorts, number = 0, ink = 0xffffff) {
+  const key = [kind, tone, shirt, pants, sleeve, shorts, number, ink].join(); if (outfits.has(key)) return outfits.get(key);
+  const m = new THREE.MeshStandardMaterial({ map: BODY[kind].skin, normalMap: BODY[kind].normal, color: new THREE.Color(TONES[tone]).multiply(new THREE.Color(2.62, 5.43, 10.2)), roughness: .62 });   // divides out the texture's own tan
+  const u = { shirt: { value: new THREE.Color(shirt) }, pants: { value: new THREE.Color(pants) }, cut: { value: new THREE.Vector3(sleeve, shorts, kind === 'man' ? 1.81 : 1.7) }, num: { value: number }, ink: { value: new THREE.Color(ink) } };
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u); s.vertexShader = 'varying vec3 vBind;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind = position;');
-    s.fragmentShader = 'varying vec3 vBind;uniform vec3 shirt,pants,cut;float cloth;\n' + s.fragmentShader
+    s.fragmentShader = 'varying vec3 vBind;uniform vec3 shirt,pants,cut,ink;uniform float num;float cloth;\n' + DIGITS + s.fragmentShader
       .replace('#include <map_fragment>', `#include <map_fragment>
         float y = vBind.y / cut.z, ax = abs(vBind.x); vec3 wear = vec3(.06); cloth = 0.;
         if (y < .045) cloth = 1.; else if (y < .545 && y > cut.y) { cloth = 1.; wear = pants; } else if ((y >= .545 && y < .805 && ax < .19) || (y > .7 && y < .9 && ax >= .19 && ax < cut.x)) { cloth = 1.; wear = shirt; }
+        if (num > 0. && wear == shirt && ax < .14 && y > .62 && y < .76) { float n = floor(num), one = n < 10. ? 1. : 0., X = (vBind.x + (one > 0. ? .045 : .1)) / .09, Y = (y - .62) / .14;   // the number, front and back
+          if (one > 0. ? digit(int(n), vec2(X, Y)) > 0. : digit(int(n / 10.), vec2(X, Y)) + digit(int(mod(n, 10.)), vec2(X - 1.25, Y)) > 0.) wear = ink; }
         diffuseColor.rgb = mix(diffuseColor.rgb, wear, cloth);`)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(mix(normal, nonPerturbedNormal, cloth * .8));')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .88, cloth);');
   };
   m.customProgramCacheKey = () => 'dressed'; outfits.set(key, m); return m;
 }
+// Block numbers, drawn like a seven-segment display: each digit lights some of seven bars.
+const DIGITS = `float digit(int n, vec2 p) { if (p.x < 0. || p.x > 1. || p.y < 0. || p.y > 1.) return 0.; int m = int[10](63, 6, 91, 79, 102, 109, 125, 7, 127, 111)[n]; float t = .24, on = 0.;
+  if (p.y > 1. - t) on += float(m & 1); if (p.x > 1. - t && p.y > .5) on += float(m >> 1 & 1); if (p.x > 1. - t && p.y < .5) on += float(m >> 2 & 1); if (p.y < t) on += float(m >> 3 & 1);
+  if (p.x < t && p.y < .5) on += float(m >> 4 & 1); if (p.x < t && p.y > .5) on += float(m >> 5 & 1); if (abs(p.y - .5) < t / 2.) on += float(m >> 6 & 1); return on; }\n`;
 const hairMats = HAIR.map(c => mat(c, { roughness: .55, side: THREE.DoubleSide }));
 
 // A rig is one skeleton playing one move. Fans share rigs, and their meshes are bound to it in "detached" mode, so each fan stands where it likes.
@@ -125,14 +135,18 @@ function phone(r) {
   const n = g.attributes.position.count; g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(new Array(n * 4).fill(0).map((_, k) => k % 4 ? 0 : i), 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(new Array(n * 4).fill(0).map((_, k) => k % 4 ? 0 : 1), 4));
   return g;
 }
-const somebody = (kind = pick(['man', 'woman'])) => ({ kind, look: { body: dress(kind, Math.random() * TONES.length | 0, pick(SHIRTS), pick(PANTS), Math.random() < .55 ? .42 : .74, Math.random() < .2 ? .3 : 0), hair: Math.random() < .9 ? pick(BODY[kind].hair) : null, hairMat: pick(hairMats) } });
-for (const kind of ['man', 'woman']) for (const [move, n] of [['cheer', 3], ['wave', 2], ['phone', 2], ['dance', 1], ['yell', 1], ['nod', 1]]) for (let i = 0; i < n; i++) rig(kind, move, i / n + Math.random() * .2);
+let born = 0;
+function somebody(kind = pick(['man', 'woman'])) {
+  const tone = (born++ * 3 + (rand() * 2 | 0)) % TONES.length, fan = rand() < JERSEY_SHARE, [shirt, ink] = fan ? pick(JERSEYS) : [pick(SHIRTS)], number = fan ? 1 + (rand() * 98 | 0) : 0;   // tones go round evenly
+  return { kind, look: { body: dress(kind, tone, shirt, pick(PANTS), fan || rand() < .55 ? .42 : .74, rand() < .2 ? .3 : 0, number, ink), hair: rand() < .9 ? pick(BODY[kind].hair) : null, hairMat: pick(hairMats) } };
+}
+for (const kind of ['man', 'woman']) for (const [move, n] of [['cheer', 3], ['wave', 2], ['phone', 2], ['dance', 1], ['yell', 1], ['nod', 1]]) for (let i = 0; i < n; i++) rig(kind, move, i / n + rand() * .2);
 const rigFor = (kind, moves) => pick(rigs.filter(r => r.kind === kind && moves.includes(r.move)));
 
 const { boat, wheels } = duckBoat(); scene.add(mover(boat));
 // Riders on the deck along both rails, and the hero up front with arms up and a gold cup. The cup is generic: a bowl, two handles, a stem.
 for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1, w = somebody(); boat.add(mover(person(rigFor(w.kind, ['cheer', 'phone', 'wave']), w.look, -4 + (i >> 1) * 1.05, 1.75, s * .72, s > 0 ? .3 : Math.PI - .3))); }
-const heroRig = rig('man', 'cheer', .5), hero = person(heroRig, { body: dress('man', 2, 0xf4f4f2, 0x3a3f47, .42, 0), hair: 'hair_simpleparted', hairMat: hairMats[1], eyes: mat(0xffffff, { map: tex('eye.jpg'), roughness: .3 }) }, 1.65, 1.75, 0, Math.PI / 2);
+const heroRig = rig('man', 'cheer', .5), hero = person(heroRig, { body: dress('man', 2, 0x0c2340, 0x3a3f47, .42, 0, 1, 0xffffff), hair: 'hair_buzzed', hairMat: hairMats[2], eyes: mat(0xffffff, { map: tex('eye.jpg'), roughness: .3 }) }, 1.65, 1.75, 0, Math.PI / 2);
 heroRig.move = 'hero'; boat.add(mover(hero));
 const gold = mat(0xe0b23a, { metalness: 1, roughness: .22 }), cup = new THREE.Group();
 cup.add(new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.09, 0], [.09, .02], [.03, .05], [.025, .16], [.05, .19], [.13, .27], [.15, .4], [.14, .41], [0, .3]].map(p => new THREE.Vector2(...p)), 40), gold));
@@ -142,8 +156,8 @@ boat.add(mover(cup));
 // The crowd, three or four deep behind the curb on both sides, facing the street.
 const fans = [];
 for (let i = 0; i < FANS; i++) {
-  const x = FROM + 4 + (TO - FROM - 2) * Math.random(), s = i % 2 ? 1 : -1, curb = street.curb(x, s) ?? s * 6, wall = street.wall(x, s), room = wall == null ? 3.5 : Math.min(3.5, Math.abs(wall - curb) - .5);
-  if (room < .5) continue; const z = curb + s * (.35 + Math.random() * room), w = somebody(), f = person(rigFor(w.kind, ['cheer', 'cheer', 'wave', 'phone', 'dance', 'yell', 'nod']), w.look, x, street.height(x, z), z, (s > 0 ? Math.PI : 0) + (Math.random() - .5) * .8);
+  const x = FROM + 4 + (TO - FROM - 2) * rand(), s = i % 2 ? 1 : -1, curb = street.curb(x, s) ?? s * 6, wall = street.wall(x, s), room = wall == null ? 3.5 : Math.min(3.5, Math.abs(wall - curb) - .5);
+  if (room < .5) continue; const z = curb + s * (.35 + rand() * room), w = somebody(), f = person(rigFor(w.kind, ['cheer', 'cheer', 'wave', 'phone', 'dance', 'yell', 'nod']), w.look, x, street.height(x, z), z, (s > 0 ? Math.PI : 0) + (rand() - .5) * .8);
   scene.add(mover(f)); fans.push(f);
 }
 
@@ -177,7 +191,7 @@ street.onFrame(dt => {
   }); paper.instanceMatrix.needsUpdate = ribbon.instanceMatrix.needsUpdate = true;
   // A new cheer from someone near the boat, now and then.
   const free = bubbles.find(q => q.until < t), close = fans.filter(q => q.position.x > x - 2 && q.position.x < x + 9 && !bubbles.some(o => o.fan === q && o.until > t));
-  if (free && close.length && t > said + .8) { said = t; free.fan = pick(close); free.until = t + 2.4; free.b.textContent = pick(CHEERS.filter(c => !bubbles.some(o => o.until > t && o.b.textContent === c))); }
+  if (free && close.length && t > said + .8) { said = t; free.fan = pick(close); free.until = t + 2.4; free.b.textContent = pick(CHEERS.filter(c => !bubbles.some(o => o.until > t - 1 && o.b.textContent === c))); }
   for (const q of bubbles) {
     if (!q.fan) continue; spot.copy(q.fan.position).setY(q.fan.position.y + 2.1).project(camera);
     q.b.style.opacity = q.until > t && spot.z < 1 ? 1 : 0; q.b.style.transform = `translate(-50%, -100%) translate(${Math.min(innerWidth - 130, Math.max(130, (spot.x + 1) / 2 * innerWidth))}px, ${(1 - spot.y) / 2 * innerHeight}px)`;

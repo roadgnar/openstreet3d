@@ -18,18 +18,18 @@ Open http://localhost:8000. No build step. `npx serve` works too, and so does `n
 
 The street is a full 3D model of Elm Street in Somerville, MA, built from Cyvl's scan. The duck boat (a boat hull on six wheels, with a canopy, rails and riders), the confetti and the streamers are drawn in `main.js`. The people are rigged, animated 3D figures: a few hundred fans three deep on both curbs, cheering, waving, dancing and holding up phones, plus a dozen riders on the boat and the hero at the bow holding up a gold cup.
 
-The people come from `assets/` next to this file (2.8 MB, loaded once). A copy made with the curl line above has no `assets/` folder, so it loads them from openstreet3d.org instead. To keep your own copy, also fetch `assets/{people.glb,man_light.jpg,man_dark.jpg,woman_light.jpg,woman_dark.jpg,man_normal.jpg,woman_normal.jpg,eye.jpg,LICENSE.txt}`.
+The people come from `assets/` next to this file (2.8 MB, loaded once). A copy made with the curl line above has no `assets/` folder, so it loads them from openstreet3d.org instead. To keep your own copy, also fetch `assets/{people.glb,man_light.jpg,woman_light.jpg,man_normal.jpg,woman_normal.jpg,eye.jpg,LICENSE.txt}`.
 
-How the crowd stays smooth: every move plays once on a shared skeleton, and many fans are bound to it. Clothes are painted onto the body by height in a shader, so shirt and trouser colours, sleeve length and skin tone vary without extra models.
+How the crowd stays smooth: every move plays once on a shared skeleton, and many fans are bound to it. Clothes are painted onto the body by height in a shader, so jerseys, block numbers, trouser colours, sleeve length and skin tone vary without extra models. Skin tones go evenly from light to deep, and the crowd is seeded, so it looks the same every time.
 
-**Change this first:** `HERO`, `CHEERS`, `SPEED` and `FANS` at the top of `main.js`. `SHIRTS`, `PANTS`, `HAIR` and `TONES` set how the crowd looks.
+**Change this first:** `HERO`, `CHEERS`, `SPEED` and `FANS` at the top of `main.js`. `TONES`, `JERSEYS`, `JERSEY_SHARE`, `SHIRTS`, `PANTS` and `HAIR` set how the crowd looks. The jerseys are plain navy, red, white and silver with block numbers: no team names, logos or stripes.
 
 ## Credits
 
 - **Elm Street 3D model:** OpenStreet3D, built by Cyvl and contributors. CC BY-NC 4.0.
 - **People and their moves:** [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) and [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) by Quaternius, CC0 1.0 (public domain). Trimmed for the web; see `assets/LICENSE.txt`.
 
-Every figure is a generic CC0 model. Nobody's real face or likeness is modelled, the hero wears a plain white shirt with no team name or number, and the cup is a plain gold cup.
+Every figure is a generic CC0 model. Nobody's real face or likeness is modelled, the hero wears a plain navy jersey with a block number and no team name, and the cup is a plain gold cup.
 
 **Parody.** Not affiliated with or endorsed by anyone named. Keep it that way: no team logos, wordmarks, uniforms or photos of real people.
 
