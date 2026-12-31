@@ -1,72 +1,43 @@
 {
- "about": "Starter templates: tiny apps on real street data. Each folder is index.html, main.js and a README. Try one live, then copy it with one command and run it.",
+ "about": "Starter templates: one polished app for each kind of data. Each folder is index.html, main.js, style.css and a README. Try one live, then copy it with one command and run it.",
  "open": "https://openstreet3d.org/templates/ID/",
- "get": "mkdir my-app && cd my-app && curl -fsSO 'https://openstreet3d.org/templates/ID/{index.html,main.js,README.md}'",
+ "get": "mkdir my-app && cd my-app && curl -fsSO 'https://openstreet3d.org/templates/ID/{index.html,main.js,style.css,README.md}'",
  "get_from_github": "npx degit roadgnar/openstreet3d/templates/ID my-app",
  "run": "python3 -m http.server 8000, then open http://localhost:8000",
  "types": {
-  "imagery": "Street photos from Cyvl's scans, through /v1/photos. Cambridge, MA first",
+  "fused": "Street photos and LiDAR together: 360 photos from /v1/photos placed in the 3D. Cambridge, MA so far",
   "pointcloud": "LiDAR for any US street, through lib/openstreet3d.js",
   "mesh": "Elm Street in Somerville, MA as a full 3D model, through lib/model.js",
-  "both": "Start from an imagery template and open the LiDAR at a photo's lat,lon with openStreet(canvas, { at: 'LAT,LON' })",
   "freestyle": "No template: start from /llms.txt"
+ },
+ "aliases": {
+  "imagery": "fused",
+  "photos": "fused",
+  "both": "fused",
+  "lidar": "pointcloud",
+  "3d": "mesh"
  },
  "templates": [
   {
-   "id": "street-photos",
-   "name": "Street photos",
-   "type": "imagery",
-   "say": "Click the map, see the real street there, walk it with the arrow keys.",
-   "change": "main.js: START, CAMERA and caption()"
-  },
-  {
-   "id": "sign-pins",
-   "name": "Sign pins",
-   "type": "imagery",
-   "say": "Pin every sign (or pothole you are mad about) in real street photos, download a CSV.",
-   "change": "main.js: START, FIRST_LABEL and the CSV columns"
-  },
-  {
-   "id": "dashcam",
-   "name": "Dashcam",
-   "type": "imagery",
-   "say": "Play a real drive back like a dashcam, with a passenger who will not stop talking.",
-   "change": "main.js: START, FPS and CHATTER"
-  },
-  {
-   "id": "drive",
-   "name": "Drive",
-   "type": "pointcloud",
-   "say": "A box car on a real street measured with LiDAR. Everything you hit was really there.",
-   "change": "main.js: AT, TOP_SPEED and EXCUSES"
+   "id": "street-walker",
+   "name": "Street walker",
+   "type": "fused",
+   "say": "Walk a real street in 3D, click a blue dot to step into its 360 photo, arrow keys to walk on. Click a sign in the photo to pin it onto the LiDAR and download a CSV.",
+   "change": "main.js: START, PHOTOS and CAMERA_HEIGHT"
   },
   {
    "id": "drone",
    "name": "Drone",
    "type": "pointcloud",
-   "say": "Fly over any US address. The LiDAR is colored by height.",
-   "change": "main.js: ADDRESS, SPEED and START_HEIGHT"
-  },
-  {
-   "id": "measure",
-   "name": "Measure",
-   "type": "pointcloud",
-   "say": "Click two points for a real distance, in feet, metres and golden retrievers.",
-   "change": "main.js: AT and UNITS"
+   "say": "Fly a drone over a real street in true color, or type any US address and fly there.",
+   "change": "main.js: START, SPEED, CLIMB and START_HEIGHT"
   },
   {
    "id": "goat",
-   "name": "GOAT simulator",
+   "name": "GOAT parade",
    "type": "mesh",
-   "say": "A duck boat parade down Elm Street in full 3D, and the crowd loses it. A parody.",
-   "change": "main.js: HERO, CHEERS and SPEED"
-  },
-  {
-   "id": "robot",
-   "name": "Robot",
-   "type": "mesh",
-   "say": "A delivery robot that finds its own way along the Elm Street sidewalk.",
-   "change": "main.js: START, SPEED and CARGO"
+   "say": "A duck boat parade rolls down Elm Street, a real street in full 3D, and the crowd loses it. A parody.",
+   "change": "main.js: HERO, CHEERS, SPEED and FANS"
   }
  ]
 }
