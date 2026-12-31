@@ -14,7 +14,7 @@ Or copy it from GitHub: `npx degit roadgnar/openstreet3d/templates/drone my-app`
 
 | Template | Data | What it does |
 | --- | --- | --- |
-| [scan-my-street](scan-my-street) | Fused: photos + LiDAR | Pick a street and watch it get scanned, then dive into its real 360 photo. Records a 9:16 video to post |
+| [scan-my-street](scan-my-street) | Fused: photos + LiDAR | See how a street is captured, watch it get scanned, then step inside its real 360 photo |
 | [drone](drone) | Point cloud | Fly a detailed quadcopter over a real street in true color, or any US address. C for the gimbal camera |
 | [goat](goat) | Mesh | A duck boat parade down Elm Street with hundreds of animated fans. A parody |
 

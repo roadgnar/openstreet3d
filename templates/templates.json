@@ -22,8 +22,8 @@
    "id": "scan-my-street",
    "name": "Scan my street",
    "type": "fused",
-   "say": "Pick a spot with real street photos and watch it get laser-scanned: the points fall into place, the camera dives to the street and the 360 photo dissolves in. Record it as a 9:16 video to post.",
-   "change": "main.js: SPOTS, LIDAR, RADIUS, REVEAL and TRUE_COLOR"
+   "say": "See how a street gets captured (a mapping car, its spinning laser and 360 cameras), watch the block get laser-scanned, then step inside its real 360 photo. Only places with street photos.",
+   "change": "main.js: SPOTS, LIDAR, RADIUS, REVEAL, TOUR and TRUE_COLOR"
   },
   {
    "id": "drone",

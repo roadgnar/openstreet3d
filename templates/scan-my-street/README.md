@@ -1,8 +1,8 @@
 # Scan my street
 
-Pick a street and watch it get scanned. The LiDAR falls into place under a sweeping scan line, glowing by height. The camera dives to the street and the real 360 photo dissolves in, bringing the real color. Record it as a 9:16 video and post it.
+See how a street gets captured, watch it get laser-scanned, then step inside its real 360 photo.
 
-**Data:** Fused: Cyvl's 360 street photos from `/v1/photos` and federal aerial LiDAR, through lib/openstreet3d.js. **Change this first:** main.js: SPOTS, LIDAR, RADIUS, REVEAL and TRUE_COLOR.
+**Data:** Fused: 360 street photos from `/v1/photos` and federal aerial LiDAR, through lib/openstreet3d.js. **Change this first:** main.js: SPOTS, LIDAR, RADIUS, REVEAL, TOUR and TRUE_COLOR.
 
 ## Try it, then make it yours
 
@@ -18,12 +18,17 @@ Open http://localhost:8000. No build step. `npx serve` works too, and so does `n
 
 ## What it does
 
-1. **Pick a spot.** Only places with real street photos are offered. The list comes from the live scans at `https://openstreet3d.org/v1/scans.json`, grouped by city: Cambridge today (Harvard, Kendall, Central, Inman and Porter Squares, and MIT on Mass Ave). A new city shows up on its own when its scan goes live, with one spot at its middle until you add named ones to `SPOTS`.
-2. **Watch the reveal** (about 8 seconds). It starts high over a dark scene, a scan line sweeps across and the points drop into place, glowing in a color for their height. The camera dives to the street and the nearest 360 photo dissolves in, then slowly pans. Captions say what's happening: "Laser scan: 565,608 points", "Diving to street level", "Real street photo, Oct 2026". A strip of three steps (pick a spot, watch the scan, share the video) lights up as it goes.
-3. **Record it.** "Record 9:16 video" replays the reveal and saves it as a vertical video (MP4 where the browser can, WebM otherwise) with the place name and "openstreet3d.org" on it. On a phone it opens the share sheet.
-4. **Share the link.** "Copy link" copies the page address with `?at=lat,lon`, so the link opens on the same spot. A link to anywhere else opens the nearest spot in the list and says so. Nothing is uploaded.
+1. **How it's captured** (about 20 seconds, Skip any time). On the real street, a mapping car drives past with a sensor pod on its roof. Its laser spins and the points build up behind it; its cameras take 360 photos along the way, each one flashing where it was taken; then the photos and points line up. One short caption per beat says what LiDAR and 360 photos are, in plain words. It runs once, on the first spot; "How it's captured" plays it again.
+2. **Watch the scan.** The whole block gets scanned in: a scan line sweeps across and the points drop into place, glowing by height. Captions follow along: "Laser scan: 565,608 points", "Diving to street level", "Real street photo, Oct 2026".
+3. **Step inside.** The camera dives to the street and the nearest 360 photo dissolves in, then slowly pans.
 
-`LIDAR` picks where the points come from. Today that is federal aerial LiDAR (USGS 3DEP), which has roofs and trees but not storefronts. When Cyvl's street LiDAR streams to pages, point `LIDAR` at it and nothing else changes. The points are colored by height, not by their measured color, so LiDAR without color looks just as good. Set `TRUE_COLOR = true` to let them settle into their measured color where the LiDAR has one.
+Then pick another spot. Only places with real street photos are offered. The list comes from the live scans at `https://openstreet3d.org/v1/scans.json`, grouped by city: Cambridge today (Harvard, Kendall, Central, Inman and Porter Squares, and MIT on Mass Ave). A new city shows up on its own when its scan goes live, with one spot at its middle until you add named ones to `SPOTS`.
+
+"Copy link" copies the page address with `?at=lat,lon`, so the link opens the same spot. A link to anywhere else opens the nearest listed spot and says so. Nothing is uploaded.
+
+`LIDAR` picks where the points come from. Today that is federal aerial LiDAR (USGS 3DEP), which has roofs and trees but not storefronts. When street-level scan LiDAR streams to pages, point `LIDAR` at it and nothing else changes. The points are colored by height, not by their measured color, so LiDAR without color looks just as good. Set `TRUE_COLOR = true` to let them settle into their measured color where the LiDAR has one.
+
+The car and its sensor pod in the walkthrough are drawn in `main.js` from simple shapes: a generic design, not any real product.
 
 ## Credits
 
