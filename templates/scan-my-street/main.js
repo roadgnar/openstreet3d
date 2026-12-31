@@ -34,7 +34,7 @@ const SPOTS = [
   ['Street scans in more cities', 'Oklahoma City, Oklahoma', 35.47197, -97.5189],
   ['Street scans in more cities', 'Memphis, Tennessee', 35.13955, -90.05367],
   ['Street scans in more cities', 'Fort Worth, Texas', 32.74368, -97.25369],
-  ['Street scans in more cities', 'Seattle, Washington', 47.68471, -122.67019],
+  ['Street scans in more cities', 'Silverdale, Washington', 47.68471, -122.67019],
   ['Street photos, with aerial LiDAR', 'Oakland, California', 37.80598, -122.26801],
   ['Street photos, with aerial LiDAR', 'San Francisco, California', 37.78908, -122.40987],
   ['Street photos, with aerial LiDAR', 'Bridgeport, Connecticut', 41.17555, -73.19231],
