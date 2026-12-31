@@ -24,7 +24,7 @@ The `source` field on every block says which is which.
 
 ## Street scan LiDAR at any spot
 
-Where we have scanned, `/v1/lidar?at=LAT,LON` lists the LiDAR tiles. Each has a `laz` link to the whole tile, often over 1 GB, and, once the tile is ready, a `copc` link to the same points as a Cloud Optimized Point Cloud, which can be read one area at a time. In the browser library, `openStreet(canvas, { at: 'LAT,LON', lidar: 'scan' })` streams the `copc` tiles around the spot and shows aerial LiDAR where there are none. Some tiles have no color, so the library shades them by laser intensity.
+Where we have scanned, `/v1/lidar?at=LAT,LON` lists the LiDAR tiles. Each has a `laz` link to the whole tile, often over 1 GB. Tiles that can be streamed also have a `potree` link (it is `null` on the others): a folder with the same points as a [Potree 2.0](https://github.com/potree/potree) octree, which can be read one area at a time with range requests. In the browser library, `openStreet(canvas, { at: 'LAT,LON', lidar: 'scan' })` streams the `potree` tiles around the spot and shows aerial LiDAR where there are none. The Cambridge tiles have no color, so the library shades them by laser intensity.
 
 ## Where aerial does not work
 
