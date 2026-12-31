@@ -46,3 +46,7 @@ a { color: var(--link); }
 .cam .read { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; font-variant-numeric: tabular-nums; white-space: pre; }
 @keyframes blink { 50% { opacity: 0; } }
 body.gimbal .hud .how, body.gimbal .hud form { display: none; }   /* camera view: just the picture and a one-line status */
+.cam .photo { top: auto; bottom: 46px; left: 50%; transform: translateX(-50%); padding: 7px 12px; border-radius: 8px; background: rgba(0, 0, 0, .45); font-size: 13px; white-space: nowrap; }
+.cam .photo:empty { display: none; } .cam .photo.none, .cam .photo.hint { opacity: .75; font-weight: 500; }
+.spots { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; } .spots button { font: 500 13px Inter, system-ui, sans-serif; padding: 6px 11px; border: 1px solid rgba(0, 0, 0, .12); border-radius: 999px; background: #fff; cursor: pointer; }
+.spots button:hover { background: #f1f4f8; }
